@@ -184,7 +184,7 @@ Convierte tus audios, podcasts o conferencias en un libro digital con transcripc
 Desde 79,99€ en pago único (hasta 2h de audio, entrega en PDF + EPUB). El plan de 149,99€ cubre hasta 6h y añade DOCX, MD y TXT. El de 299,99€ cubre hasta 10h con todos los formatos. Los tres incluyen portada temática generada con IA e IVA.
 
 **¿Cuánto tarda Audio a Libro en entregar el libro?**
-Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Si tu audio supera la duración del plan que elegiste, se te avisa antes de cobrar y se te propone o subir de plan o recortar.
+Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Al subir el audio se mide su duración: si supera lo que incluye tu plan, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior.
 
 **¿Vale cualquier grabación? La mía es de móvil.**
 Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Si la calidad es muy baja (mucho ruido o el micro muy lejos) se te avisa antes de empezar para que decidas si recortar o volver a grabar.
