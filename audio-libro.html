@@ -253,6 +253,10 @@
         79,99€ <small>· pago único · IVA incl.</small>
       </div>
       <div class="aal-comprar" data-plan="ebook" style="margin-top:16px;">
+        <label class="aal-papel" style="display:none;align-items:flex-start;gap:8px;font-size:.92em;color:var(--text-dim);margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" class="aal-papel-check" style="margin-top:4px;">
+          <span>Lo quiero también en papel <span class="aal-papel-precio"></span></span>
+        </label>
         <a href="/contratar.html?p=ebook" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
@@ -270,6 +274,10 @@
         149,99€ <small>· pago único · IVA incl.</small>
       </div>
       <div class="aal-comprar" data-plan="libro" style="margin-top:16px;">
+        <label class="aal-papel" style="display:none;align-items:flex-start;gap:8px;font-size:.92em;color:var(--text-dim);margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" class="aal-papel-check" style="margin-top:4px;">
+          <span>Lo quiero también en papel <span class="aal-papel-precio"></span></span>
+        </label>
         <a href="/contratar.html?p=libro" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
@@ -286,6 +294,10 @@
         299,99€ <small>· pago único · IVA incl.</small>
       </div>
       <div class="aal-comprar" data-plan="premium" style="margin-top:16px;">
+        <label class="aal-papel" style="display:none;align-items:flex-start;gap:8px;font-size:.92em;color:var(--text-dim);margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" class="aal-papel-check" style="margin-top:4px;">
+          <span>Lo quiero también en papel <span class="aal-papel-precio"></span></span>
+        </label>
         <a href="/contratar.html?p=premium" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
@@ -654,5 +666,34 @@
   })();
 </script>
 
+<!-- AUDIO A LIBRO · PAPEL (2026-11-06, rama audiolibro-papel-20261106).
+     Con papel: false la casilla no sale y los botones van a contratar.html?p=<plan>.
+     Con papel: true (lo pone activar_audiolibro_fisico_stripe.py cuando existan los
+     enlaces *_fisico en contratar.html) la casilla cambia el botón a ?p=<plan>_fisico. -->
+<script>
+(function () {
+  var AAL = {
+    papel: false,              // true cuando existan los enlaces *_fisico en contratar.html
+    suplemento_fisico: "29,99", // suplemento libro en papel (IVA 4 % incl.)
+    envio: "6,99"              // envío España (IVA incl.); recogida en papelería 0 €
+  };
+  if (!AAL.papel) return;
+  document.querySelectorAll('.aal-comprar').forEach(function (box) {
+    var plan = box.getAttribute('data-plan');
+    var btn = box.querySelector('.aal-btn');
+    var papel = box.querySelector('.aal-papel');
+    var check = box.querySelector('.aal-papel-check');
+    papel.style.display = 'flex';
+    box.querySelector('.aal-papel-precio').textContent =
+      '(+' + AAL.suplemento_fisico + ' € IVA incl. · envío a España ' + AAL.envio +
+      ' € o recogida gratis en papelería)';
+    function pintar() {
+      btn.href = '/contratar.html?p=' + plan + (check.checked ? '_fisico' : '');
+    }
+    check.addEventListener('change', pintar);
+    pintar();
+  });
+})();
+</script>
 </body>
 </html>
