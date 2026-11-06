@@ -170,7 +170,7 @@ El servicio es solo para clientes con domicilio fiscal en España. Si el tuyo es
 
 URL: https://arquitectodigital.io/audio-libro.html
 
-Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega 100% digital, sin versión impresa.
+Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel (+29,99 €).
 
 ### Planes y precios
 
@@ -196,7 +196,7 @@ Sí: el libro que entrega Audio a Libro es 100% tuyo y puedes autopublicarlo (Am
 Tras la primera entrega tienes 7 días para pedir ajustes de capítulos, títulos o portada. Las revisiones de contenido fuerte (una reescritura amplia) cuentan como sprint nuevo.
 
 **¿Audio a Libro entrega también el libro en papel?**
-No: la entrega de Audio a Libro es 100% digital, sin versión impresa. Recibes el libro en PDF y EPUB, y en más formatos según el plan.
+Sí, si lo pides: al contratar marca «Lo quiero también en papel» (+29,99 €, IVA incluido). Lo imprime una papelería colaboradora y te lo enviamos a casa (España, 6,99 €) o lo recoges gratis en la papelería. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
 
 ## GiroBot · Bot para Twitch con IA
 
