@@ -95,6 +95,17 @@
         history.replaceState(null, "", location.pathname);
       } else {
         msg.textContent = d.reason || "No se pudo activar.";
+        if (d.en_revision) {
+          // 2026-11-10: pago en revisión (país/territorio o pedido que no cuadra). Sin código.
+          form.style.display = "none";
+          msg.style.border = "1px solid var(--orange)"; msg.style.borderRadius = "10px"; msg.style.padding = "16px";
+          msg.innerHTML = "<strong>Tu pago está en revisión.</strong> " + msg.innerHTML +
+            ' Si quieres, escríbenos: <a href="tel:+34743088655" style="color: var(--orange);">743 08 86 55</a>' +
+            ' (teléfono / <a href="https://wa.me/34743088655" style="color: var(--orange);">WhatsApp</a>) o' +
+            ' <a href="mailto:daniel@arquitectodigital.io" style="color: var(--orange);">daniel@arquitectodigital.io</a>.';
+          history.replaceState(null, "", location.pathname);
+          return;
+        }
         if (d.ya_activado) {
           msg.innerHTML = msg.textContent + ' <a href="' + API + '/audioalibro" style="color: var(--orange);">Entrar →</a>';
         }
@@ -119,6 +130,9 @@
         </p>
         <p>
           <a href="tel:+34743088655" style="color:inherit;">+34 743 08 86 55</a> · <a href="mailto:daniel@arquitectodigital.io" style="color:inherit;">daniel@arquitectodigital.io</a>
+        </p>
+        <p>
+          El Puerto de Santa María (Cádiz) · <a href="https://share.google/gVo3k0dbCbwYj7Q3Q" target="_blank" rel="noopener" style="color:inherit;">Ver Arquitecto Digital en Google</a>
         </p>
       </div>
       <div class="footer-col">
@@ -150,7 +164,6 @@
           <li><a href="/blog.html">Blog</a></li>
           <li><a href="/utilidades/">Utilidades gratis</a></li>
           <li><a href="/portfolio.html">Portfolio</a></li>
-          <li><a href="/newsletter-signup.html">Suscribirse</a></li>
           <li><a href="/redes.html">Redes</a></li>
           <li><a href="/#proceso">Proceso</a></li>
           <li><a href="/#stack">Filosofía</a></li>
