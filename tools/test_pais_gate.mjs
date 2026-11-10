@@ -125,3 +125,23 @@ test("contratar.html conecta el componente a Audio a Libro (y a nada más)", () 
     .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");   // solo código, sin comentarios
   assert.doesNotMatch(js, /localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/);
 });
+
+test("rama papel: contratar.html con papel apagado, 6 links de papel y recogida «consultar»", () => {
+  const h = readFileSync(join(RAIZ, "contratar.html"), "utf8");
+  assert.match(h, /^\s*papel: false,\s*\/\/ AAL_PAPEL$/m);
+  assert.match(h, /^\s*recogida: false,\s*\/\/ AAL_RECOGIDA$/m);
+  for (const k of ["EBOOK", "LIBRO", "PREMIUM"]) {
+    assert.match(h, new RegExp(`link_envio: "",\\s*// AAL_LINK_${k}_ENVIO`), k);
+    assert.match(h, new RegExp(`link_recogida: ""\\s*// AAL_LINK_${k}_RECOGIDA`), k);
+  }
+  assert.match(h, /Recogida en papelería: <strong>próximamente<\/strong>\. Consúltanos: /);
+  assert.match(h, /href="tel:\+34743088655"/);
+  assert.match(h, /href="https:\/\/wa\.me\/34743088655"/);
+  assert.doesNotMatch(h, /_fisico: \{/);                                  // diseño viejo fuera
+  assert.doesNotMatch(h, /29,99 € papel|6,99 €/);
+  for (const [sup, tot] of [["6,00", "100,99"], ["11,00", "175,99"], ["16,00", "330,99"]]) {
+    assert.match(h, new RegExp(`papel_eur: "${sup}", total_envio: "${tot}"`));
+  }
+  const recogidaGratis = /recogida[^.]{0,40}gratis/i;
+  assert.doesNotMatch(h, recogidaGratis);
+});

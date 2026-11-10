@@ -148,7 +148,11 @@
         nota: "Tras el pago activas tu acceso y subes tú el audio.",
         condiciones: "/audio-libro-condiciones.html",
         gate: "audiolibro",
-        link: "https://buy.stripe.com/5kQ4gzfhDcTV0Cm4QUbEA0F"   // plink_1UYSV8 · price_1UYSNa · 79,99 €
+        link: "https://buy.stripe.com/5kQ4gzfhDcTV0Cm4QUbEA0F",   // plink_1UYSV8 · price_1UYSNa · 79,99 €
+        // Libro en papel (tapa blanda): suplemento 6,00 € · envío 15 € (Península y Baleares).
+        papel_eur: "6,00", total_envio: "100,99",
+        link_envio: "",      // AAL_LINK_EBOOK_ENVIO (plan + suplemento + envío)
+        link_recogida: ""    // AAL_LINK_EBOOK_RECOGIDA (plan + suplemento; APAGADA)
       },
       libro: {
         familia: "Audio a Libro", servicio: "Audio a Libro",
@@ -158,7 +162,11 @@
         nota: "Tras el pago activas tu acceso y subes tú el audio.",
         condiciones: "/audio-libro-condiciones.html",
         gate: "audiolibro",
-        link: "https://buy.stripe.com/fZu8wP4CZ4np1Gq3MQbEA0G"   // plink_1UYSVi · price_1UYSQ6 · 149,99 €
+        link: "https://buy.stripe.com/fZu8wP4CZ4np1Gq3MQbEA0G",   // plink_1UYSVi · price_1UYSQ6 · 149,99 €
+        // Libro en papel (tapa blanda): suplemento 11,00 € · envío 15 € (Península y Baleares).
+        papel_eur: "11,00", total_envio: "175,99",
+        link_envio: "",      // AAL_LINK_LIBRO_ENVIO (plan + suplemento + envío)
+        link_recogida: ""    // AAL_LINK_LIBRO_RECOGIDA (plan + suplemento; APAGADA)
       },
       premium: {
         familia: "Audio a Libro", servicio: "Audio a Libro",
@@ -168,29 +176,11 @@
         nota: "Tras el pago activas tu acceso y subes tú el audio.",
         condiciones: "/audio-libro-condiciones.html",
         gate: "audiolibro",
-        link: "https://buy.stripe.com/eVqeVd4CZdXZ84O97abEA0H"   // plink_1UYSWG · price_1UYST2 · 299,99 €
-      },
-      // Libro en papel: enlaces PENDIENTES (bloque C de Stripe, activar_audiolibro_fisico_stripe.py).
-      ebook_fisico: {
-        familia: "Audio a Libro", servicio: "Audio a Libro",
-        nombre: "Audio a Libro · Ebook + papel", desc: "Ebook digital y también en papel.",
-        incluye: ["Hasta 2 h de audio", "PDF + EPUB", "Libro en papel"],
-        precio: "79,99 € + 29,99 € papel", tipo: "· pago único · IVA incl.", nota: "Envío a España 6,99 € o recogida gratis en papelería.",
-        condiciones: "/audio-libro-condiciones.html", link: ""
-      },
-      libro_fisico: {
-        familia: "Audio a Libro", servicio: "Audio a Libro",
-        nombre: "Audio a Libro · Libro + papel", desc: "Libro digital y también en papel.",
-        incluye: ["Hasta 6 h de audio", "PDF + EPUB + DOCX + MD + TXT", "Prosa literaria", "Libro en papel"],
-        precio: "149,99 € + 29,99 € papel", tipo: "· pago único · IVA incl.", nota: "Envío a España 6,99 € o recogida gratis en papelería.",
-        condiciones: "/audio-libro-condiciones.html", link: ""
-      },
-      premium_fisico: {
-        familia: "Audio a Libro", servicio: "Audio a Libro",
-        nombre: "Audio a Libro · Libro Premium + papel", desc: "Libro Premium digital y también en papel.",
-        incluye: ["Hasta 10 h de audio", "Todos los formatos", "Libro en papel"],
-        precio: "299,99 € + 29,99 € papel", tipo: "· pago único · IVA incl.", nota: "Envío a España 6,99 € o recogida gratis en papelería.",
-        condiciones: "/audio-libro-condiciones.html", link: ""
+        link: "https://buy.stripe.com/eVqeVd4CZdXZ84O97abEA0H",   // plink_1UYSWG · price_1UYST2 · 299,99 €
+        // Libro en papel (tapa blanda): suplemento 16,00 € · envío 15 € (Península y Baleares).
+        papel_eur: "16,00", total_envio: "330,99",
+        link_envio: "",      // AAL_LINK_PREMIUM_ENVIO (plan + suplemento + envío)
+        link_recogida: ""    // AAL_LINK_PREMIUM_RECOGIDA (plan + suplemento; APAGADA)
       },
       // 2026-11-03: Autoblog Essential con casilla (el informe de auditoría enlaza aquí).
       autoblog_essential: {
@@ -209,10 +199,25 @@
   // ═══ PAIS-GATE · cortafuegos por producto (2026-11-10, assets/js/pais-gate.js) ══════════
   // Textos de las casillas PROVISIONALES [PENDIENTE DATCON]: se sustituyen por los de Datcon.
   function enlace(href, texto) { return '<a href="' + href + '" target="_blank" rel="noopener">' + texto + '</a>'; }
+  // Libro en papel (rama audiolibro-papel-20261106):
+  //   papel: true cuando existan los 3 link_envio (lo pone activar_audiolibro_fisico_stripe.py).
+  //   recogida: true SOLO cuando haya papelería con acuerdo y los 3 link_recogida; además el
+  //   servidor tiene que tener AUDIOLIBRO_RECOGIDA_ENABLED (sonda OPTIONS sin datos). Si no,
+  //   la recogida sale como «Próximamente · consultar», nunca como pago.
+  var AAL = {
+    papel: false,              // AAL_PAPEL
+    recogida: false,           // AAL_RECOGIDA
+    sondaRecogida: "https://api.arquitectodigital.io/audioalibro/cliente/recogida",
+    consultar: 'Recogida en papelería: <strong>próximamente</strong>. Consúltanos: ' +
+               '<a href="tel:+34743088655">743 08 86 55</a> (teléfono / ' +
+               '<a href="https://wa.me/34743088655" target="_blank" rel="noopener">WhatsApp</a>).'
+  };
+  var recogidaAbierta = false;
   var GATES = {
     audiolibro: {
       pie: "Pago seguro con Stripe. Precios con IVA incluido. Solo para particulares residentes en España (Península y Baleares).",
       cfg: function (prod, boton) {
+        var papel = AAL.papel && !!prod.link_envio;
         return {
           producto: "Audio a Libro", boton: boton, paisesPermitidos: ["ES"],
           territorios: [
@@ -224,16 +229,36 @@
           ],
           msgPais: "Por ahora Audio a Libro solo atiende a residentes en España. Desde otros países no se puede contratar.",
           msgTerritorio: "Por ahora Audio a Libro no está disponible en Canarias, Ceuta ni Melilla. Solo atendemos a residentes en la Península y Baleares.",
-          opciones: [],
+          opciones: !papel ? [] : [
+            { id: "papel", tipo: "casilla",
+              texto: "Lo quiero también en papel (tapa blanda) · +" + prod.papel_eur + " €, IVA incluido" },
+            { id: "entrega", tipo: "radio", texto: "Entrega del libro en papel", si: function (e) { return !!e.papel; },
+              valores: [
+                { v: "envio", t: "Envío a domicilio (15 €)",
+                  nota: "Península y Baleares. Total: " + prod.precio.replace(" €", "") + " + " + prod.papel_eur +
+                        " + 15,00 = " + prod.total_envio + " €, IVA incluido." },
+                { v: "recogida", t: "Recogida en papelería" }
+              ] }
+          ],
           casillas: [
-            // [PENDIENTE DATCON] a) a d): textos provisionales.
+            // [PENDIENTE DATCON] a) a e): textos provisionales.
             { id: "particular", html: "Soy particular (consumidor) y no contrato como empresa ni profesional." },
             { id: "mayor", html: "Soy mayor de 18 años." },
             { id: "condiciones", html: "He leído y acepto las " + enlace(prod.condiciones, "condiciones del servicio") +
                                        " y la " + enlace(CONTRATAR.privacidad, "política de privacidad") + "." },
-            { id: "inmediato", html: "Solicito que el servicio empiece de inmediato y sé que, una vez entregado el libro digital, pierdo el derecho de desistimiento." }
+            { id: "inmediato", html: "Solicito que el servicio empiece de inmediato y sé que, una vez entregado el libro digital, pierdo el derecho de desistimiento." },
+            { id: "personalizado", si: function (e) { return !!e.papel; },
+              html: "Acepto que el libro impreso es personalizado (hecho a partir de mis audios)." }
           ],
-          destino: function () { return prod.link ? { pagar: prod.link } : null; }
+          destino: function (e) {
+            if (!e.papel) return prod.link ? { pagar: prod.link } : null;
+            if (e.entrega === "envio") return prod.link_envio ? { pagar: prod.link_envio } : null;
+            if (e.entrega === "recogida") {
+              return (AAL.recogida && prod.link_recogida && recogidaAbierta)
+                ? { pagar: prod.link_recogida } : { consultar: { html: AAL.consultar } };
+            }
+            return null;
+          }
         };
       }
     }
@@ -275,7 +300,13 @@
     document.getElementById('ct-pie').textContent = g.pie;
     var caja = document.getElementById('ct-gate');
     caja.hidden = false;
-    PaisGate.montar(caja, g.cfg(prod, pagar));
+    var gate = PaisGate.montar(caja, g.cfg(prod, pagar));
+    if (prod.gate === 'audiolibro' && AAL.papel && AAL.recogida && prod.link_recogida && window.fetch) {
+      // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, sigue «consultar».
+      fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
+        .then(function (r) { recogidaAbierta = r.status === 200; gate.sync(); })
+        .catch(function () {});
+    }
     return;
   }
   if (!prod.link || prod.gate) {
