@@ -12,6 +12,7 @@
 <link rel="alternate icon" href="favicon.ico">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/css/pais-gate.css">
 <script defer src="assets/cookies.js"></script>
 </head>
 <body>
@@ -61,15 +62,26 @@
     </div>
     <p id="ct-nota" style="color: var(--text-dim); line-height: 1.6; margin-top: 12px;"></p>
 
+    <!-- 2026-11-10: cortafuegos de país + casillas (assets/js/pais-gate.js) para los productos
+         con «gate». Es solo un filtro en el navegador: no guarda ni envía nada. -->
+    <div id="ct-gate" hidden></div>
     <div class="consent-group" style="margin-top: 28px;">
       <label class="consent-item">
         <input type="checkbox" id="ct-acepto">
         <span id="ct-casilla"></span>
       </label>
     </div>
+    <noscript>
+      <style>#ct-pagar, #ct-msg, .consent-group { display: none !important; }</style>
+      <div class="pg-sin-js">
+        Para contratar en línea hace falta tener JavaScript activado. Si no puedes activarlo, escríbenos y lo
+        cerramos contigo: <a href="tel:+34743088655">743 08 86 55</a> (teléfono / WhatsApp) ·
+        <a href="mailto:daniel@arquitectodigital.io">daniel@arquitectodigital.io</a>
+      </div>
+    </noscript>
     <a class="service-cta cta-disabled" href="#" id="ct-pagar" rel="nofollow" aria-disabled="true">Ir al pago →</a>
     <p class="consent-note" id="ct-msg" role="status" aria-live="polite">* Marca la casilla para poder ir al pago.</p>
-    <p style="color: var(--text-dim); font-size: .92em; margin-top: 18px;">
+    <p style="color: var(--text-dim); font-size: .92em; margin-top: 18px;" id="ct-pie">
       Pago seguro con Stripe. Precios con IVA incluido. Solo para clientes con domicilio fiscal en España.
     </p>
   </div>
@@ -85,6 +97,7 @@
   </div>
 </section>
 
+<script src="assets/js/pais-gate.js"></script>
 <script>
 (function () {
   // ═══ CONTRATAR · ÚNICO BLOQUE DE CONFIGURACIÓN ═══════════════════════════
@@ -134,6 +147,7 @@
         precio: "79,99 €", tipo: "· pago único · IVA incl.",
         nota: "Tras el pago activas tu acceso y subes tú el audio.",
         condiciones: "/audio-libro-condiciones.html",
+        gate: "audiolibro",
         link: "https://buy.stripe.com/5kQ4gzfhDcTV0Cm4QUbEA0F"   // plink_1UYSV8 · price_1UYSNa · 79,99 €
       },
       libro: {
@@ -143,6 +157,7 @@
         precio: "149,99 €", tipo: "· pago único · IVA incl.",
         nota: "Tras el pago activas tu acceso y subes tú el audio.",
         condiciones: "/audio-libro-condiciones.html",
+        gate: "audiolibro",
         link: "https://buy.stripe.com/fZu8wP4CZ4np1Gq3MQbEA0G"   // plink_1UYSVi · price_1UYSQ6 · 149,99 €
       },
       premium: {
@@ -152,6 +167,7 @@
         precio: "299,99 €", tipo: "· pago único · IVA incl.",
         nota: "Tras el pago activas tu acceso y subes tú el audio.",
         condiciones: "/audio-libro-condiciones.html",
+        gate: "audiolibro",
         link: "https://buy.stripe.com/eVqeVd4CZdXZ84O97abEA0H"   // plink_1UYSWG · price_1UYST2 · 299,99 €
       },
       // 2026-11-03: Autoblog Essential con casilla (el informe de auditoría enlaza aquí).
@@ -163,6 +179,40 @@
         nota: "Cancelable cuando quieras.",
         condiciones: "/autoblog-condiciones.html",
         link: "https://buy.stripe.com/7sYbJ14CZ079fxgabebEA0h"   // plink_1TeaeG · price_1TeaL9 (autoblog essential 84 €/mes)
+      }
+    }
+  };
+  // ═════════════════════════════════════════════════════════════════════════
+
+  // ═══ PAIS-GATE · cortafuegos por producto (2026-11-10, assets/js/pais-gate.js) ══════════
+  // Textos de las casillas PROVISIONALES [PENDIENTE DATCON]: se sustituyen por los de Datcon.
+  function enlace(href, texto) { return '<a href="' + href + '" target="_blank" rel="noopener">' + texto + '</a>'; }
+  var GATES = {
+    audiolibro: {
+      pie: "Pago seguro con Stripe. Precios con IVA incluido. Solo para particulares residentes en España (Península y Baleares).",
+      cfg: function (prod, boton) {
+        return {
+          producto: "Audio a Libro", boton: boton, paisesPermitidos: ["ES"],
+          territorios: [
+            { v: "peninsula", t: "Península", ok: true },
+            { v: "baleares", t: "Islas Baleares", ok: true },
+            { v: "canarias", t: "Islas Canarias", ok: false },
+            { v: "ceuta", t: "Ceuta", ok: false },
+            { v: "melilla", t: "Melilla", ok: false }
+          ],
+          msgPais: "Por ahora Audio a Libro solo atiende a residentes en España. Desde otros países no se puede contratar.",
+          msgTerritorio: "Por ahora Audio a Libro no está disponible en Canarias, Ceuta ni Melilla. Solo atendemos a residentes en la Península y Baleares.",
+          opciones: [],
+          casillas: [
+            // [PENDIENTE DATCON] a) a d): textos provisionales.
+            { id: "particular", html: "Soy particular (consumidor) y no contrato como empresa ni profesional." },
+            { id: "mayor", html: "Soy mayor de 18 años." },
+            { id: "condiciones", html: "He leído y acepto las " + enlace(prod.condiciones, "condiciones del servicio") +
+                                       " y la " + enlace(CONTRATAR.privacidad, "política de privacidad") + "." },
+            { id: "inmediato", html: "Solicito que el servicio empiece de inmediato y sé que, una vez entregado el libro digital, pierdo el derecho de desistimiento." }
+          ],
+          destino: function () { return prod.link ? { pagar: prod.link } : null; }
+        };
       }
     }
   };
@@ -195,8 +245,19 @@
   var acepto = document.getElementById('ct-acepto');
   var pagar = document.getElementById('ct-pagar');
   var msg = document.getElementById('ct-msg');
-  if (!prod.link) {
-    // Sin enlace todavía: «Escríbenos» (email / WhatsApp) con el producto ya dicho.
+  if (prod.gate && GATES[prod.gate] && window.PaisGate) {
+    // 2026-11-10: país + territorio + casillas antes del pago (assets/js/pais-gate.js).
+    acepto.closest('.consent-group').style.display = 'none';
+    msg.style.display = 'none';
+    var g = GATES[prod.gate];
+    document.getElementById('ct-pie').textContent = g.pie;
+    var caja = document.getElementById('ct-gate');
+    caja.hidden = false;
+    PaisGate.montar(caja, g.cfg(prod, pagar));
+    return;
+  }
+  if (!prod.link || prod.gate) {
+    // Sin enlace todavía (o sin el componente del país): «Escríbenos» (email / WhatsApp).
     var asunto = 'Quiero contratar: ' + prod.nombre;
     document.getElementById('ct-mail').href = 'mailto:' + CONTRATAR.email + '?subject=' + encodeURIComponent(asunto);
     document.getElementById('ct-wa').href = 'https://wa.me/' + CONTRATAR.whatsapp + '?text=' + encodeURIComponent(asunto);
