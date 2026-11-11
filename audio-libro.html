@@ -40,7 +40,7 @@
   "name": "Audio → Libro",
   "serviceType": "Transcripción y maquetación de audio a libro digital",
   "url": "https://arquitectodigital.io/audio-libro.html",
-  "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega 100% digital, sin versión impresa. Solo para particulares.",
+  "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega 100% digital, sin versión impresa. Solo para particulares.",
   "inLanguage": "es",
   "provider": {
     "@id": "https://arquitectodigital.io/#organization"
@@ -111,7 +111,7 @@
       "name": "¿Cuánto tarda Audio a Libro en entregar el libro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Al subir el audio se mide su duración: si supera lo que incluye tu plan, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior."
+        "text": "Audio a Libro entrega el libro digital en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro». Puedes subir uno o varios audios, hasta las horas de tu plan: al subir cada uno se mide su duración y, si no cabe en lo que te queda, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior. Cuando estén todos, pulsas «Terminar y crear mi libro»: cada pago es un libro."
       }
     },
     {
@@ -119,7 +119,7 @@
       "name": "¿Vale cualquier grabación? La mía es de móvil.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Si la calidad es muy baja (mucho ruido o el micro muy lejos) se te avisa antes de empezar para que decidas si recortar o volver a grabar."
+        "text": "Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Cuanto mejor se entienda la voz (cerca del micro y con poco ruido de fondo), mejor sale el libro."
       }
     },
     {
@@ -135,7 +135,7 @@
       "name": "¿Y si no me gusta cómo ha quedado?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tras la primera entrega tienes 7 días para pedir ajustes de capítulos, títulos o portada. Las revisiones de contenido fuerte (una reescritura amplia) cuentan como sprint nuevo."
+        "text": "No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien."
       }
     },
     {
@@ -210,8 +210,8 @@
     <h1>Pasa tus audios a libro:<br><span class="accent">tus audios, tu libro</span>.</h1>
     <p style="color: var(--text-dim); font-size: 1.1em; max-width: 640px; line-height: 1.7; margin-top: 20px;">
       Convierte tus audios, podcasts o conferencias en un libro digital.
-      Transcripción profesional y entrega en PDF y EPUB.
-      Entrega 100% digital en 48h.
+      Transcripción automática y entrega en PDF y EPUB.
+      Entrega 100% digital en un plazo de hasta 7 días.
       <strong>Desde 79,99€</strong>, pago único. IVA incluido.
       Solo para particulares.
     </p>
@@ -222,8 +222,8 @@
   <span class="section-label">[01] Qué es</span>
   <h2 class="section-title">Convertir audios en libro: tu material hablado, en <span class="accent">libro digital</span>.</h2>
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.75; margin-top: 20px;">
-    Subes el audio (mp3, wav, m4a). El sistema lo transcribe con motor
-    profesional, reescribe lo que cuentas en prosa, sin inventar contenido,
+    Subes el audio (mp3, wav, m4a). El sistema hace una transcripción
+    automática, reescribe lo que cuentas en prosa, sin inventar contenido,
     y genera el libro digital. Los tres planes lo reescriben; cambia el estilo:
     neutro en Ebook, prosa literaria en Libro y prosa literaria cuidada en Libro Premium.
     Entrega en PDF + formatos adicionales según el plan.
@@ -311,8 +311,9 @@
       </h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
         Tienes 10, 20, 50 episodios. Sabes que ahí hay un libro pero la
-        idea de transcribirlo y ordenarlo te paraliza. Subes los mp3 y
-        recibes el libro en 48h.
+        idea de transcribirlo y ordenarlo te paraliza. Subes los mp3, hasta
+        las horas de tu plan, pulsas «Terminar y crear mi libro» y recibes un solo
+        libro con todos, en un plazo de hasta 7 días.
       </p>
     </div>
 
@@ -419,7 +420,7 @@
 
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.75; margin-top: 40px; max-width: 720px;">
     Tú nos envías los audios. Nosotros los transcribimos, reescribimos lo que cuentas
-    en prosa y te lo entregamos en un libro digital (PDF y EPUB). Desde 79,99€, en 48h. Todo digital, sin versión
+    en prosa y te lo entregamos en un libro digital (PDF y EPUB). Desde 79,99€, en un plazo de hasta 7 días. Todo digital, sin versión
     impresa.
   </p>
 </section>
@@ -433,27 +434,21 @@
     <div>
       <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Tiempo de entrega</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
-        48 horas desde la confirmación del audio. Al subirlo se mide su
-        duración: si supera lo que incluye tu plan, el subidor te lo dice
-        antes de aceptarlo y te propone pasar al plan superior.
+        Hasta 7 días desde que pulsas «Terminar y crear mi libro». Al subir cada
+        audio se mide su duración: si no cabe en lo que te queda de tu plan, el
+        subidor te lo dice antes de aceptarlo y te propone pasar al plan superior.
       </p>
     </div>
 
     <div>
-      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Calidad del audio</h3>
+      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Un pago, un libro</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
-        Cualquier mp3, wav o m4a vale, también de móvil. Si la calidad es
-        muy baja (mucho ruido, muy lejos del micro) te aviso antes de
-        empezar para que decidas si recortar o re-grabar.
-      </p>
-    </div>
-
-    <div>
-      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Revisiones</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">
-        Tras la primera entrega tienes 7 días para pedir ajustes de
-        capítulos, títulos o portada. Las revisiones de contenido fuerte
-        (reescritura amplia) cuentan como sprint nuevo.
+        Subes uno o varios audios, hasta las horas de tu plan, y el libro los
+        recoge en el orden en que los subes; antes de terminar puedes cambiar
+        el orden o quitar alguno. Cuando estén todos, pulsas
+        «Terminar y crear mi libro»: desde ese momento cuenta el plazo y ya no
+        se pueden añadir más audios a ese libro. No hay ronda de cambios
+        después de la entrega.
       </p>
     </div>
 
@@ -512,12 +507,12 @@
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Cuánto tarda Audio a Libro en entregar el libro?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Al subir el audio se mide su duración: si supera lo que incluye tu plan, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">Audio a Libro entrega el libro digital en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro». Puedes subir uno o varios audios, hasta las horas de tu plan: al subir cada uno se mide su duración y, si no cabe en lo que te queda, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior. Cuando estén todos, pulsas «Terminar y crear mi libro»: cada pago es un libro.</p>
     </div>
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Vale cualquier grabación? La mía es de móvil.</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Si la calidad es muy baja (mucho ruido o el micro muy lejos) se te avisa antes de empezar para que decidas si recortar o volver a grabar.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Cuanto mejor se entienda la voz (cerca del micro y con poco ruido de fondo), mejor sale el libro.</p>
     </div>
 
     <div>
@@ -527,7 +522,7 @@
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Y si no me gusta cómo ha quedado?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Tras la primera entrega tienes 7 días para pedir ajustes de capítulos, títulos o portada. Las revisiones de contenido fuerte (una reescritura amplia) cuentan como sprint nuevo.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien.</p>
     </div>
 
     <div>
