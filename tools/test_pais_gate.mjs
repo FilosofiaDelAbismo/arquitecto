@@ -126,14 +126,23 @@ test("contratar.html conecta el componente a Audio a Libro (y a nada más)", () 
   assert.doesNotMatch(js, /localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/);
 });
 
-test("rama papel: contratar.html con papel apagado, 6 links de papel y recogida «consultar»", () => {
+test("rama papel: contratar.html con los 6 links de papel cargados (11/11) y recogida tras la sonda", () => {
   const h = readFileSync(join(RAIZ, "contratar.html"), "utf8");
-  assert.match(h, /^\s*papel: false,\s*\/\/ AAL_PAPEL$/m);
-  assert.match(h, /^\s*recogida: false,\s*\/\/ AAL_RECOGIDA$/m);
-  for (const k of ["EBOOK", "LIBRO", "PREMIUM"]) {
-    assert.match(h, new RegExp(`link_envio: "",\\s*// AAL_LINK_${k}_ENVIO`), k);
-    assert.match(h, new RegExp(`link_recogida: ""\\s*// AAL_LINK_${k}_RECOGIDA`), k);
+  // 11/11: cargados por activar_audiolibro_fisico_stripe.py (envío como línea, sin shipping rate).
+  assert.match(h, /^\s*papel: true,\s*\/\/ AAL_PAPEL$/m);
+  assert.match(h, /^\s*recogida: true,\s*\/\/ AAL_RECOGIDA$/m);
+  const LINKS = {
+    EBOOK: ["14A5kDc5r6vx4SCcjmbEA0N", "00w3cv3yV6vxetcabebEA0K"],
+    LIBRO: ["aFa3cv9Xj2fhacW6Z2bEA0O", "14AdR9fhD1bdbh05UYbEA0L"],
+    PREMIUM: ["3cIeVd7Pb9HJgBk5UYbEA0P", "bJedR99Xj0793Oy5UYbEA0M"],
+  };
+  for (const [k, [env, rec]] of Object.entries(LINKS)) {
+    assert.match(h, new RegExp(`link_envio: "https://buy\\.stripe\\.com/${env}",\\s*// AAL_LINK_${k}_ENVIO`), k);
+    assert.match(h, new RegExp(`link_recogida: "https://buy\\.stripe\\.com/${rec}"\\s*// AAL_LINK_${k}_RECOGIDA`), k);
   }
+  // la recogida solo se abre si la sonda del servidor da 200 (AUDIOLIBRO_RECOGIDA_ENABLED)
+  assert.match(h, /AAL\.recogida && prod\.link_recogida && recogidaAbierta/);
+  assert.match(h, /recogidaAbierta = r\.status === 200/);
   assert.match(h, /Recogida en papelería: <strong>próximamente<\/strong>\. Consúltanos: /);
   assert.match(h, /href="tel:\+34743088655"/);
   assert.match(h, /href="https:\/\/wa\.me\/34743088655"/);
