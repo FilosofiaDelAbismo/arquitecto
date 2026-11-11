@@ -151,7 +151,7 @@
         link: "https://buy.stripe.com/5kQ4gzfhDcTV0Cm4QUbEA0F",   // plink_1UYSV8 · price_1UYSNa · 79,99 €
         // Libro en papel (encuadernado en espiral): suplemento 6,00 € · envío 15 € (Península y Baleares).
         papel_eur: "6,00", total_envio: "100,99",
-        link_envio: "",      // AAL_LINK_EBOOK_ENVIO (plan + suplemento + envío)
+        link_envio: "https://buy.stripe.com/14A5kDc5r6vx4SCcjmbEA0N",      // AAL_LINK_EBOOK_ENVIO (plan + suplemento + envío)
         link_recogida: ""    // AAL_LINK_EBOOK_RECOGIDA (plan + suplemento; APAGADA)
       },
       libro: {
@@ -165,7 +165,7 @@
         link: "https://buy.stripe.com/fZu8wP4CZ4np1Gq3MQbEA0G",   // plink_1UYSVi · price_1UYSQ6 · 149,99 €
         // Libro en papel (encuadernado en espiral): suplemento 11,00 € · envío 15 € (Península y Baleares).
         papel_eur: "11,00", total_envio: "175,99",
-        link_envio: "",      // AAL_LINK_LIBRO_ENVIO (plan + suplemento + envío)
+        link_envio: "https://buy.stripe.com/aFa3cv9Xj2fhacW6Z2bEA0O",      // AAL_LINK_LIBRO_ENVIO (plan + suplemento + envío)
         link_recogida: ""    // AAL_LINK_LIBRO_RECOGIDA (plan + suplemento; APAGADA)
       },
       premium: {
@@ -179,7 +179,7 @@
         link: "https://buy.stripe.com/eVqeVd4CZdXZ84O97abEA0H",   // plink_1UYSWG · price_1UYST2 · 299,99 €
         // Libro en papel (encuadernado en espiral): suplemento 16,00 € · envío 15 € (Península y Baleares).
         papel_eur: "16,00", total_envio: "330,99",
-        link_envio: "",      // AAL_LINK_PREMIUM_ENVIO (plan + suplemento + envío)
+        link_envio: "https://buy.stripe.com/3cIeVd7Pb9HJgBk5UYbEA0P",      // AAL_LINK_PREMIUM_ENVIO (plan + suplemento + envío)
         link_recogida: ""    // AAL_LINK_PREMIUM_RECOGIDA (plan + suplemento; APAGADA)
       },
       // 2026-11-03: Autoblog Essential con casilla (el informe de auditoría enlaza aquí).
@@ -205,7 +205,7 @@
   //   servidor tiene que tener AUDIOLIBRO_RECOGIDA_ENABLED (sonda OPTIONS sin datos). Si no,
   //   la recogida sale como «Próximamente · consultar», nunca como pago.
   var AAL = {
-    papel: false,              // AAL_PAPEL
+    papel: true,               // AAL_PAPEL
     recogida: false,           // AAL_RECOGIDA
     sondaRecogida: "https://api.arquitectodigital.io/audioalibro/cliente/recogida",
     consultar: 'Recogida en papelería: <strong>próximamente</strong>. Consúltanos: ' +
