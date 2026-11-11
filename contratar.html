@@ -152,7 +152,7 @@
         // Libro en papel (encuadernado en espiral): suplemento 6,00 € · envío 15 € (Península y Baleares).
         papel_eur: "6,00", total_envio: "100,99",
         link_envio: "https://buy.stripe.com/14A5kDc5r6vx4SCcjmbEA0N",      // AAL_LINK_EBOOK_ENVIO (plan + suplemento + envío)
-        link_recogida: ""    // AAL_LINK_EBOOK_RECOGIDA (plan + suplemento; APAGADA)
+        link_recogida: "https://buy.stripe.com/00w3cv3yV6vxetcabebEA0K"    // AAL_LINK_EBOOK_RECOGIDA (plan + suplemento; APAGADA)
       },
       libro: {
         familia: "Audio a Libro", servicio: "Audio a Libro",
@@ -166,7 +166,7 @@
         // Libro en papel (encuadernado en espiral): suplemento 11,00 € · envío 15 € (Península y Baleares).
         papel_eur: "11,00", total_envio: "175,99",
         link_envio: "https://buy.stripe.com/aFa3cv9Xj2fhacW6Z2bEA0O",      // AAL_LINK_LIBRO_ENVIO (plan + suplemento + envío)
-        link_recogida: ""    // AAL_LINK_LIBRO_RECOGIDA (plan + suplemento; APAGADA)
+        link_recogida: "https://buy.stripe.com/14AdR9fhD1bdbh05UYbEA0L"    // AAL_LINK_LIBRO_RECOGIDA (plan + suplemento; APAGADA)
       },
       premium: {
         familia: "Audio a Libro", servicio: "Audio a Libro",
@@ -180,7 +180,7 @@
         // Libro en papel (encuadernado en espiral): suplemento 16,00 € · envío 15 € (Península y Baleares).
         papel_eur: "16,00", total_envio: "330,99",
         link_envio: "https://buy.stripe.com/3cIeVd7Pb9HJgBk5UYbEA0P",      // AAL_LINK_PREMIUM_ENVIO (plan + suplemento + envío)
-        link_recogida: ""    // AAL_LINK_PREMIUM_RECOGIDA (plan + suplemento; APAGADA)
+        link_recogida: "https://buy.stripe.com/bJedR99Xj0793Oy5UYbEA0M"    // AAL_LINK_PREMIUM_RECOGIDA (plan + suplemento; APAGADA)
       },
       // 2026-11-03: Autoblog Essential con casilla (el informe de auditoría enlaza aquí).
       autoblog_essential: {
@@ -206,7 +206,7 @@
   //   la recogida sale como «Próximamente · consultar», nunca como pago.
   var AAL = {
     papel: true,               // AAL_PAPEL
-    recogida: false,           // AAL_RECOGIDA
+    recogida: true,            // AAL_RECOGIDA
     sondaRecogida: "https://api.arquitectodigital.io/audioalibro/cliente/recogida",
     consultar: 'Recogida en papelería: <strong>próximamente</strong>. Consúltanos: ' +
                '<a href="tel:+34743088655">743 08 86 55</a> (teléfono / ' +
