@@ -179,7 +179,7 @@ No. El servicio es solo para clientes con domicilio fiscal en España.
 
 URL: https://arquitectodigital.io/audio-libro.html
 
-Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel con tapa blanda (desde +6 €; envío 15 €). Solo para particulares residentes en España (Península y Baleares).
+Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +6 €; envío 15 €; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).
 
 ### Planes y precios
 
@@ -195,19 +195,19 @@ Los tres planes reescriben lo que cuentas en prosa, sin inventar contenido: el E
 Desde 79,99€ en pago único (hasta 2h de audio, entrega en PDF + EPUB). El plan de 149,99€ cubre hasta 6h y añade DOCX, MD y TXT. El de 299,99€ cubre hasta 10h con todos los formatos. Los tres incluyen portada temática generada con IA e IVA.
 
 **¿Cuánto tarda Audio a Libro en entregar el libro?**
-Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Al subir el audio se mide su duración: si supera lo que incluye tu plan, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior.
+Audio a Libro entrega el libro digital en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro». Puedes subir uno o varios audios, hasta las horas de tu plan: al subir cada uno se mide su duración y, si no cabe en lo que te queda, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior. Cuando estén todos, pulsas «Terminar y crear mi libro»: cada pago es un libro. Si lo pides también en papel, lo recibes en un plazo de hasta 15 días, impresión y envío incluidos.
 
 **¿Vale cualquier grabación? La mía es de móvil.**
-Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Si la calidad es muy baja (mucho ruido o el micro muy lejos) se te avisa antes de empezar para que decidas si recortar o volver a grabar.
+Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Cuanto mejor se entienda la voz (cerca del micro y con poco ruido de fondo), mejor sale el libro.
 
 **¿Puedo vender el libro en Amazon?**
 Sí: el libro que entrega Audio a Libro es 100% tuyo y puedes autopublicarlo (Amazon KDP, Lulu), regalarlo o venderlo sin restricciones.
 
 **¿Y si no me gusta cómo ha quedado?**
-Tras la primera entrega tienes 7 días para pedir ajustes de capítulos, títulos o portada. Las revisiones de contenido fuerte (una reescritura amplia) cuentan como sprint nuevo.
+No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien.
 
 **¿Audio a Libro entrega también el libro en papel?**
-Sí, si lo pides: al contratar marca «Lo quiero también en papel (tapa blanda)»: +6 € con Ebook, +11 € con Libro y +16 € con Libro Premium, IVA incluido. Te lo enviamos a casa por 15 € (solo Península y Baleares). La recogida en papelería llegará próximamente: consúltanos. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
+Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +6 € con Ebook, +11 € con Libro y +16 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Te lo enviamos a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. La recogida en papelería llegará próximamente: consúltanos. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
 
 ## GiroBot · Bot para Twitch con IA
 

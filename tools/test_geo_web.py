@@ -220,10 +220,13 @@ for fn in ("llms.txt", "llms-full.txt"):
     if re.search(r"reforma\s*seo|auditor[ií]a[^.\n]{0,40}grat|grat[^.\n]{0,40}auditor", t, re.I):
         falla(f"{fn}: menciona Reforma SEO o auditoría gratis")
 # 2026-11-10 (rama audiolibro-papel-20261106): con el papel, «sin versión impresa» deja de ser
-# verdad; se vigila la respuesta nueva (tapa blanda, 6/11/16 €, envío 15 €, recogida próximamente).
-if "también en papel (tapa blanda)»: +6 € con Ebook, +11 € con Libro y +16 € con Libro Premium" not in leer("llms-full.txt") \
-        or "100% digital, sin versión impresa" in leer("llms-full.txt"):
-    falla("llms-full.txt: la FAQ del papel no es la de la decisión del 10/11 (tapa blanda, 6/11/16 €, envío 15 €)")
+# verdad; se vigila la respuesta nueva (6/11/16 €, envío 15 €, recogida próximamente).
+# 2026-11-11 (D1/D3): encuadernado en espiral (no tapa blanda) y hasta 15 días.
+_llms = leer("llms-full.txt")
+if "también en papel (encuadernado en espiral)»: +6 € con Ebook, +11 € con Libro y +16 € con Libro Premium" not in _llms \
+        or "hasta 15 días" not in _llms or "tapa blanda" in _llms \
+        or "100% digital, sin versión impresa" in _llms:
+    falla("llms-full.txt: la FAQ del papel no es la de las decisiones del 10 y 11/11 (espiral, 6/11/16 €, envío 15 €, 15 días)")
 
 # 6. og:site_name ───────────────────────────────────────────────────────
 for f in paginas:
