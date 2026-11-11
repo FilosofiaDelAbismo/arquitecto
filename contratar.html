@@ -98,6 +98,7 @@
 </section>
 
 <script src="assets/js/pais-gate.js"></script>
+<script src="assets/js/recogida-punto.js"></script>
 <script>
 (function () {
   // ═══ CONTRATAR · ÚNICO BLOQUE DE CONFIGURACIÓN ═══════════════════════════
@@ -304,7 +305,19 @@
     if (prod.gate === 'audiolibro' && AAL.papel && AAL.recogida && prod.link_recogida && window.fetch) {
       // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, sigue «consultar».
       fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
-        .then(function (r) { recogidaAbierta = r.status === 200; gate.sync(); })
+        .then(function (r) {
+          recogidaAbierta = r.status === 200; gate.sync();
+          // 2026-11-11: con la recogida abierta, la ficha REAL del punto (de la API, no escrita aquí).
+          if (recogidaAbierta && window.AALRecogida) {
+            AALRecogida.cargar(function (puntos) {
+              if (!puntos) return;
+              var p = document.createElement('p');
+              p.className = 'pg-nota'; p.id = 'ct-punto';
+              p.innerHTML = AALRecogida.html(puntos);
+              caja.appendChild(p);
+            });
+          }
+        })
         .catch(function () {});
     }
     return;
