@@ -143,7 +143,10 @@ test("rama papel: contratar.html con los 6 links de papel cargados (11/11) y rec
   // la recogida solo se abre si la sonda del servidor da 200 (AUDIOLIBRO_RECOGIDA_ENABLED)
   assert.match(h, /AAL\.recogida && prod\.link_recogida && recogidaAbierta/);
   assert.match(h, /recogidaAbierta = r\.status === 200/);
-  assert.match(h, /Recogida en papelería: <strong>próximamente<\/strong>\. Consúltanos: /);
+  // 12/11 (flecos finales): la recogida sale a la vez que lo demás; sin «próximamente». Este texto solo
+  // sale si la sonda falla (red de seguridad), nunca como botón de pago.
+  assert.match(h, /Recogida en papelería: ahora mismo no se puede pagar desde aquí\. Escríbenos: /);
+  assert.doesNotMatch(h, /próximamente<\/strong>/i);
   assert.match(h, /href="tel:\+34743088655"/);
   assert.match(h, /href="https:\/\/wa\.me\/34743088655"/);
   assert.doesNotMatch(h, /_fisico: \{/);                                  // diseño viejo fuera
@@ -151,6 +154,7 @@ test("rama papel: contratar.html con los 6 links de papel cargados (11/11) y rec
   for (const [sup, tot] of [["3,50", "98,49"], ["5,00", "169,99"], ["10,00", "324,99"]]) {
     assert.match(h, new RegExp(`papel_eur: "${sup}", total_envio: "${tot}"`));
   }
+  // 12/11: «gratis» solo en la ficha que pinta la API (recogida-punto.js), no escrito en contratar.html.
   const recogidaGratis = /recogida[^.]{0,40}gratis/i;
   assert.doesNotMatch(h, recogidaGratis);
 });

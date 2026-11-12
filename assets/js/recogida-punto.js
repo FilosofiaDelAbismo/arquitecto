@@ -1,11 +1,11 @@
 /* Audio a Libro · PUNTO DE RECOGIDA (2026-11-11).
  * La ficha (nombre, dirección, Google Maps y web de la papelería) sale de la API
  * (GET /audioalibro/cliente/recogida/punto, datos de la papelería con recogida=1), nunca
- * escrita a mano aquí. Con la recogida apagada la API da 404 y NO se toca nada: se queda
- * el texto «próximamente, consultar 743 08 86 55» que lleva el HTML.
+ * escrita a mano aquí. Si la API no responde (404 o caída) NO se toca nada: se queda el texto
+ * normal que lleva el HTML (12/11: «Recogida en papelería (gratis)…», sin «próximamente»).
  *
  * Uso:
- *   <span data-aal-recogida>Recogida en papelería: próximamente…</span>   (se sustituye solo)
+ *   <span data-aal-recogida>Recogida en papelería (gratis): …</span>   (se sustituye solo)
  *   AALRecogida.cargar(function (puntos) { … AALRecogida.html(puntos) … })  (contratar.html)
  */
 (function () {

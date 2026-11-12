@@ -205,12 +205,14 @@
   //   papel: true cuando existan los 3 link_envio (lo pone activar_audiolibro_fisico_stripe.py).
   //   recogida: true SOLO cuando haya papelería con acuerdo y los 3 link_recogida; además el
   //   servidor tiene que tener AUDIOLIBRO_RECOGIDA_ENABLED (sonda OPTIONS sin datos). Si no,
-  //   la recogida sale como «Próximamente · consultar», nunca como pago.
+  //   la recogida sale como «no disponible ahora · escríbenos», nunca como pago.
+  //   2026-11-12 (flecos finales): la recogida sale A LA VEZ que todo lo demás; ya no hay
+  //   «próximamente». Este texto es solo la red de seguridad (flag apagado o API caída).
   var AAL = {
     papel: true,               // AAL_PAPEL
     recogida: true,            // AAL_RECOGIDA
     sondaRecogida: "https://api.arquitectodigital.io/audioalibro/cliente/recogida",
-    consultar: 'Recogida en papelería: <strong>próximamente</strong>. Consúltanos: ' +
+    consultar: 'Recogida en papelería: ahora mismo no se puede pagar desde aquí. Escríbenos: ' +
                '<a href="tel:+34743088655">743 08 86 55</a> (teléfono / ' +
                '<a href="https://wa.me/34743088655" target="_blank" rel="noopener">WhatsApp</a>).'
   };

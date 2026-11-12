@@ -41,12 +41,15 @@ test("recogida apagada (404) → null y no se toca el texto «próximamente»", 
   assert.equal(pedidas[0], "https://api.arquitectodigital.io/audioalibro/cliente/recogida/punto");
 });
 
-test("audio-libro.html y contratar.html: fallback «próximamente» + script", () => {
+test("audio-libro.html y contratar.html: recogida en MODO NORMAL (12/11) + script", () => {
   const al = readFileSync(join(RAIZ, "audio-libro.html"), "utf8");
   const spansHtml = al.match(/<span data-aal-recogida>[\s\S]*?<\/span>/g) || [];
   assert.equal(spansHtml.length, 3);
-  assert.ok(spansHtml.every((s) => /próximamente/.test(s)));
-  assert.match(spansHtml[0], /743 08 86 55/);
+  // 12/11 (flecos finales): la recogida sale a la vez que todo lo demás: gratis, sin «próximamente»;
+  // la ficha del punto (nombre, dirección, Maps, web) la pone la API encima de este texto.
+  assert.ok(spansHtml.every((s) => /gratis/.test(s) && !/próximamente|743 08 86 55/.test(s)));
+  assert.match(spansHtml[0], /El Puerto de Santa María/);
+  assert.doesNotMatch(al, /próximamente/i);
   assert.match(al, /<script defer src="assets\/js\/recogida-punto\.js"><\/script>/);
   assert.doesNotMatch(al, /maps\.app\.goo\.gl|google\.com\/maps/);       // nada escrito a mano
   const ct = readFileSync(join(RAIZ, "contratar.html"), "utf8");
