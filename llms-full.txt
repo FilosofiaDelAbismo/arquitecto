@@ -189,7 +189,28 @@ Convierte tus audios, podcasts o conferencias en un libro digital con transcripc
 
 Los tres planes reescriben lo que cuentas en prosa, sin inventar contenido: el Ebook en estilo neutro, el Libro en prosa literaria y el Libro Premium en prosa literaria cuidada.
 
+### Cómo se crea tu libro
+
+1. Subes tus audios desde tu portal, tantos como quieras hasta las horas de tu plan (2 h, 6 h o 10 h); mp3, wav o m4a, también del móvil. Antes de terminar puedes cambiar el orden o quitar alguno.
+2. Se comprueba cada audio (que se puede usar y que la voz se entiende); si uno no sirve, te avisamos para volver a grabarlo o quitarlo.
+3. Transcripción: tu voz se pasa a texto en nuestro propio servidor; los audios no salen de él.
+4. Capítulos: cada audio es un capítulo y, si al grabar dices «capítulo 2», ahí empieza otro. No se pierde nada de lo que cuentas.
+5. Reescritura en prosa con el estilo del plan (neutro en Ebook, prosa literaria en Libro, prosa literaria cuidada en Libro Premium), sin inventar contenido; en Libro y Libro Premium se iguala además el estilo de todos los capítulos.
+6. Índice, títulos de capítulo y portada temática generada con IA, con el título y tu nombre de autor.
+7. Formatos: PDF y EPUB (Ebook); PDF, EPUB, DOCX, MD y TXT (Libro y Libro Premium).
+8. Control de calidad automático del contenido; si no lo pasa, no se entrega sin revisarlo.
+9. Revisión y entrega: lo revisamos y te lo enviamos por WhatsApp (o por email si lo prefieres), en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro».
+
 ### Preguntas frecuentes
+
+**¿Cómo se crea el libro a partir de mis audios?**
+Pasamos tu voz a texto en nuestro propio servidor (tus audios no salen de él), dividimos el texto en capítulos (cada audio es un capítulo y, si al grabar dices «capítulo 2», ahí empieza otro), lo reescribimos en prosa con el estilo de tu plan sin inventar contenido y le ponemos índice, títulos y una portada temática generada con IA. Una revisión automática comprueba el contenido y, antes de entregarlo, lo revisamos nosotros y te lo enviamos por WhatsApp (o por email si lo prefieres).
+
+**¿Cuántos audios puedo subir?**
+Tantos como quieras, mientras no pases de las horas de tu plan (2 h, 6 h o 10 h en total). Cada audio se mide al subirlo; hasta que pulsas «Terminar y crear mi libro» puedes cambiar el orden o quitar alguno. Vale cualquier grabación en mp3, wav o m4a, también del móvil.
+
+**¿Qué pasa con mis audios?**
+Se pasan a texto en nuestro propio servidor y no salen de él. Se borran 5 días después de que tu libro esté hecho, y el libro y sus archivos, a los 90 días. Si no llegas a pulsar «Terminar y crear mi libro», tus audios se borran a los 60 días del pago o de tu última subida.
 
 **¿Cuánto cuesta convertir mis audios en un libro?**
 Desde 79,99€ en pago único (hasta 2h de audio, entrega en PDF + EPUB). El plan de 149,99€ cubre hasta 6h y añade DOCX, MD y TXT. El de 299,99€ cubre hasta 10h con todos los formatos. Los tres incluyen portada temática generada con IA e IVA.
