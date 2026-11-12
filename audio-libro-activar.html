@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <script defer src="assets/cookies.js"></script>
+<script defer src="assets/js/pap-ref.js"></script>
 </head>
 <body>
 
@@ -53,6 +54,12 @@
   <form id="aal-form" style="margin-top: 24px; display: grid; gap: 14px;">
     <input id="aal-email" type="email" required autocomplete="email" placeholder="tu@email.com"
       style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff;">
+    <div id="aal-pap" style="display:none;">
+      <label for="aal-pap-cod" style="display:block; margin-bottom: 6px;">¿Te lo recomendó una papelería? Escribe su código (opcional)</label>
+      <input id="aal-pap-cod" type="text" maxlength="12" placeholder="PAP-XXXX" autocomplete="off" autocapitalize="characters"
+        style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; width: 100%; box-sizing: border-box;">
+      <p style="color: var(--text-dim); font-size: 0.9em; margin: 6px 0 0;">Si no, déjalo en blanco y pulsa «Activar mi subida».</p>
+    </div>
     <button type="submit" class="btn-primary" id="aal-enviar">Activar mi subida →</button>
   </form>
   <div id="aal-msg" role="status" style="margin-top: 20px; line-height: 1.6;"></div>
@@ -73,6 +80,9 @@
   var sid = qs.get("session_id") || "";
   var form = document.getElementById("aal-form"), msg = document.getElementById("aal-msg");
   if (!sid) { form.style.display = "none"; document.getElementById("aal-sin").style.display = "block"; return; }
+  // 2026-11-12: código de la papelería al activar (solo si el pago no traía ninguno; lo decide el servidor).
+  var papCaja = document.getElementById("aal-pap"), papCod = document.getElementById("aal-pap-cod");
+  var preguntado = false;
   function fmt(min) { if (!min) return "—"; var h = Math.floor(min / 60), m = min % 60; return h ? (h + " h" + (m ? " " + m + " min" : "")) : (m + " min"); }
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -81,7 +91,9 @@
     try {
       var r = await fetch(API + "/audioalibro/cliente/activar", {
         method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({session_id: sid, email: document.getElementById("aal-email").value})
+        body: JSON.stringify(Object.assign({session_id: sid, email: document.getElementById("aal-email").value,
+                                            preguntar: true},
+                                           preguntado ? {codigo_papeleria: papCod.value.trim()} : {}))
       });
       var d = r.status === 404 ? {ok: false, reason: "La subida todavía no está abierta. Escríbenos desde contacto."} : await r.json();
       if (d.ok) {
@@ -93,7 +105,17 @@
         document.getElementById("aal-ir").href = API + "/audioalibro/app#" + encodeURIComponent(d.token);
         document.getElementById("aal-ok").style.display = "block";
         history.replaceState(null, "", location.pathname);
+      } else if (d.pregunta_codigo) {
+        // El pago no trae código de papelería: se pregunta (opcional), relleno con el del QR si lo hay.
+        if (!preguntado && !papCod.value && window.AALPap) papCod.value = AALPap.codigo() || "";
+        preguntado = true;
+        papCaja.style.display = "block";
+        msg.textContent = d.reason || "";
+        msg.style.color = d.codigo_invalido ? "#ff6b6b" : "";
+        btn.disabled = false;
+        (d.codigo_invalido ? papCod : btn).focus();
       } else {
+        msg.style.color = "";
         msg.textContent = d.reason || "No se pudo activar.";
         if (d.en_revision) {
           // 2026-11-10: pago en revisión (país/territorio o pedido que no cuadra). Sin código.
