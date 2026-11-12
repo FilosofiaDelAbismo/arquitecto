@@ -98,6 +98,7 @@
 </section>
 
 <script src="assets/js/pais-gate.js"></script>
+<script src="assets/js/pap-ref.js"></script>
 <script src="assets/js/recogida-punto.js"></script>
 <script>
 (function () {
@@ -266,6 +267,15 @@
   };
   // ═════════════════════════════════════════════════════════════════════════
 
+  // 2026-11-11: QR de la papelería (assets/js/pap-ref.js) → client_reference_id=PAP-XXXX en el pago.
+  function conRefPap(cfg) {
+    var d0 = cfg.destino;
+    cfg.destino = function (e) {
+      var d = d0 ? d0(e) : null;
+      return (d && d.pagar && window.AALPap) ? { pagar: AALPap.conRef(d.pagar) } : d;
+    };
+    return cfg;
+  }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   var clave = (new URLSearchParams(location.search).get('p') || '').trim();
   var prod = Object.prototype.hasOwnProperty.call(CONTRATAR.productos, clave) ? CONTRATAR.productos[clave] : null;
@@ -301,7 +311,7 @@
     document.getElementById('ct-pie').textContent = g.pie;
     var caja = document.getElementById('ct-gate');
     caja.hidden = false;
-    var gate = PaisGate.montar(caja, g.cfg(prod, pagar));
+    var gate = PaisGate.montar(caja, conRefPap(g.cfg(prod, pagar)));
     if (prod.gate === 'audiolibro' && AAL.papel && AAL.recogida && prod.link_recogida && window.fetch) {
       // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, sigue «consultar».
       fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
