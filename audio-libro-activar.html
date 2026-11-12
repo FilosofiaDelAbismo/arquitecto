@@ -60,6 +60,12 @@
         style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; width: 100%; box-sizing: border-box;">
       <p style="color: var(--text-dim); font-size: 0.9em; margin: 6px 0 0;">Si no, déjalo en blanco y pulsa «Activar mi subida».</p>
     </div>
+    <div id="aal-punto" style="display:none;">
+      <label for="aal-punto-sel" style="display:block; margin-bottom: 6px;">¿En qué papelería recoges tu libro en papel?</label>
+      <select id="aal-punto-sel"
+        style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; width: 100%; box-sizing: border-box;"></select>
+      <p id="aal-punto-ficha" style="color: var(--text-dim); font-size: 0.9em; margin: 6px 0 0;"></p>
+    </div>
     <button type="submit" class="btn-primary" id="aal-enviar">Activar mi subida →</button>
   </form>
   <div id="aal-msg" role="status" style="margin-top: 20px; line-height: 1.6;"></div>
@@ -84,6 +90,30 @@
   // 2026-11-12: código de la papelería al activar (solo si el pago no traía ninguno; lo decide el servidor).
   var papCaja = document.getElementById("aal-pap"), papCod = document.getElementById("aal-pap-cod");
   var preguntado = false;
+  // 2026-11-12 (E1): punto de recogida al activar (solo si el pago de recogida no trae ninguno; lo decide el
+  // servidor y manda la lista de puntos). «Aún no lo sé» → «por elegir» y te preguntamos nosotros.
+  var puntoCaja = document.getElementById("aal-punto"), puntoSel = document.getElementById("aal-punto-sel");
+  var puntoFicha = document.getElementById("aal-punto-ficha"), puntosLista = [], preguntadoPunto = false;
+  var CIUDADES = ["El Puerto de Santa María", "Jerez de la Frontera", "Cádiz"];
+  function escH(t) { var e = document.createElement("div"); e.textContent = t == null ? "" : String(t); return e.innerHTML; }
+  function pintarPuntos(lista) {
+    puntosLista = lista || [];
+    var grupos = {};
+    puntosLista.forEach(function (p) { (grupos[p.ciudad || "Otras"] = grupos[p.ciudad || "Otras"] || []).push(p); });
+    var orden = Object.keys(grupos).sort(function (a, b) {
+      var ia = CIUDADES.indexOf(a), ib = CIUDADES.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    puntoSel.innerHTML = '<option value="">Elige la papelería…</option>' + orden.map(function (c) {
+      return '<optgroup label="' + escH(c) + '">' + grupos[c].map(function (p) {
+        return '<option value="' + escH(p.id) + '">' + escH(p.nombre) + (p.direccion ? " · " + escH(p.direccion) : "") + "</option>";
+      }).join("") + "</optgroup>";
+    }).join("") + '<option value="">Aún no lo sé (os lo digo después)</option>';
+  }
+  puntoSel.addEventListener("change", function () {
+    var p = puntosLista.filter(function (x) { return x.id === puntoSel.value; })[0];
+    puntoFicha.innerHTML = p ? escH([p.direccion, p.ciudad].filter(Boolean).join(", ")) +
+      (/^https:\/\//.test(p.maps_url || "") ? ' · <a href="' + escH(p.maps_url) + '" target="_blank" rel="noopener" style="color: var(--orange);">Ver en Google Maps</a>' : "") : "";
+  });
   function fmt(min) { if (!min) return "—"; var h = Math.floor(min / 60), m = min % 60; return h ? (h + " h" + (m ? " " + m + " min" : "")) : (m + " min"); }
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -94,7 +124,8 @@
         method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify(Object.assign({session_id: sid, email: document.getElementById("aal-email").value,
                                             preguntar: true},
-                                           preguntado ? {codigo_papeleria: papCod.value.trim()} : {}))
+                                           preguntado ? {codigo_papeleria: papCod.value.trim()} : {},
+                                           preguntadoPunto ? {punto_recogida: puntoSel.value} : {}))
       });
       var d = r.status === 404 ? {ok: false, reason: "La subida todavía no está abierta. Escríbenos desde contacto."} : await r.json();
       if (d.ok) {
@@ -106,7 +137,17 @@
         document.getElementById("aal-ir").href = API + "/audioalibro/app#" + encodeURIComponent(d.token);
         document.getElementById("aal-ok").style.display = "block";
         history.replaceState(null, "", location.pathname);
-      } else if (d.pregunta_codigo) {
+      } else if (d.pregunta_codigo || d.pregunta_punto) {
+        if (d.pregunta_punto) {
+          if (!preguntadoPunto || d.punto_invalido) pintarPuntos(d.puntos);
+          preguntadoPunto = true;
+          puntoCaja.style.display = "block";
+        }
+        if (!d.pregunta_codigo) {
+          msg.textContent = d.reason || ""; msg.style.color = d.punto_invalido ? "#ff6b6b" : "";
+          btn.disabled = false; puntoSel.focus();
+          return;
+        }
         // El pago no trae código de papelería: se pregunta (opcional), relleno con el del QR si lo hay.
         if (!preguntado && !papCod.value && window.AALPap) papCod.value = AALPap.codigo() || "";
         preguntado = true;
