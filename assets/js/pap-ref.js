@@ -1,34 +1,51 @@
-/* pap-ref.js — código de la PAPELERÍA que trae el QR (2026-11-11, Audio a Libro).
+/* pap-ref.js — código de la PAPELERÍA que trae el QR (Audio a Libro; 11/11, rehecho el 12/11).
  *
- * El QR de cada papelería lleva a audio-libro.html?pap=PAP-XXXX. Este script:
- *  1. valida el código (solo PAP- + 4 caracteres del alfabeto sin 0/O/1/I/L); uno inválido se ignora;
- *  2. lo guarda mientras el cliente navega (sessionStorage; si no se puede, localStorage; todo con
- *     try/catch). Si no hay almacenamiento, lo mantiene en los enlaces internos (?pap=…);
- *  3. AALPap.conRef(url) añade client_reference_id=PAP-XXXX a un Payment Link de Stripe
- *     (buy.stripe.com). Stripe lo devuelve en la sesión: el servidor atribuye la comisión.
+ * El QR de cada papelería lleva a audio-libro.html?pap=PAP-XXXX. Capas, de más a menos automática:
+ *  1. Valida el código (PAP- + 4 caracteres del alfabeto sin 0/O/1/I/L). Uno inválido se ignora
+ *     (ni se guarda ni se propaga, y no pisa uno válido).
+ *  2. PROPAGACIÓN POR URL: mientras el cliente navega, TODOS los enlaces internos (mismo origen: la
+ *     ficha, contratar, condiciones, activar, FAQ, menú…) llevan ?pap=PAP-XXXX. Así no depende del
+ *     almacenamiento del navegador. Se marcan al cargar y, además, en el clic (enlaces que se pintan
+ *     después).
+ *  3. Apoyo: sessionStorage (dura la pestaña; con try/catch). Lo usa audio-libro-activar.html, adonde
+ *     Stripe devuelve sin ?pap=.
+ *  4. AALPap.conRef(url) añade client_reference_id=PAP-XXXX a un Payment Link (buy.stripe.com).
+ *  5. PERSISTIR_DIAS: código guardado en localStorage durante N días (más de una sesión). PREPARADO
+ *     pero APAGADO (0): pendiente de Datcon (¿requiere consentimiento? normativa de cookies / LSSI).
  * No envía nada a ningún sitio ni pone cookies. Sin código, todo queda igual que antes.
  */
 (function (global) {
   "use strict";
   var RE = /^PAP-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/;
   var CLAVE = "aal_pap";
-  var enMemoria = null, sinAlmacen = false;
+  var PERSISTIR_DIAS = 0;            // 0 = APAGADO (pendiente de Datcon). p. ej. 30 para encenderlo.
+  var enMemoria = null;
 
   function valido(c) { c = String(c == null ? "" : c).trim().toUpperCase(); return RE.test(c) ? c : null; }
 
   function guardar(c) {
     enMemoria = c;
-    try { global.sessionStorage.setItem(CLAVE, c); return; } catch (e) { /* sigue */ }
-    try { global.localStorage.setItem(CLAVE, c); return; } catch (e) { /* sigue */ }
-    sinAlmacen = true;
+    try { global.sessionStorage.setItem(CLAVE, c); } catch (e) { /* sin sessionStorage: va por la URL */ }
+    if (PERSISTIR_DIAS > 0) {
+      try {
+        global.localStorage.setItem(CLAVE, JSON.stringify({ c: c, hasta: Date.now() + PERSISTIR_DIAS * 864e5 }));
+      } catch (e) { /* sigue */ }
+    }
+  }
+
+  function deLocal() {
+    if (!(PERSISTIR_DIAS > 0)) return null;
+    try {
+      var o = JSON.parse(global.localStorage.getItem(CLAVE) || "null");
+      return o && typeof o.hasta === "number" && o.hasta > Date.now() ? valido(o.c) : null;
+    } catch (e) { return null; }
   }
 
   function leer() {
     if (enMemoria) return enMemoria;
     var c = null;
     try { c = valido(global.sessionStorage.getItem(CLAVE)); } catch (e) { c = null; }
-    if (!c) { try { c = valido(global.localStorage.getItem(CLAVE)); } catch (e) { c = null; } }
-    return c;
+    return c || deLocal();
   }
 
   function desdeUrl(href) {
@@ -49,20 +66,29 @@
     }
   }
 
-  // Sin almacenamiento: el código viaja en los enlaces internos de la web (mismo origen, .html).
-  function marcarEnlaces() {
+  // Enlace interno (mismo origen, página de la web) → con ?pap=PAP-XXXX. Las anclas de la misma
+  // página (#…), los enlaces externos, tel:, mailto: y los ficheros (pdf, xml, imágenes…) no se tocan.
+  function conPap(h) {
     var c = leer();
-    if (!c || !sinAlmacen || !global.document) return;
-    Array.prototype.forEach.call(global.document.querySelectorAll("a[href]"), function (a) {
-      var h = a.getAttribute("href") || "";
-      if (h.charAt(0) === "#") return;                 // ancla de la misma página: no se toca
-      try {
-        var u = new URL(h, global.location.href);
-        if (u.origin !== global.location.origin || !/\.html$|\/$/.test(u.pathname)) return;
-        u.searchParams.set("pap", c);
-        a.setAttribute("href", u.pathname + u.search + u.hash);
-      } catch (e) { /* enlace raro: se deja */ }
-    });
+    if (!c || !h || h.charAt(0) === "#") return h;
+    try {
+      var u = new URL(h, global.location.href);
+      if (u.origin !== global.location.origin) return h;
+      if (!/(\.html|\/)$/.test(u.pathname) && /\.[a-z0-9]{1,5}$/i.test(u.pathname)) return h;
+      u.searchParams.set("pap", c);
+      return u.pathname + u.search + u.hash;
+    } catch (e) { return h; }
+  }
+
+  function marcar(a) {
+    var h = a.getAttribute("href") || "";
+    var n = conPap(h);
+    if (n !== h) a.setAttribute("href", n);
+  }
+
+  function marcarEnlaces() {
+    if (!leer() || !global.document) return;
+    Array.prototype.forEach.call(global.document.querySelectorAll("a[href]"), marcar);
   }
 
   var deUrl = global.location ? desdeUrl(global.location.href) : null;
@@ -70,6 +96,12 @@
   if (global.document) {
     if (global.document.readyState === "loading") global.document.addEventListener("DOMContentLoaded", marcarEnlaces);
     else marcarEnlaces();
+    // Enlaces que se pintan después (menú, botones de contratar…): se marcan al hacer clic.
+    global.document.addEventListener("click", function (ev) {
+      var a = ev && ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) marcar(a);
+    }, true);
   }
-  global.AALPap = { codigo: codigo, conRef: conRef, valido: valido, RE: RE };
+  global.AALPap = { codigo: codigo, conRef: conRef, conPap: conPap, valido: valido, RE: RE,
+                    PERSISTIR_DIAS: PERSISTIR_DIAS };
 })(typeof window !== "undefined" ? window : globalThis);
