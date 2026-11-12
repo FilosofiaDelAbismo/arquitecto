@@ -217,6 +217,10 @@
                '<a href="https://wa.me/34743088655" target="_blank" rel="noopener">WhatsApp</a>).'
   };
   var recogidaAbierta = false;
+  // 2026-11-12 (E1): una papelería de recogida en cada ciudad (El Puerto, Jerez y Cádiz). El cliente elige
+  // dónde recoge; su id público (REC-XXXX, de la API) viaja al pago en el client_reference_id, junto al
+  // PAP del QR si lo hay («PAP-XXXX_REC-XXXX»): el QR sigue siendo el de la comisión, recoja donde recoja.
+  var punto = { lista: null, sel: "", caja: null };
   var GATES = {
     audiolibro: {
       pie: "Pago seguro con Stripe. Precios con IVA incluido. Solo para particulares residentes en España (Península y Baleares).",
@@ -258,8 +262,11 @@
             if (!e.papel) return prod.link ? { pagar: prod.link } : null;
             if (e.entrega === "envio") return prod.link_envio ? { pagar: prod.link_envio } : null;
             if (e.entrega === "recogida") {
-              return (AAL.recogida && prod.link_recogida && recogidaAbierta)
-                ? { pagar: prod.link_recogida } : { consultar: { html: AAL.consultar } };
+              if (!(AAL.recogida && prod.link_recogida && recogidaAbierta)) return { consultar: { html: AAL.consultar } };
+              // Con la lista cargada hay que elegir el punto. Sin lista (API caída), se paga igual y el punto
+              // se pide al activar.
+              if (punto.lista && !punto.sel) return { consultar: { html: "Elige en qué papelería recoges tu libro." } };
+              return { pagar: prod.link_recogida };
             }
             return null;
           }
@@ -274,9 +281,24 @@
     var d0 = cfg.destino;
     cfg.destino = function (e) {
       var d = d0 ? d0(e) : null;
-      return (d && d.pagar && window.AALPap) ? { pagar: AALPap.conRef(d.pagar) } : d;
+      if (!(d && d.pagar)) return d;
+      var u = window.AALPap ? AALPap.conRef(d.pagar) : d.pagar;
+      if (e.papel && e.entrega === "recogida" && punto.sel) u = conPunto(u, punto.sel);
+      return { pagar: u };
     };
     return cfg;
+  }
+  // 2026-11-12 (E1): añade el punto de recogida (REC-XXXX) al client_reference_id, sin pisar el PAP del QR.
+  function conPunto(link, rec) {
+    if (!/^REC-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/.test(rec || "")) return link;
+    try {
+      var u = new URL(link);
+      var previo = (u.searchParams.get("client_reference_id") || "").split("_").filter(function (t) {
+        return t && !/^REC-/.test(t);
+      });
+      u.searchParams.set("client_reference_id", previo.concat([rec]).join("_"));
+      return u.toString();
+    } catch (err) { return link; }
   }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   var clave = (new URLSearchParams(location.search).get('p') || '').trim();
@@ -319,15 +341,35 @@
       fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
         .then(function (r) {
           recogidaAbierta = r.status === 200; gate.sync();
-          // 2026-11-11: con la recogida abierta, la ficha REAL del punto (de la API, no escrita aquí).
+          // 2026-11-12 (E1): con la recogida abierta, el SELECTOR del punto de recogida (lista de la API, por
+          // ciudad). Con el QR de una papelería que es punto, viene preseleccionada (se puede cambiar).
           if (recogidaAbierta && window.AALRecogida) {
-            AALRecogida.cargar(function (puntos) {
-              if (!puntos) return;
-              var p = document.createElement('p');
-              p.className = 'pg-nota'; p.id = 'ct-punto';
-              p.innerHTML = AALRecogida.html(puntos);
-              caja.appendChild(p);
-            });
+            AALRecogida.cargar(function (d) {
+              if (!d) return;
+              var f = document.createElement('fieldset');
+              f.className = 'pg-radio'; f.id = 'ct-punto';
+              f.innerHTML = '<legend>¿Dónde lo recoges? <span class="req-mark" aria-hidden="true">*</span></legend>' +
+                '<select id="ct-punto-sel" aria-label="Papelería de recogida">' + AALRecogida.select(d.puntos, d.preseleccion) +
+                '</select><p class="pg-nota" id="ct-punto-ficha"></p>';
+              var ent = caja.querySelector('input[name="pg-op-entrega"]');
+              var ancla = ent && ent.closest('.pg-opcion');
+              if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(f, ancla.nextSibling);
+              else caja.appendChild(f);
+              var sel = f.querySelector('select'), fichaP = f.querySelector('#ct-punto-ficha');
+              function elegir() {
+                punto.sel = sel.value;
+                var p = d.puntos.filter(function (x) { return x.id === sel.value; })[0];
+                fichaP.innerHTML = p ? AALRecogida.ficha(p) : '';
+                gate.sync();
+              }
+              sel.addEventListener('change', elegir);
+              punto.lista = d.puntos; punto.caja = f;
+              // Solo se ve con «papel» + «Recogida en papelería» (los manejadores del gate van antes).
+              function ver() { f.hidden = !(gate.estado.papel && gate.estado.entrega === 'recogida'); }
+              caja.addEventListener('change', ver);
+              ver();
+              elegir();
+            }, window.AALPap && AALPap.codigo());
           }
         })
         .catch(function () {});
