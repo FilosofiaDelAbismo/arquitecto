@@ -148,7 +148,7 @@ test("rama papel: contratar.html con los 6 links de papel cargados (11/11) y rec
   assert.match(h, /href="https:\/\/wa\.me\/34743088655"/);
   assert.doesNotMatch(h, /_fisico: \{/);                                  // diseño viejo fuera
   assert.doesNotMatch(h, /29,99 € papel|6,99 €/);
-  for (const [sup, tot] of [["6,00", "100,99"], ["11,00", "175,99"], ["16,00", "330,99"]]) {
+  for (const [sup, tot] of [["3,50", "98,49"], ["5,00", "169,99"], ["10,00", "324,99"]]) {
     assert.match(h, new RegExp(`papel_eur: "${sup}", total_envio: "${tot}"`));
   }
   const recogidaGratis = /recogida[^.]{0,40}gratis/i;

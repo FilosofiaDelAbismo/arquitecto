@@ -179,7 +179,7 @@ No. El servicio es solo para clientes con domicilio fiscal en España.
 
 URL: https://arquitectodigital.io/audio-libro.html
 
-Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +6 €; envío 15 €; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).
+Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +3,50 €; envío 15 €; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).
 
 ### Planes y precios
 
@@ -207,7 +207,7 @@ Sí: el libro que entrega Audio a Libro es 100% tuyo y puedes autopublicarlo (Am
 No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien.
 
 **¿Audio a Libro entrega también el libro en papel?**
-Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +6 € con Ebook, +11 € con Libro y +16 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. La recogida en papelería llegará próximamente: consúltanos. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
+Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. La recogida en papelería llegará próximamente: consúltanos. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
 
 ## GiroBot · Bot para Twitch con IA
 
