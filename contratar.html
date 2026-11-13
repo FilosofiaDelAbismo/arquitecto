@@ -348,7 +348,10 @@
               if (!d) return;
               var f = document.createElement('fieldset');
               f.className = 'pg-radio'; f.id = 'ct-punto';
-              f.innerHTML = '<legend>¿Dónde lo recoges? <span class="req-mark" aria-hidden="true">*</span></legend>' +
+              // 2026-11-13: con UN solo punto no se pide elegir: sale ese punto preseleccionado.
+              var unico = AALRecogida.validos(d.puntos).length === 1;
+              f.innerHTML = (unico ? '<legend>Lo recoges en</legend>'
+                                   : '<legend>¿Dónde lo recoges? <span class="req-mark" aria-hidden="true">*</span></legend>') +
                 '<select id="ct-punto-sel" aria-label="Papelería de recogida">' + AALRecogida.select(d.puntos, d.preseleccion) +
                 '</select><p class="pg-nota" id="ct-punto-ficha"></p>';
               var ent = caja.querySelector('input[name="pg-op-entrega"]');

@@ -1,7 +1,8 @@
 /* Audio a Libro · PUNTOS DE RECOGIDA (2026-11-11; varios puntos el 2026-11-12, E1).
  * La lista (id público REC-XXXX, nombre, ciudad, dirección, Google Maps y web de cada papelería) sale de la
  * API (GET /audioalibro/cliente/recogida/punto: papelerías activas con recogida=1), nunca escrita a mano.
- * Hay una papelería de recogida en cada ciudad: El Puerto de Santa María, Jerez de la Frontera y Cádiz.
+ * 2026-11-13: los textos fijos llevan <span data-aal-recogida-donde> con el texto genérico («papelerías
+ * colaboradoras de la provincia de Cádiz») y se cambia por las ciudades de los puntos DADOS DE ALTA.
  * Si la API no responde (404 o caída) NO se pinta nada: se queda el texto normal del HTML.
  *
  * Uso:
@@ -57,8 +58,26 @@
     }).join("");
   }
 
+  // 2026-11-13: texto de los textos FIJOS («Recogida en …») con SOLO los puntos dados de alta (de la API).
+  // Un punto → «la papelería colaboradora de <ciudad>»; varios → «papelerías colaboradoras de A, B o C».
+  function donde(puntos) {
+    var ciudades = porCiudad(puntos).map(function (g) { return g[0]; });
+    if (!ciudades.length) return "";
+    var lista = ciudades.length === 1 ? ciudades[0]
+      : ciudades.slice(0, -1).join(", ") + " o " + ciudades[ciudades.length - 1];
+    return ((puntos || []).length === 1 ? "la papelería colaboradora de " : "papelerías colaboradoras de ") + lista;
+  }
+
+  function validos(puntos) { return (puntos || []).filter(function (p) { return RE_REC.test(p.id || ""); }); }
+
   // <option>s del selector (agrupadas por ciudad). Solo ids REC válidos.
+  // 2026-11-13: con UN solo punto no se pide elegir: sale ese punto preseleccionado (sin «Elige…»).
   function select(puntos, pre) {
+    var v = validos(puntos);
+    if (v.length === 1) {
+      return '<option value="' + esc(v[0].id) + '" selected>' + esc(v[0].nombre) +
+             (v[0].direccion ? " · " + esc(v[0].direccion) : "") + "</option>";
+    }
     return '<option value="">Elige la papelería…</option>' + porCiudad(puntos).map(function (g) {
       return '<optgroup label="' + esc(g[0]) + '">' + g[1].filter(function (p) { return RE_REC.test(p.id || ""); })
         .map(function (p) {
@@ -84,12 +103,15 @@
   }
 
   window.AALRecogida = { cargar: cargar, ficha: ficha, seccion: seccion, select: select, porCiudad: porCiudad,
-                         CIUDADES: CIUDADES, RE_REC: RE_REC };
+                         donde: donde, validos: validos, CIUDADES: CIUDADES, RE_REC: RE_REC };
   function montar() {
     var els = document.querySelectorAll("[data-aal-puntos]");
-    if (!els.length) return;
+    var dondes = document.querySelectorAll("[data-aal-recogida-donde]");
+    if (!els.length && !dondes.length) return;
     cargar(function (d) {
-      if (!d) return;                       // sin papelerías dadas de alta: la sección no se pinta
+      if (!d) return;                       // sin API o sin puntos: se queda el texto genérico del HTML
+      var txt = donde(d.puntos);
+      for (var j = 0; j < dondes.length; j++) if (txt) dondes[j].textContent = txt;
       for (var i = 0; i < els.length; i++) {
         var dest = els[i].querySelector("[data-aal-puntos-lista]") || els[i];
         dest.innerHTML = seccion(d.puntos);

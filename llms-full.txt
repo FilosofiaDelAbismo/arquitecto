@@ -201,7 +201,7 @@ Los tres planes reescriben lo que cuentas en prosa, sin inventar contenido: el E
 8. Control de calidad automático del contenido; si no lo pasa, no se entrega sin revisarlo.
 9. Revisión y entrega: lo revisamos y te lo enviamos por WhatsApp (o por email si lo prefieres), en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro».
 
-Si pides el libro en papel: el mismo libro, impreso en A5 a doble cara (páginas numeradas, cada capítulo en página impar), encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro; envío a casa (15 €, Península y Baleares) o recogida gratis en una papelería colaboradora de El Puerto de Santa María, Jerez de la Frontera o Cádiz, en un plazo de hasta 15 días.
+Si pides el libro en papel: el mismo libro, impreso en A5 a doble cara (páginas numeradas, cada capítulo en página impar), encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro; envío a casa (15 €, Península y Baleares) o recogida gratis en una papelería colaboradora de la provincia de Cádiz (te mandamos por WhatsApp un código de recogida; lo enseñas en la papelería y te dan tu libro; la papelería lo guarda [PENDIENTE DATCON: plazo de recogida]), en un plazo de hasta 15 días.
 
 ### Preguntas frecuentes
 
@@ -230,7 +230,7 @@ Sí: el libro que entrega Audio a Libro es 100% tuyo y puedes autopublicarlo (Am
 No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien.
 
 **¿Audio a Libro entrega también el libro en papel?**
-Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. También puedes recogerlo gratis en una papelería colaboradora de El Puerto de Santa María, Jerez de la Frontera o Cádiz, en el mismo plazo. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
+Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz, en el mismo plazo: te mandamos por WhatsApp un código de recogida; lo enseñas en la papelería y te dan tu libro. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.
 
 ## GiroBot · Bot para Twitch con IA
 

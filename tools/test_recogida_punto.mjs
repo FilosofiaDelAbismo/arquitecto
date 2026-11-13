@@ -67,15 +67,41 @@ test("con puntos: cargar pasa el ?pap= del QR y devuelve la preselección; la se
   assert.equal(d.puntos.length, 3);
 });
 
-test("audio-libro.html: El Puerto, Jerez o Cádiz; sección «Puntos de recogida» oculta hasta tener puntos", () => {
+test("13/11: un solo punto → preseleccionado y sin «Elige…»", () => {
+  const h = R.select([PUNTOS[0]], null);
+  assert.equal(h, '<option value="REC-CCCC" selected>Papelería C · C/ Larga 1</option>');
+  assert.doesNotMatch(h, /Elige/);
+});
+
+test("13/11: texto fijo «Recogida en …» solo con los puntos dados de alta", () => {
+  assert.equal(R.donde(PUNTOS), "papelerías colaboradoras de El Puerto de Santa María, Jerez de la Frontera o Cádiz");
+  assert.equal(R.donde([PUNTOS[1]]), "la papelería colaboradora de Jerez de la Frontera");
+  assert.equal(R.donde([PUNTOS[0], P("REC-DDDD", "D", "Cádiz")]), "papelerías colaboradoras de Cádiz");
+  assert.equal(R.donde([]), "");
+});
+
+test("13/11: recogida con código; fuera el nombre para la papelería; plazo pendiente de Datcon", () => {
+  for (const f of ["audio-libro.html", "audio-libro-condiciones.html", "llms-full.txt",
+                   "blog/audio-a-libro-lo-que-el-servicio-no-20260828.html"]) {
+    const t = readFileSync(join(RAIZ, f), "utf8");
+    assert.doesNotMatch(t, /El Puerto, Jerez o Cádiz|Jerez de la Frontera o Cádiz/, f);
+    assert.doesNotMatch(t, /persona que figura en el pago|recibe tu nombre/, f);
+    assert.match(t, /c[óo]digo de recogida/, f);
+  }
+  for (const f of ["audio-libro.html", "audio-libro-condiciones.html", "llms-full.txt"]) {
+    assert.match(readFileSync(join(RAIZ, f), "utf8"), /\[PENDIENTE DATCON: plazo de recogida\]/, f);
+  }
+});
+
+test("audio-libro.html: texto genérico pintable con la API; sección «Puntos de recogida» oculta hasta tener puntos", () => {
   const al = readFileSync(join(RAIZ, "audio-libro.html"), "utf8");
-  assert.match(al, /Recogida en El Puerto, Jerez o Cádiz/);
+  assert.match(al, /Recogida en <span data-aal-recogida-donde>papelerías colaboradoras de la provincia de Cádiz<\/span>/);
   assert.match(al, /<div id="puntos-recogida" data-aal-puntos hidden>[\s\S]*?Puntos de recogida[\s\S]*?data-aal-puntos-lista/);
   assert.doesNotMatch(al, /la papelería colaboradora de El Puerto|próximamente/i);
   assert.match(al, /<script defer src="assets\/js\/recogida-punto\.js"><\/script>/);
   assert.doesNotMatch(al, /maps\.app\.goo\.gl|google\.com\/maps/);       // nada escrito a mano
   const cond = readFileSync(join(RAIZ, "audio-libro-condiciones.html"), "utf8");
-  assert.match(cond, /El Puerto de Santa María, Jerez de la Frontera o Cádiz/);
+  assert.match(cond, /papelería colaboradora de la provincia de Cádiz que elija entre las indicadas en la web/);
   assert.doesNotMatch(cond, /papelería colaboradora indicada en la web \(El Puerto/);
 });
 
