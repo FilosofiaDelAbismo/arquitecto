@@ -145,7 +145,7 @@ Sí: arquitectodigital.io es HTML estático en GitHub Pages, hecho con esta mism
 
 URL: https://arquitectodigital.io/reforma-seo.html
 
-Arreglamos los fallos de tu web, su SEO y su visibilidad en las IA (ChatGPT, Gemini…), para webs informativas y tiendas online (también Shopify), de hasta 20 páginas. En una tienda solo se toca el SEO y la visibilidad en IA (GEO), nunca los pagos, el carrito ni la seguridad. Se trabaja sobre una copia de tu web, sin pedirte acceso a tu servidor, y al terminar se compara con el original. El primer paso es una auditoría de la web. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
+Arreglamos los fallos de tu web, su SEO y su visibilidad en las IA (ChatGPT, Gemini…), para webs informativas de hasta 20 páginas. Las tiendas online no entran: les hacemos la auditoría y les ofrecemos Autoblog o Chatbot. Se trabaja sobre una copia de tu web, sin pedirte acceso a tu servidor, y al terminar se compara con el original. El primer paso es una auditoría de la web. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
 
 ### Planes y precios
 
@@ -156,7 +156,7 @@ Arreglamos los fallos de tu web, su SEO y su visibilidad en las IA (ChatGPT, Gem
 ### Preguntas frecuentes
 
 **¿Qué es la Reforma SEO de Arquitecto Digital?**
-La Reforma SEO de Arquitecto Digital arregla los fallos de una web (informativa o tienda online, también Shopify), pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan y la recomienden. No se rehace la web: se corrige la que ya tienes.
+La Reforma SEO de Arquitecto Digital arregla los fallos de una web informativa, pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan y la recomienden. No se rehace la web: se corrige la que ya tienes.
 
 **¿Cuánto cuesta la Reforma SEO?**
 La Reforma SEO cuesta 490 € en pago único, IVA e IRPF incluidos, para webs de hasta 20 páginas. El plan Crecer suma la suscripción a Autoblog Essential, 84 €/mes. El plan Completa incluye además la instalación del Chatbot: 849 € en pago único (antes 1.019 €) más 168 €/mes de suscripción (Autoblog Essential + Chatbot Light). Son pagos separados: la reforma se paga una vez y la suscripción va aparte, cada mes. Todo con IVA e IRPF incluidos. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
@@ -165,10 +165,10 @@ La Reforma SEO cuesta 490 € en pago único, IVA e IRPF incluidos, para webs de
 Con una auditoría de tu web: revisamos hasta 20 páginas y te enseñamos el informe con la nota global, los fallos más graves con su evidencia y el presupuesto cerrado. ¿Quieres una? Hablemos por WhatsApp (743 08 86 55) o desde la página de contacto.
 
 **¿Sirve para tiendas online?**
-Sí. La Reforma SEO es para webs informativas y tiendas online (también Shopify). En una tienda solo se toca el SEO y la visibilidad en IA (GEO), nunca los pagos, el carrito ni la seguridad.
+No: la Reforma es para webs informativas; a una tienda le hacemos la auditoría y le ofrecemos Autoblog o Chatbot.
 
-**¿Tocáis los pagos, el carrito o la seguridad de mi web?**
-No. Se trabaja sobre una copia de tu web y los pagos, el carrito y la seguridad no se tocan.
+**¿Tocáis los formularios, la zona privada, los pagos o la seguridad de mi web?**
+No. Se trabaja sobre una copia de tu web y los formularios, la zona privada, los pagos y la seguridad no se tocan.
 
 **¿Y si mi web tiene más de 20 páginas?**
 La Reforma SEO incluye hasta 20 páginas. Si tu web tiene más, te preparamos un presupuesto a medida tras la auditoría.
