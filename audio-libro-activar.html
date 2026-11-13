@@ -103,6 +103,17 @@
     var orden = Object.keys(grupos).sort(function (a, b) {
       var ia = CIUDADES.indexOf(a), ib = CIUDADES.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
+    // 2026-11-13: con UN solo punto no se pide elegir: sale ese punto preseleccionado.
+    var lbl = document.querySelector('label[for="aal-punto-sel"]');
+    if (puntosLista.length === 1) {
+      var u = puntosLista[0];
+      puntoSel.innerHTML = '<option value="' + escH(u.id) + '" selected>' + escH(u.nombre) +
+        (u.direccion ? " · " + escH(u.direccion) : "") + "</option>";
+      if (lbl) lbl.textContent = "Recoges tu libro en papel en:";
+      puntoSel.dispatchEvent(new Event("change"));
+      return;
+    }
+    if (lbl) lbl.textContent = "¿En qué papelería recoges tu libro en papel?";
     puntoSel.innerHTML = '<option value="">Elige la papelería…</option>' + orden.map(function (c) {
       return '<optgroup label="' + escH(c) + '">' + grupos[c].map(function (p) {
         return '<option value="' + escH(p.id) + '">' + escH(p.nombre) + (p.direccion ? " · " + escH(p.direccion) : "") + "</option>";
