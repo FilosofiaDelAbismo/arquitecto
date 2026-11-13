@@ -1,36 +1,41 @@
 # Arquitecto Digital · información completa
 
-> Versión extendida de https://arquitectodigital.io/llms.txt. Datos copiados de los datos estructurados (JSON-LD) de cada página: descripción, planes con precio y preguntas frecuentes. Precios con IVA incluido salvo que se indique. Última actualización: 2026-11-01.
+> Versión extendida de https://arquitectodigital.io/llms.txt. Datos copiados de los datos estructurados (JSON-LD) de cada página: descripción, planes con precio y preguntas frecuentes. Precios con IVA incluido salvo que se indique. Última actualización: 2026-11-07.
 
 ## Quién
 
 Arquitecto Digital es el estudio de Daniel González Barquero, ingeniero full-stack senior afincado en El Puerto de Santa María (Cádiz, España). Diseña, construye y mantiene sistemas de IA a medida para empresas: chatbots con RAG sobre tu documentación, automatización de procesos y productos digitales.
 
+Servicios: diseño web, chatbots con IA, blogs automáticos con IA, sistemas de IA a medida y cursos de IA. No es un estudio de arquitectura ni hace obras o reformas: «arquitecto digital» se refiere a software.
+
 - Web: https://arquitectodigital.io/
 - Sobre el autor: https://arquitectodigital.io/portfolio.html#sobre-mi
 - Email: daniel@arquitectodigital.io
 - Teléfono / WhatsApp: +34 743 08 86 55
-- Zona: El Puerto de Santa María (Cádiz). Atiende en toda España.
+- Horario: lunes a viernes, de 11:00 a 15:00 y de 17:00 a 21:00
+- Zonas: El Puerto de Santa María, Cádiz, Jerez de la Frontera y Chiclana de la Frontera. En remoto, toda España.
+- Ficha de Google: https://share.google/gVo3k0dbCbwYj7Q3Q
+- Redes: https://www.instagram.com/arquitecto.digital/ · https://www.facebook.com/profile.php?id=61575581849782 · https://www.linkedin.com/in/daniel-arquitecto-digital-b08696411/
 
 ## Chatbot para empresas
 
 URL: https://arquitectodigital.io/chatbot.html
 
-Chatbot con RAG sobre tus propios documentos, multi-canal (widget web + Telegram), con una comprobación determinista que bloquea cualquier cifra que no esté en tus documentos, y sin vendor lock-in. POC de 7 días por 158€ deducible del Setup; Setup a precio fijo de 529€ (widget web) u 849€ (widget web + Telegram); planes mensuales desde 84€/mes. Todos los precios con IVA incluido.
+Chatbot con RAG sobre tus propios documentos, multi-canal (widget web + Telegram), con una comprobación determinista que bloquea cualquier cifra que no esté en tus documentos, y sin vendor lock-in. POC de 7 días por 158€ (no deducible del Setup); Setup a precio fijo de 529€ (widget web) u 849€ (widget web + Telegram); planes mensuales desde 84€/mes. Todos los precios con IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España.
 
 ### Planes y precios
 
-- POC · 7 días: 158 €. RAG sobre tus documentos principales, web widget + Telegram, 7 días de operación real. Deducible del Setup si contratas. Pago único, IVA incluido.
-- Setup Widget Web: 529 €, precio fijo. Web widget integrado en tu sitio, RAG personalizado sobre tus documentos, memoria conversacional y soporte post-launch durante las primeras semanas. Pago único, IVA incluido.
-- Setup Widget Web + Telegram: 849 €, precio fijo. Widget web + bot de Telegram, RAG personalizado, memoria conversacional y soporte post-launch durante las primeras semanas. Pago único, IVA incluido.
-- Recurring Light: 84 €/mes. Hasta 1.000 mensajes/mes, canal web, soporte por email. Cancelable cuando quieras. IVA incluido.
-- Recurring Medium: 190 €/mes. Hasta 5.000 mensajes/mes, canal web, soporte por email. Cancelable cuando quieras. IVA incluido.
-- Recurring Pro: 423 €/mes. Hasta 20.000 mensajes/mes, canal web, soporte prioritario con respuesta en menos de 24h. Cancelable cuando quieras. IVA incluido.
+- POC · 7 días: 158 €. RAG sobre tus documentos principales, web widget + Telegram, 7 días de operación real. No deducible del Setup. Pago único, IVA e IRPF incluidos.
+- Setup Widget Web: 529 €, precio fijo. Web widget integrado en tu sitio, RAG personalizado sobre tus documentos, memoria conversacional y soporte post-launch durante las primeras semanas. Pago único, IVA e IRPF incluidos.
+- Setup Widget Web + Telegram: 849 €, precio fijo. Widget web + bot de Telegram, RAG personalizado, memoria conversacional y soporte post-launch durante las primeras semanas. Pago único, IVA e IRPF incluidos.
+- Recurring Light: 84 €/mes. Hasta 1.000 mensajes/mes, canal web, soporte por email. Cancelable cuando quieras. IVA e IRPF incluidos.
+- Recurring Medium: 190 €/mes. Hasta 5.000 mensajes/mes, canal web, soporte por email. Cancelable cuando quieras. IVA e IRPF incluidos.
+- Recurring Pro: 423 €/mes. Hasta 20.000 mensajes/mes, canal web, soporte prioritario con respuesta en menos de 24h. Cancelable cuando quieras. IVA e IRPF incluidos.
 
 ### Preguntas frecuentes
 
 **¿Cuánto cuesta un chatbot con IA para mi empresa?**
-El chatbot de Arquitecto Digital tiene tres formatos. Una POC de 7 días por 158€ en pago único, que es deducible del Setup si después contratas. El Setup completo tiene precio fijo: 529€ (widget web) o 849€ (widget web + Telegram), también en pago único. Y los planes mensuales van desde 84€/mes (hasta 1.000 mensajes), 190€/mes (hasta 5.000) o 423€/mes (hasta 20.000). Todos los precios llevan IVA incluido.
+El chatbot de Arquitecto Digital tiene tres formatos. Una POC de 7 días por 158€ en pago único, no deducible del Setup (si después contratas, el Setup se paga completo). El Setup completo tiene precio fijo: 529€ (widget web) o 849€ (widget web + Telegram), también en pago único. Y los planes mensuales van desde 84€/mes (hasta 1.000 mensajes), 190€/mes (hasta 5.000) o 423€/mes (hasta 20.000). Todos los precios llevan IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España.
 
 **¿Cuánto se tarda en tener el chatbot funcionando?**
 En la POC, tú pasas los documentos principales y la ingesta inicial se hace en 24-48h, sin que tengas que subir nada a ningún panel. El Setup completo tarda de 3 a 7 días según el volumen del corpus y la complejidad de la integración. Se te avisa de la fecha y hora del go-live antes de empezar.
@@ -82,19 +87,19 @@ El código es tuyo. Si se desarrolla sobre tu infraestructura, queda allí. Si s
 
 URL: https://arquitectodigital.io/autoblog.html
 
-Blog que se publica solo: generación con IA premium, RAG personalizado por cliente, schema markup y publicación directa en WordPress. De 2 a 16 artículos al mes desde 41€/mes, IVA incluido. Antes de contratar puedes pedir un artículo de prueba gratis. El plan Enterprise (32+ posts/mes, API access) es por cotización.
+Blog que se publica solo: generación con IA premium, RAG personalizado por cliente, schema markup y publicación directa en WordPress. De 2 a 16 artículos al mes desde 41€/mes, IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España. Antes de contratar puedes pedir un artículo de prueba gratis. El plan Enterprise (32+ posts/mes, API access) es por cotización.
 
 ### Planes y precios
 
-- Starter: 41 €/mes. 2 posts/mes, revisión de calidad y verificación de datos, schema markup + meta SEO. IVA incluido.
-- Essential: 84 €/mes. 4 posts/mes, revisión de calidad y verificación de datos, schema markup + meta SEO. IVA incluido.
-- Profesional: 158 €/mes. 8 posts/mes, soporte prioritario, revisión de calidad y verificación de datos. IVA incluido.
-- Premium: 296 €/mes. 16 posts/mes, corpus personalizado, soporte prioritario. IVA incluido.
+- Starter: 41 €/mes. 2 posts/mes, revisión de calidad y verificación de datos, schema markup + meta SEO. IVA e IRPF incluidos.
+- Essential: 84 €/mes. 4 posts/mes, revisión de calidad y verificación de datos, schema markup + meta SEO. IVA e IRPF incluidos.
+- Profesional: 158 €/mes. 8 posts/mes, soporte prioritario, revisión de calidad y verificación de datos. IVA e IRPF incluidos.
+- Premium: 296 €/mes. 16 posts/mes, corpus personalizado, soporte prioritario. IVA e IRPF incluidos.
 
 ### Preguntas frecuentes
 
 **¿Cuánto cuesta un autoblog con IA?**
-Desde 41€/mes por 2 posts al mes. Los demás planes son 84€/mes por 4 posts, 158€/mes por 8 posts y 296€/mes por 16 posts. Todos con IVA incluido. Antes de contratar puedes pedirme un artículo de prueba gratis. Para volúmenes de 32 o más posts al mes con acceso por API hay un plan Enterprise por cotización.
+Desde 41€/mes por 2 posts al mes. Los demás planes son 84€/mes por 4 posts, 158€/mes por 8 posts y 296€/mes por 16 posts. Todos con IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España. Antes de contratar puedes pedirme un artículo de prueba gratis. Para volúmenes de 32 o más posts al mes con acceso por API hay un plan Enterprise por cotización.
 
 **¿Cuánto tarda en publicarse el primer artículo?**
 La ingesta del corpus y el ajuste de tono llevan de 2 a 4 días, y la conexión con WordPress 1 día. El primer post queda programado en la semana 1. Se te avisa de cada publicación antes de hacerla pública, y puedes pedir ajustes.
@@ -112,23 +117,23 @@ Sobre tus temas y con tu tono. Usa un RAG personalizado por cliente construido s
 
 URL: https://arquitectodigital.io/webs.html
 
-Webs profesionales para empresas y autónomos: diseño, desarrollo, deploy y dominio. Sin lock-in, el código es tuyo, editable y migrable. Web Essential 954€ y Web Pro 2.650€ (con chatbot y autoblog 2 meses incluidos), en pago único, IVA incluido. El mantenimiento anual es opcional: 250 €/año, IVA incluido, el mismo para Essential y Pro, se contrata aparte y sin permanencia.
+Webs profesionales para empresas y autónomos: diseño, desarrollo, deploy y dominio. Sin lock-in, el código es tuyo, editable y migrable. Web Essential 954€ y Web Pro 2.650€ (con chatbot y autoblog 2 meses incluidos), en pago único, IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España. El mantenimiento anual es opcional: 250 €/año, IVA e IRPF incluidos, el mismo para Essential y Pro, se contrata aparte y sin permanencia.
 
 ### Planes y precios
 
-- Essential: 954 €. 1 página con 5 secciones, diseño responsive, SEO básico: títulos y descripciones, sitemap y ficha de empresa local, sección de contacto con tus datos. Pago único, IVA incluido.
-- Pro: 2.650 €. Pack: home + 4-6 páginas internas, blog integrado y conectado al autoblog, chatbot IA en tu web, SEO técnico: sitemap, títulos y descripciones por página, ficha de empresa local y preguntas frecuentes para Google y la IA. El chatbot y el autoblog (4 artículos al mes) están incluidos los 2 primeros meses; después, cada uno sigue solo si se contrata aparte. Pago único, IVA incluido.
+- Essential: 954 €. 1 página con 5 secciones, diseño responsive, SEO básico: títulos y descripciones, sitemap y ficha de empresa local, sección de contacto con tus datos. Pago único, IVA e IRPF incluidos.
+- Pro: 2.650 €. Pack: home + 4-6 páginas internas, blog integrado y conectado al autoblog, chatbot IA en tu web, SEO técnico: sitemap, títulos y descripciones por página, ficha de empresa local y preguntas frecuentes para Google y la IA. El chatbot y el autoblog (4 artículos al mes) están incluidos los 2 primeros meses; después, cada uno sigue solo si se contrata aparte. Pago único, IVA e IRPF incluidos.
 
 ### Preguntas frecuentes
 
 **¿Cuánto cuesta una web profesional?**
-El plan Essential cuesta 954€ en pago único (1 página con 5 secciones, responsive, SEO básico y sección de contacto con tus datos). El plan Pro cuesta 2.650€ en pago único e incluye home más 4-6 páginas internas, blog integrado, SEO técnico completo y sitemap, y además el chatbot en tu web y el autoblog (4 artículos al mes) durante los 2 primeros meses sin coste; después, cada uno sigue solo si lo contratas aparte. IVA incluido. Solo para empresas y autónomos (no para particulares). El mantenimiento anual es opcional: 250 €/año, IVA incluido, el mismo para Essential y Pro, se contrata aparte y sin permanencia (si cancelas, no se renueva); incluye el alojamiento, el certificado SSL, la gestión del dominio (que se registra a tu nombre), pequeñas actualizaciones y una copia de seguridad (backup) mensual.
+El plan Essential cuesta 954€ en pago único (1 página con 5 secciones, responsive, SEO básico y sección de contacto con tus datos). El plan Pro cuesta 2.650€ en pago único e incluye home más 4-6 páginas internas, blog integrado, SEO técnico completo y sitemap, y además el chatbot en tu web y el autoblog (4 artículos al mes) durante los 2 primeros meses sin coste; después, cada uno sigue solo si lo contratas aparte. IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España. El mantenimiento anual es opcional: 250 €/año, IVA e IRPF incluidos, el mismo para Essential y Pro, se contrata aparte y sin permanencia (si cancelas, no se renueva); incluye el alojamiento, el certificado SSL, la gestión del dominio (que se registra a tu nombre), pequeñas actualizaciones y una copia de seguridad (backup) mensual.
 
 **¿Cuánto tarda en entregarse una web?**
 La web Essential de Arquitecto Digital se entrega de 1 a 7 días. En los demás casos el plazo se acuerda en la propuesta según el alcance del proyecto. Durante el desarrollo hay revisiones intermedias para que veas avances y ajustes, sin sorpresas al final.
 
 **¿Qué incluye y qué no incluye el precio?**
-Incluye diseño, desarrollo, deploy, conexión de dominio, certificado SSL y SEO técnico. No incluye redacción de contenido completo (se te ayuda con la estructura), fotos profesionales ni gestión de redes sociales.
+Incluye diseño, desarrollo, deploy, conexión de dominio, certificado SSL y SEO técnico. El mantenimiento anual (250 €/año, aparte) incluye dominio, servidor, mantenimiento y RGPD; el SSL va incluido en el precio de la web, no en el mantenimiento. No incluye redacción de contenido completo (se te ayuda con la estructura), fotos profesionales ni gestión de redes sociales.
 
 **¿La web es mía o me quedo atado a una plataforma?**
 La web es tuya. El código fuente es tuyo y el dominio queda a tu nombre desde el día uno. Si quieres cambiar de proveedor, te llevas todo. Sin lock-in.
@@ -136,11 +141,47 @@ La web es tuya. El código fuente es tuyo y el dominio queda a tu nombre desde e
 **¿Puedo ver un ejemplo real de vuestro trabajo?**
 Sí: arquitectodigital.io es HTML estático en GitHub Pages, hecho con esta misma propuesta, y puedes verlo en producción.
 
+## Reforma SEO
+
+URL: https://arquitectodigital.io/reforma-seo.html
+
+Arreglamos los fallos de tu web, su SEO y su visibilidad en las IA (ChatGPT, Gemini…), para webs informativas y tiendas online (también Shopify), de hasta 20 páginas. En una tienda solo se toca el SEO y la visibilidad en IA (GEO), nunca los pagos, el carrito ni la seguridad. Se trabaja sobre una copia de tu web, sin pedirte acceso a tu servidor, y al terminar se compara con el original. El primer paso es una auditoría de la web. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
+
+### Planes y precios
+
+- Arreglar: 490 € en pago único. Los fallos técnicos, de SEO y de visibilidad en IA de tu informe, hasta 20 páginas. IVA e IRPF incluidos.
+- Crecer: 490 € en pago único + suscripción Autoblog Essential, 84 €/mes (4 artículos al mes). Dos pagos separados. IVA e IRPF incluidos.
+- Completa: 849 € en pago único (Reforma SEO + instalación del Chatbot; antes 1.019 €) + suscripción Autoblog Essential 84 €/mes + suscripción Chatbot Light 84 €/mes (168 €/mes en total). Tres pagos separados. IVA e IRPF incluidos.
+
+### Preguntas frecuentes
+
+**¿Qué es la Reforma SEO de Arquitecto Digital?**
+La Reforma SEO de Arquitecto Digital arregla los fallos de una web (informativa o tienda online, también Shopify), pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan y la recomienden. No se rehace la web: se corrige la que ya tienes.
+
+**¿Cuánto cuesta la Reforma SEO?**
+La Reforma SEO cuesta 490 € en pago único, IVA e IRPF incluidos, para webs de hasta 20 páginas. El plan Crecer suma la suscripción a Autoblog Essential, 84 €/mes. El plan Completa incluye además la instalación del Chatbot: 849 € en pago único (antes 1.019 €) más 168 €/mes de suscripción (Autoblog Essential + Chatbot Light). Son pagos separados: la reforma se paga una vez y la suscripción va aparte, cada mes. Todo con IVA e IRPF incluidos. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
+
+**¿Cómo sé qué hay que arreglar en mi web?**
+Con una auditoría de tu web: revisamos hasta 20 páginas y te enseñamos el informe con la nota global, los fallos más graves con su evidencia y el presupuesto cerrado. ¿Quieres una? Hablemos por WhatsApp (743 08 86 55) o desde la página de contacto.
+
+**¿Sirve para tiendas online?**
+Sí. La Reforma SEO es para webs informativas y tiendas online (también Shopify). En una tienda solo se toca el SEO y la visibilidad en IA (GEO), nunca los pagos, el carrito ni la seguridad.
+
+**¿Tocáis los pagos, el carrito o la seguridad de mi web?**
+No. Se trabaja sobre una copia de tu web y los pagos, el carrito y la seguridad no se tocan.
+
+**¿Y si mi web tiene más de 20 páginas?**
+La Reforma SEO incluye hasta 20 páginas. Si tu web tiene más, te preparamos un presupuesto a medida tras la auditoría.
+
+## Cursos privados de IA a domicilio
+
+Cursos privados de inteligencia artificial a domicilio, en dos niveles: Junior IA y Senior IA. En El Puerto de Santa María, Jerez de la Frontera y Cádiz. Desde 1.200 €, IVA incluido. Información y reservas: daniel@arquitectodigital.io o WhatsApp 743 08 86 55.
+
 ## Crea tu canción
 
 URL: https://arquitectodigital.io/crea-tu-cancion.html
 
-Crea tu propia canción personalizada con nuestra herramienta de IA: eliges estilo y ocasión y recibes 2 versiones en MP3 por email. 15€ en pago único, IVA incluido, con pago seguro por Stripe. Tras pagar dispones de 48 horas para crear tu canción con tu código. Solo para clientes con domicilio fiscal en España.
+Crea tu propia canción personalizada con nuestra herramienta de IA: eliges estilo y ocasión y recibes 2 versiones en MP3 por email. Es una herramienta de autoservicio: la creas tú; no se compone por encargo. 15€ en pago único, IVA incluido, con pago seguro por Stripe. Tras pagar dispones de 48 horas para crear tu canción con tu código. Solo para clientes con domicilio fiscal en España.
 
 ### Planes y precios
 
@@ -164,19 +205,21 @@ Con Crea tu Canción recibes 2 versiones de la misma canción en MP3 por email. 
 En Crea tu Canción tienes 48 horas: tras pagar recibes un código y tienes ese plazo para crear tu canción con él. Pasado ese plazo, el código caduca.
 
 **¿Puedo comprarla si vivo fuera de España?**
-El servicio es solo para clientes con domicilio fiscal en España. Si el tuyo está fuera, escribe a daniel@arquitectodigital.io y se ve caso por caso.
+No. El servicio es solo para clientes con domicilio fiscal en España.
 
 ## Audio → Libro
 
 URL: https://arquitectodigital.io/audio-libro.html
 
-Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega 100% digital, sin versión impresa.
+Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega 100% digital, sin versión impresa. Solo para particulares.
 
 ### Planes y precios
 
-- Ebook: 79,99 €. Hasta 2h de audio, entrega en PDF + EPUB, portada temática generada con IA. Pago único, IVA incluido.
+- Ebook: 79,99 €. Hasta 2h de audio, entrega en PDF + EPUB, estilo neutro, portada temática generada con IA. Pago único, IVA incluido.
 - Libro: 149,99 €. Hasta 6h de audio, entrega en PDF + EPUB + DOCX + MD + TXT, prosa literaria, portada temática generada con IA. Pago único, IVA incluido.
-- Libro Premium: 299,99 €. Hasta 10h de audio, todos los formatos (PDF/EPUB/DOCX/MD/TXT), portada temática generada con IA. Pago único, IVA incluido.
+- Libro Premium: 299,99 €. Hasta 10h de audio, todos los formatos (PDF/EPUB/DOCX/MD/TXT), prosa literaria cuidada, portada temática generada con IA. Pago único, IVA incluido.
+
+Los tres planes reescriben lo que cuentas en prosa, sin inventar contenido: el Ebook en estilo neutro, el Libro en prosa literaria y el Libro Premium en prosa literaria cuidada.
 
 ### Preguntas frecuentes
 
@@ -202,30 +245,30 @@ No: la entrega de Audio a Libro es 100% digital, sin versión impresa. Recibes e
 
 URL: https://arquitectodigital.io/girobot.html
 
-GiroBot: toolkit 3-en-1 para streamers de Twitch. Chatbot de IA en tu chat, editor de clips donde subes tu vídeo y eliges los momentos para convertirlos en…
+GiroBot: toolkit todo en uno para streamers de Twitch. Chatbot de IA en tu chat, editor de clips donde subes tu vídeo y eliges los momentos para convertirlos en…
 
 ### Preguntas frecuentes
 
 **¿Cuánto cuesta un bot de IA para Twitch?**
-Hay una cuota de alta única de 199€ por el pack 3-en-1, que se incluye en el primer pago, más un plan mensual: STARTER 19,99€/mes, PRO 39,99€/mes o UNLIMITED 89,99€/mes. Todos los precios llevan IVA incluido.
+Hay una cuota de alta única de 199€ por el pack todo en uno, que se incluye en el primer pago, más un plan mensual: STARTER 19,99€/mes, PRO 39,99€/mes o UNLIMITED 89,99€/mes. Todos los precios llevan IVA incluido.
 
 **¿Tiene permanencia? ¿Puedo cancelar cuando quiera?**
 El plan mensual es cancelable cuando quieras, sin permanencia. La cuota de alta única de 199€ no es reembolsable.
 
-**¿Qué incluye exactamente el pack 3-en-1 de GiroBot?**
-GiroBot incluye tres cosas: un chatbot de IA que responde en tu chat con la personalidad de tu canal, un editor de clips donde subes un vídeo horizontal, eliges los momentos y te los devuelve como verticales 1080×1920 con subtítulos quemados, y alertas con voz IA en overlay para OBS que anuncian subs, resubs, bits, raids y follows.
+**¿Qué incluye exactamente el pack todo en uno de GiroBot?**
+GiroBot incluye cuatro módulos: un chatbot de IA que responde en tu chat con la personalidad de tu canal, un editor de clips donde subes un vídeo horizontal, eliges los momentos y te los devuelve como verticales 1080×1920 con subtítulos quemados, que un publicador automático puede subir a tu cuenta de TikTok si lo activas, y alertas con voz IA en overlay para OBS que anuncian subs, resubs, bits, raids y follows.
 
 **¿Cuántos clips puedo hacer al día con GiroBot?**
-Depende del plan de GiroBot: 5 clips/día en STARTER, 20 clips/día en PRO y hasta 200 clips/día en UNLIMITED.
+Depende del plan de GiroBot: 5 clips/día en STARTER, 20 clips/día en PRO y hasta 50 clips/día en UNLIMITED.
 
 **¿Los clips se generan solos o los elijo yo?**
-En GiroBot los clips los eliges tú. Subes un vídeo horizontal y eliges los momentos que quieres; GiroBot hace el reencuadre y la transcripción con IA y te devuelve los cortos para que los descargues.
+En GiroBot los clips los eliges tú. Subes un vídeo horizontal y eliges los momentos que quieres; GiroBot hace el reencuadre y la transcripción con IA y te devuelve los cortos para que los descargues o, si activas el publicador, los sube él a tu TikTok.
 
 **¿Necesito saber programar o montar un servidor para usar GiroBot?**
 No: con GiroBot conectas tu canal con un clic mediante OAuth de Twitch y activas los módulos que quieras. Sin servidores, sin código y sin mantenimiento por tu parte.
 
 **¿Cómo accedo después de contratar?**
-Contratas, conectas tu canal con Twitch y, tras el pago, recibes por email tu código de acceso al portal. Dentro configuras el chatbot, subes tus vídeos y eliges los momentos para tus clips, y activas las alertas.
+Contratas, conectas tu canal con Twitch y, tras el pago, recibes por email tu código de acceso al portal. Dentro configuras el chatbot, subes tus vídeos y eliges los momentos para tus clips, y activas las alertas y, si lo quieres, el publicador de TikTok.
 
 ## Cénit
 
