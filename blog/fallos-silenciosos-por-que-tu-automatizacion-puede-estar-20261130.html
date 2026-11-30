@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script defer data-domain="arquitectodigital.io" src="https://analytics.arquitectodigital.io/js/script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fallos silenciosos: por qué tu automatización puede estar rota sin que lo sepas · Arquitecto Digital</title>
+<meta name="description" content="Un sistema que falla y avisa es un problema. Un sistema que falla en silencio es una trampa. La diferencia está en cómo diseñas la observabilidad desde el principio.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arquitectodigital.io/blog/fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130.html">
+
+<meta property="og:title" content="Fallos silenciosos: por qué tu automatización puede estar rota sin que lo sepas">
+<meta property="og:description" content="Un sistema que falla y avisa es un problema. Un sistema que falla en silencio es una trampa. La diferencia está en cómo diseñas la observabilidad desde el principio.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://arquitectodigital.io/blog/fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130.html">
+<meta property="og:site_name" content="Arquitecto Digital">
+<meta property="og:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<meta property="article:published_time" content="2026-11-30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/cookies.js"></script>
+<script defer src="/assets/blog.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Fallos silenciosos: por qué tu automatización puede estar rota sin que lo sepas",
+      "description": "Un sistema que falla y avisa es un problema. Un sistema que falla en silencio es una trampa. La diferencia está en cómo diseñas la observabilidad desde el principio.",
+      "url": "https://arquitectodigital.io/blog/fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://arquitectodigital.io/blog/fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130.html"
+      },
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Daniel",
+        "url": "https://arquitectodigital.io/"
+      },
+      "publisher": {
+        "@id": "https://arquitectodigital.io/#organization"
+      },
+      "articleSection": "Automatización IA",
+      "image": "https://arquitectodigital.io/assets/og-image.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es un heartbeat en el contexto de una automatización?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una señal periódica que el sistema emite para confirmar que sigue activo. Si deja de emitirla, algo ha fallado, aunque no haya un error explícito visible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué es más peligroso un fallo silencioso que uno visible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque un fallo visible se detecta y se resuelve. Un fallo silencioso puede prolongarse días o semanas, generando decisiones basadas en datos erróneos o procesos que no se ejecutan sin que nadie lo sepa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué información debe incluir una alerta útil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Al menos: qué proceso falló, cuándo ocurrió, con qué datos o en qué contexto, y qué acción inmediata es posible. Sin ese contexto, la alerta obliga a una investigación desde cero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuándo se deben definir los umbrales de monitorización?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En el diseño del sistema, no después. Añadir observabilidad a un sistema ya en producción es posible pero más costoso y menos efectivo que incorporarla desde el principio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es la observabilidad algo solo para empresas grandes con equipos técnicos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Los mecanismos básicos —latidos, validación de entrada, alertas con destino claro— son aplicables a automatizaciones de cualquier escala. Lo que varía es la sofisticación, no la necesidad."
+          }
+        }
+      ],
+      "@id": "https://arquitectodigital.io/blog/fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130.html#faq"
+    }
+  ]
+}
+</script>
+<style>
+  .post-page { max-width: 860px; margin: 0 auto; padding: 150px 20px 80px; }
+  .post-back { font-family: 'JetBrains Mono', monospace; font-size: .85em; margin-bottom: 24px; }
+  .post-back a, .post-related a { color: var(--orange); }
+  .post-related { margin-top: 36px; padding: 18px 22px; border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text-dim); }
+  .post-cta { text-align: center; margin-top: 50px; }
+</style>
+</head>
+<body>
+
+<!-- PARTIAL:header -->
+<header>
+  <nav>
+    <a href="/" class="logo" style="text-decoration:none">arquitecto<span>digital</span><span style="color:var(--orange);">.io</span></a>
+    <ul class="nav-links">
+      <li><a href="/chatbot.html">Chatbot a medida</a></li>
+      <li><a href="/crea-tu-cancion.html">Canción</a></li>
+      <li><a href="/audio-libro.html">Audio → Libro</a></li>
+      <li><a href="/cenit/">Cénit</a></li>
+      <li><a href="/girobot.html">GiroBot</a></li>
+      <li class="nav-dropdown">
+        <a href="/#servicios" aria-haspopup="true" aria-expanded="false">Más servicios</a>
+        <ul class="nav-dropdown-menu" role="menu">
+          <li><a href="/sistemas.html">Automatización a medida</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/webs.html">Webs Personalizadas</a></li>
+        </ul>
+      </li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <a href="/#contacto" class="nav-cta">Hablemos →</a>
+  </nav>
+</header>
+<!-- Aviso de cookies (14-11-2026): franja en el flujo, bajo la cabecera.
+     Sale oculta; el script de abajo pone --ad-cab (alto de la cabecera fija) y
+     la enseña antes de pintar si no se pulsó «Entendido» (misma clave y versión que assets/cookies.js, que lleva el botón
+     y «Ver el aviso de cookies» del pie). -->
+<div class="cookie-banner" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. <a href="/cookies.html">Más info</a></p>
+  <button type="button" data-close="1">Entendido</button>
+</div>
+<script>(function(){var b=document.getElementById('aviso-cookies');var h=b.previousElementSibling;document.documentElement.style.setProperty('--ad-cab',(h&&h.tagName==='HEADER'&&getComputedStyle(h).position==='fixed'?h.getBoundingClientRect().height:0)+'px');try{var r=JSON.parse(localStorage.getItem('ad_cookie_consent'));if(r&&typeof r==='object'&&r.v===2)return;}catch(e){}b.hidden=false;})();</script>
+<!-- /PARTIAL:header -->
+
+<main class="post-page">
+  <p class="post-back"><a href="/blog.html#art-fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130">← Volver al blog</a></p>
+    <div class="featured-wrap" id="art-fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130">
+    <article class="article-full" itemscope itemtype="https://schema.org/BlogPosting">
+      <meta itemprop="datePublished" content="2026-11-30">
+      <meta itemprop="dateModified" content="2026-11-30">
+      <meta itemprop="author" content="Arquitecto Digital">
+      <meta itemprop="publisher" content="Arquitecto Digital">
+      <div class="af-top-bar c-arq"></div>
+      <div class="af-header">
+        <div class="af-meta">
+          <span class="af-cat c-arq">Automatización IA</span>
+          <time class="af-date" datetime="2026-11-30" itemprop="datePublished">30 Nov 2026</time>
+          <span class="af-read">· 6 min lectura</span>
+        </div>
+        <h1 class="af-title" itemprop="headline">Fallos silenciosos: por qué tu automatización puede estar rota sin que lo sepas</h1>
+      </div>
+      <div class="af-body" itemprop="articleBody">
+        <p class="af-excerpt">Un sistema que falla y avisa es un problema. Un sistema que falla en silencio es una trampa. La diferencia está en cómo diseñas la observabilidad desde el principio.</p>
+        <div class="af-content af-content-open" id="art-fallos-silenciosos-por-que-tu-automatizacion-puede-estar-20261130-content">
+          <h3>El fallo que nadie ve es el más caro</h3>
+<p>Imagina una pyme que automatiza el envío de presupuestos. El workflow funciona durante semanas. Un día, el conector con el CRM empieza a fallar de forma intermitente. Los presupuestos dejan de salir. Nadie lo detecta durante cuatro días porque el sistema no avisa: simplemente deja de hacer su trabajo en silencio.</p>
+<p>Ese escenario no es una catástrofe técnica. Es un problema de diseño. El sistema no tenía observabilidad.</p>
+<p>Hay una distinción que merece la pena fijar antes de seguir: <strong>un sistema que falla es un problema operativo</strong>. <strong>Un sistema que falla en silencio es un problema de confianza</strong>. El primero se resuelve. El segundo corroe.</p>
+
+<h3>Qué es un latido en un sistema automatizado</h3>
+<p>En monitorización, un latido (<em>heartbeat</em>) es una señal periódica que un sistema emite para decir que sigue vivo. No dice que esté haciendo algo útil: dice que respira.</p>
+<p>La ausencia del latido es la alerta. Si el sistema deja de emitir la señal, algo ha fallado, aunque no haya ningún error explícito en ningún log.</p>
+<p>Es una inversión del paradigma habitual. En lugar de esperar a que algo falle y genere un error, diseñas el sistema para que <strong>confirme activamente que sigue funcionando</strong>. Si deja de confirmar, actúas.</p>
+<p>Para una PYME que automatiza procesos con IA —generación de informes, clasificación de leads, respuestas a clientes, sincronización de datos— este mecanismo no es un lujo de empresa grande. Es la diferencia entre operar con criterio y operar con fe.</p>
+
+<h3>Umbrales: dónde empieza el problema antes de que sea un problema</h3>
+<p>Un umbral es un valor que, cuando se supera, indica que algo está degradándose aunque todavía no haya fallado del todo. No espera al colapso: detecta la tendencia.</p>
+<p>Algunos ejemplos concretos en sistemas de automatización IA para PYMEs:</p>
+<ul>
+  <li><strong>Tiempo de respuesta.</strong> Si un proceso que normalmente tarda 8 segundos empieza a tardar 40, algo está pasando. No ha fallado. Pero va a fallar.</li>
+  <li><strong>Tasa de rechazo.</strong> Si un clasificador de documentos empieza a dejar más registros sin clasificar de lo habitual, puede que el modelo esté degradado, que los documentos hayan cambiado de formato, o que el conector esté devolviendo datos corruptos.</li>
+  <li><strong>Cola acumulada.</strong> Si los mensajes en una cola de procesamiento crecen sin que el consumidor los drene, el sistema está saturado o atascado.</li>
+  <li><strong>Ausencia de actividad esperada.</strong> Si un proceso que debería ejecutarse cada hora no ha dejado registro en tres horas, algo lo ha detenido.</li>
+</ul>
+<p>Ninguno de estos indicadores grita "error". Pero todos dicen "mira aquí antes de que sea tarde".</p>
+
+<div class="highlight">💡 Un umbral bien calibrado no es el valor en el que el sistema falla: es el valor en el que todavía tienes margen para actuar sin urgencia.</div>
+
+<h3>Alertas: el contrato entre el sistema y la persona</h3>
+<p>Una alerta es inútil si llega demasiado tarde, si llega a quien no puede hacer nada, o si llega tan a menudo que nadie la lee.</p>
+<p>Estos son los tres errores más habituales en la gestión de alertas en automatizaciones de PYMEs:</p>
+<ol>
+  <li><strong>Alertar solo en el fallo total.</strong> Cuando el sistema ya está caído, la alerta llega para confirmar lo que ya es visible. No hay margen de reacción.</li>
+  <li><strong>Alertar en exceso.</strong> Si cada anomalía menor genera una notificación, el equipo aprende a ignorarlas. Cuando llega la alerta importante, pasa desapercibida.</li>
+  <li><strong>Alertar sin contexto.</strong> "Error en el proceso X" sin información sobre qué falló, cuándo, con qué datos, obliga a una investigación desde cero. Eso tiene un coste en tiempo que muchas PYMEs no se pueden permitir.</li>
+</ol>
+<p>Una alerta bien diseñada llega <strong>antes del fallo total</strong>, llega <strong>a quien puede actuar</strong>, y llega <strong>con suficiente información para actuar sin tener que investigar desde cero</strong>.</p>
+
+<h3>El fallo silencioso como deuda técnica invisible</h3>
+<p>Supongamos que una empresa automatiza la generación de informes semanales para su equipo comercial. El sistema funciona bien durante meses. En un momento dado, un cambio en la API de origen rompe silenciosamente la extracción de datos: los informes siguen generándose, pero con datos incompletos o desactualizados.</p>
+<p>El equipo comercial trabaja durante semanas con información errónea sin saberlo. Nadie detecta el problema hasta que un dato concreto no cuadra en una reunión.</p>
+<p>El coste no es técnico. Es operativo y de confianza. Y se habría evitado con una comprobación básica: ¿los datos que entran tienen el volumen y la estructura esperados? Si no, alerta antes de generar el informe.</p>
+<p>Este tipo de validación de entrada —comprobar que los datos que llegan son razonables antes de procesarlos— es una de las formas más baratas y efectivas de observabilidad. No requiere infraestructura sofisticada. Requiere criterio en el diseño.</p>
+
+<div class="prompt-box">
+<strong>Prompt de diagnóstico para tu automatización actual:</strong><br><br>
+"Tengo un workflow automatizado que hace [describe el proceso]. Ayúdame a identificar: (1) qué señales indicarían que está fallando en silencio, (2) qué umbrales tendría sentido monitorizar para detectar degradación antes del fallo total, y (3) qué información mínima debería incluir una alerta para que quien la recibe pueda actuar sin investigar desde cero. Dame respuestas concretas, no genéricas."
+</div>
+
+<h3>Qué distingue un sistema observable de uno que no lo es</h3>
+<p>Un sistema observable no es necesariamente más complejo. Es un sistema diseñado desde el principio con la pregunta: <strong>¿cómo sabremos que esto ha dejado de funcionar antes de que alguien se queje?</strong></p>
+<p>Las características que definen esa diferencia en la práctica:</p>
+<ul>
+  <li><strong>Registros accionables.</strong> Los logs no son solo para depurar errores pasados: están estructurados para detectar patrones en tiempo real.</li>
+  <li><strong>Validación de entrada y salida.</strong> El sistema comprueba que lo que entra y lo que produce tiene sentido, no solo que el proceso técnico ha terminado.</li>
+  <li><strong>Notificaciones con destino claro.</strong> Hay una persona o canal definido para cada tipo de alerta. No se alerta "al sistema": se alerta a quien puede actuar.</li>
+  <li><strong>Pruebas periódicas del propio mecanismo de alerta.</strong> Si el sistema de alertas falla, ¿quién alerta de eso? Es una pregunta que muchos sistemas no se hacen.</li>
+</ul>
+
+<h3>El criterio que marca la diferencia</h3>
+<p>La observabilidad no es una capa que se añade después. Es una decisión de diseño que se toma al principio o que cuesta mucho más añadir luego.</p>
+<p>Para una PYME que está evaluando automatizar procesos con IA, la pregunta correcta no es solo "¿esto funciona?". Es: <strong>"¿cómo sabremos cuándo deja de funcionar, antes de que el daño sea visible?"</strong></p>
+<p>Un sistema que falla y avisa es un sistema gestionable. Un sistema que falla en silencio es un sistema en el que no puedes confiar, aunque hoy esté funcionando.</p>
+<p>Y la confianza, en automatización, no es un valor blando. Es el único criterio que importa a largo plazo.</p>
+          <div class="faq-block">
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Qué es un heartbeat en el contexto de una automatización?</div>
+              <div class="faq-a"><span>Es una señal periódica que el sistema emite para confirmar que sigue activo. Si deja de emitirla, algo ha fallado, aunque no haya un error explícito visible.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Por qué es más peligroso un fallo silencioso que uno visible?</div>
+              <div class="faq-a"><span>Porque un fallo visible se detecta y se resuelve. Un fallo silencioso puede prolongarse días o semanas, generando decisiones basadas en datos erróneos o procesos que no se ejecutan sin que nadie lo sepa.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Qué información debe incluir una alerta útil?</div>
+              <div class="faq-a"><span>Al menos: qué proceso falló, cuándo ocurrió, con qué datos o en qué contexto, y qué acción inmediata es posible. Sin ese contexto, la alerta obliga a una investigación desde cero.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Cuándo se deben definir los umbrales de monitorización?</div>
+              <div class="faq-a"><span>En el diseño del sistema, no después. Añadir observabilidad a un sistema ya en producción es posible pero más costoso y menos efectivo que incorporarla desde el principio.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Es la observabilidad algo solo para empresas grandes con equipos técnicos?</div>
+              <div class="faq-a"><span>No. Los mecanismos básicos —latidos, validación de entrada, alertas con destino claro— son aplicables a automatizaciones de cualquier escala. Lo que varía es la sofisticación, no la necesidad.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="af-tags"><span class="atag">automatización IA</span><span class="atag">observabilidad</span><span class="atag">alertas</span><span class="atag">monitorización</span><span class="atag">PYMEs</span></div>
+      </div>
+      <div class="af-footer">
+        <span class="af-nl-cta">Automatiza sin sustituir tu criterio. <a href="https://arquitectodigital.io/#contacto" target="_blank">Hablemos →</a></span>
+        <div class="af-legal">Arquitecto Digital · Automatización IA para PYMEs</div>
+      </div>
+    </article>
+    </div>
+  <p class="post-related">Servicio relacionado: <a href="/sistemas.html">Automatización con IA para empresas →</a></p>
+  <div class="post-cta">
+    <a href="/#contacto" class="btn-primary">Hablemos de tu proyecto →</a>
+  </div>
+</main>
+
+<!-- PARTIAL:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid footer-grid--full">
+      <div class="footer-brand">
+        <p class="footer-logo">arquitectodigital<span style="color:var(--text);">.io</span></p>
+        <p>
+          Daniel · Arquitecto Digital. Automatización IA profesional para PYMEs. Cada sistema se construye sobre tu propio contenido. Sin permanencia: te das de baja cuando quieras.
+        </p>
+        <p>
+          <a href="tel:+34743088655" style="color:inherit;">+34 743 08 86 55</a> · <a href="mailto:daniel@arquitectodigital.io" style="color:inherit;">daniel@arquitectodigital.io</a>
+        </p>
+        <p>
+          El Puerto de Santa María (Cádiz) · <a href="https://share.google/gVo3k0dbCbwYj7Q3Q" target="_blank" rel="noopener" style="color:inherit;">Ver Arquitecto Digital en Google</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="/chatbot.html">Chatbot a medida</a></li>
+          <li><a href="/crea-tu-cancion.html">Crea tu canción</a></li>
+          <li><a href="/audio-libro.html">Audio→Libro</a></li>
+          <li><a href="/girobot.html">GiroBot Twitch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>A medida</h5>
+        <ul>
+          <li><a href="/sistemas.html">Automatización con IA</a></li>
+          <li><a href="/webs.html">Webs</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Mis proyectos</h5>
+        <ul>
+          <li><a href="/cenit/">Cénit · Diario Personal con IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Recursos</h5>
+        <ul>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/utilidades/">Utilidades gratis</a></li>
+          <li><a href="/portfolio.html">Portfolio</a></li>
+          <li><a href="/redes.html">Redes</a></li>
+          <li><a href="/#proceso">Proceso</a></li>
+          <li><a href="/#stack">Filosofía</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/privacidad.html">Privacidad</a></li>
+          <li><a href="/cookies.html">Cookies</a></li>
+          <li><a href="#" onclick="if(window.ADCookies){ADCookies.reset();}return false;">Ver el aviso de cookies</a></li>
+          <li><a href="/condiciones.html">Condiciones</a></li>
+          <li><a href="/chatbot-condiciones.html">Condiciones · Chatbot</a></li>
+          <li><a href="/autoblog-condiciones.html">Condiciones · Autoblog</a></li>
+          <li><a href="/audio-libro-condiciones.html">Condiciones · Audio→Libro</a></li>
+          <li><a href="/crea-tu-cancion-condiciones.html">Condiciones · Crea tu canción</a></li>
+          <li><a href="/girobot-condiciones.html">Condiciones · GiroBot</a></li>
+          <li><a href="/sistemas-condiciones.html">Condiciones · Sistemas IA</a></li>
+          <li><a href="/webs-condiciones.html">Condiciones · Webs</a></li>
+          <li><a href="/cenit-condiciones.html">Condiciones · Cénit</a></li>
+          <li><a href="/cenit-uso.html">Condiciones de uso · App Cénit</a></li>
+          <li><a href="/cenit-privacidad.html">Privacidad · App Cénit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Daniel · Arquitecto Digital · Automatización IA profesional · España
+    </div>
+  </div>
+</footer>
+<!-- /PARTIAL:footer -->
+
+<!-- chatbot_ai widget -->
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'https://api.arquitectodigital.io/widget.js';
+    s.async = true;
+    s.dataset.clientId = 'ccli_88b8e39ea9f04658b2278f8f83266ee4';
+    s.dataset.persona = 'Paz';
+    s.dataset.lang = 'es';
+    document.head.appendChild(s);
+  })();
+</script>
+
+<!-- D-TR-182: mobile hamburger + dropdown toggle -->
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = document.body.classList.toggle('nav-mobile-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  dropdowns.forEach(function (dd) {
+    var link = dd.querySelector(':scope > a');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        dd.classList.toggle('is-open');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) {
+      document.body.classList.remove('nav-mobile-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      dropdowns.forEach(function (dd) { dd.classList.remove('is-open'); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
