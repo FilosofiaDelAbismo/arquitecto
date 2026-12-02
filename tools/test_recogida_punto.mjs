@@ -80,7 +80,7 @@ test("13/11: texto fijo «Recogida en …» solo con los puntos dados de alta", 
   assert.equal(R.donde([]), "");
 });
 
-test("13/11: recogida con código; fuera el nombre para la papelería; plazo pendiente de Datcon", () => {
+test("13/11: recogida con código; fuera el nombre para la papelería; 02/12: plazo de 30 días (Datcon 05 §4.2)", () => {
   for (const f of ["audio-libro.html", "audio-libro-condiciones.html", "llms-full.txt",
                    "blog/audio-a-libro-lo-que-el-servicio-no-20260828.html"]) {
     const t = readFileSync(join(RAIZ, f), "utf8");
@@ -89,7 +89,13 @@ test("13/11: recogida con código; fuera el nombre para la papelería; plazo pen
     assert.match(t, /c[óo]digo de recogida/, f);
   }
   for (const f of ["audio-libro.html", "audio-libro-condiciones.html", "llms-full.txt"]) {
-    assert.match(readFileSync(join(RAIZ, f), "utf8"), /\[PENDIENTE DATCON: plazo de recogida\]/, f);
+    const t = readFileSync(join(RAIZ, f), "utf8");
+    assert.doesNotMatch(t, /\[PENDIENTE DATCON/, f);
+    assert.match(t, /30 días/, f);
+  }
+  // 02/12 (D3, Datcon 08 r.2): el código de recogida va por email; WhatsApp solo si el cliente lo autoriza.
+  for (const f of ["audio-libro.html", "llms-full.txt", "blog/audio-a-libro-lo-que-el-servicio-no-20260828.html"]) {
+    assert.doesNotMatch(readFileSync(join(RAIZ, f), "utf8"), /mandamos por WhatsApp|por WhatsApp \(o por email/, f);
   }
 });
 
@@ -101,7 +107,8 @@ test("audio-libro.html: texto genérico pintable con la API; sección «Puntos d
   assert.match(al, /<script defer src="assets\/js\/recogida-punto\.js"><\/script>/);
   assert.doesNotMatch(al, /maps\.app\.goo\.gl|google\.com\/maps/);       // nada escrito a mano
   const cond = readFileSync(join(RAIZ, "audio-libro-condiciones.html"), "utf8");
-  assert.match(cond, /papelería colaboradora de la provincia de Cádiz que elija entre las indicadas en la web/);
+  // 02/12: texto de Datcon (05 §4.2): genérico, sin ciudades.
+  assert.match(cond, /Recogida gratuita en cualquiera de los establecimientos colaboradores habilitados como puntos de recogida/);
   assert.doesNotMatch(cond, /papelería colaboradora indicada en la web \(El Puerto/);
 });
 

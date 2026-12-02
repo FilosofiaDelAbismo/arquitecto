@@ -14,7 +14,8 @@
  *     territorios: [{v, t, ok}],          // solo si el país es ES; ok=false → bloqueo
  *     msgPais, msgTerritorio,             // textos del bloqueo
  *     opciones: [{id, tipo: "casilla"|"radio", texto, si?(estado), valores?: [{v, t, nota?}]}],
- *     casillas: [{id, html, si?(estado)}],// obligatorias (las visibles)
+ *     casillas: [{id, html, si?(estado), opcional?}],// obligatorias (las visibles), salvo opcional: true
+ *                                         // (2026-12-02: p. ej. la autorización voluntaria de WhatsApp)
  *     destino(estado) → {pagar: url} | {consultar: {html}} | null,
  *   })
  *
@@ -73,7 +74,7 @@
       }
     }
     var cas = estado.casillas || {};
-    var faltan = (cfg.casillas || []).filter(function (c) { return visible(c, estado) && !cas[c.id]; });
+    var faltan = (cfg.casillas || []).filter(function (c) { return !c.opcional && visible(c, estado) && !cas[c.id]; });
     if (faltan.length) {
       return { ok: false, pendiente: true,
                motivo: "Marca las " + faltan.length + " casilla" + (faltan.length > 1 ? "s" : "") +
@@ -166,7 +167,7 @@
       var inp = el("input", { type: "checkbox", id: "pg-c-" + c.id });
       inp.addEventListener("change", function () { estado.casillas[c.id] = inp.checked; sync(); });
       lab.appendChild(inp);
-      lab.appendChild(el("span", null, c.html + "<span class=\"req-mark\" aria-hidden=\"true\">*</span>"));
+      lab.appendChild(el("span", null, c.html + (c.opcional ? " <small class=\"pg-nota\">(opcional)</small>" : "<span class=\"req-mark\" aria-hidden=\"true\">*</span>")));
       grupo.appendChild(lab);
       nodosCas.push({ c: c, nodo: lab, inp: inp });
     });

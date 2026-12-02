@@ -18,3 +18,6 @@
 .pg-radio input[type="radio"] { margin-top: 3px; flex: 0 0 auto; }
 .pg-nota { color: var(--text-dim); display: block; }
 .pg-sin-js { border: 1px solid var(--orange); border-radius: 10px; padding: 16px; margin-top: 24px; }
+
+/* 2026-12-02 (a10): desglose con TOTAL antes del pago */
+.pg-total { margin: 14px 0 0; line-height: 1.6; }

@@ -79,6 +79,11 @@
         <input type="checkbox" id="ct-acepto">
         <span id="ct-casilla"></span>
       </label>
+      <!-- 2026-12-02 (N4): solo en los servicios para empresas (CONTRATAR.empresa). Sin marcarla no hay botón de pago. -->
+      <label class="consent-item" id="ct-empresa-caja" hidden>
+        <input type="checkbox" id="ct-empresa">
+        <span id="ct-empresa-txt"></span>
+      </label>
     </div>
     <noscript>
       <style>#ct-pagar, #ct-msg, .consent-group { display: none !important; }</style>
@@ -122,8 +127,15 @@
   // la página ofrece «Escríbenos» (email/WhatsApp) en vez del pago.
   var CONTRATAR = {
     // {condiciones} y {privacidad} se convierten en enlaces.
-    casilla: "He leído y acepto las {condiciones} de {servicio} y la {privacidad}.",
+    // 2026-12-02 (Datcon 07 r.2 / 08 r.2): casilla única de aceptación, sin marcar y bloqueante.
+    casilla: "Acepto la totalidad de condiciones del {aviso}, {privacidad}, las {cg} y las {condiciones}.",
+    aviso: "/aviso-legal.html",
     privacidad: "/privacidad.html",
+    cg: "/condiciones.html",
+    // 2026-12-02 (N4): servicios SOLO para empresas → casilla obligatoria antes del pago (texto literal de Datcon).
+    empresa: {
+      "Reforma SEO": "Declaro que contrato el servicio en calidad de empresario o profesional, en el marco de mi actividad empresarial o profesional y no como consumidor."
+    },
     email: "daniel@arquitectodigital.io",
     whatsapp: "34743088655",
     productos: {
@@ -284,6 +296,27 @@
                '<a href="https://wa.me/34743088655" target="_blank" rel="noopener">WhatsApp</a>).'
   };
   var recogidaAbierta = false;
+  // 2026-12-02 (Datcon 08 r.2, D3): autorización VOLUNTARIA de WhatsApp. Sin marcarla, todo por email.
+  // La elección viaja a audio-libro-activar.html en sessionStorage (misma pestaña; no es persistente) y allí
+  // se confirma y se registra en el servidor con fecha y versión (consent_log). La versión cambia si cambia el texto.
+  var AAL_WHATSAPP = {
+    version: "aal-wa-v1-20261202",
+    clave: "aal_wa",
+    texto: "Autorizo a utilizar WhatsApp como canal de comunicación para el envío del libro digital, del código de " +
+           "recogida cuando proceda y de las comunicaciones relacionadas con la ejecución y entrega de mi pedido al " +
+           "número de teléfono facilitado durante la contratación. Esta autorización es voluntaria. En caso de no marcar " +
+           "la casilla, las comunicaciones y entregas se realizarán mediante correo electrónico."
+  };
+  // 2026-12-02 (a10, 08 r.21): desglose con TOTAL antes de pagar (plan + papel + envío).
+  function cent(t) { return Math.round(parseFloat(String(t).replace(/[^0-9,]/g, "").replace(",", ".")) * 100); }
+  function eur(c) { return (c / 100).toFixed(2).replace(".", ",") + " €"; }
+  function desglose(prod, e) {
+    var plan = cent(prod.precio), partes = ["Plan " + prod.nombre.replace("Audio a Libro · ", "") + ": " + eur(plan)], total = plan;
+    if (e.papel && prod.papel_eur) { partes.push("libro en papel: " + eur(cent(prod.papel_eur))); total += cent(prod.papel_eur); }
+    if (e.papel && e.entrega === "envio") { partes.push("envío: 15,00 €"); total += 1500; }
+    if (e.papel && e.entrega === "recogida") { partes.push("recogida en papelería: 0,00 €"); }
+    return partes.join(" + ") + " · <strong>TOTAL: " + eur(total) + "</strong> (IVA incluido)";
+  }
   // 2026-11-12 (E1): una papelería de recogida en cada ciudad (El Puerto, Jerez y Cádiz). El cliente elige
   // dónde recoge; su id público (REC-XXXX, de la API) viaja al pago en el client_reference_id, junto al
   // PAP del QR si lo hay («PAP-XXXX_REC-XXXX»): el QR sigue siendo el de la comisión, recoja donde recoja.
@@ -316,14 +349,15 @@
               ] }
           ],
           casillas: [
-            // [PENDIENTE DATCON] a) a e): textos provisionales.
+            // 2026-12-02: aceptación (Datcon 08 r.2), papel (N6) y WhatsApp VOLUNTARIO (08 r.2, D3). «particular»,
+            // «mayor» e «inmediato» siguen con nuestro texto (Datcon no dio otro).
             { id: "particular", html: "Soy particular (consumidor) y no contrato como empresa ni profesional." },
             { id: "mayor", html: "Soy mayor de 18 años." },
-            { id: "condiciones", html: "He leído y acepto las " + enlace(prod.condiciones, "condiciones del servicio") +
-                                       " y la " + enlace(CONTRATAR.privacidad, "política de privacidad") + "." },
+            { id: "condiciones", html: casillaAceptacion(prod) },
             { id: "inmediato", html: "Solicito que el servicio empiece de inmediato y sé que, una vez entregado el libro digital, pierdo el derecho de desistimiento." },
             { id: "personalizado", si: function (e) { return !!e.papel; },
-              html: "Acepto que el libro impreso es personalizado (hecho a partir de mis audios)." }
+              html: "Acepto que el libro impreso se elabora a partir de mis audios y está personalizado, por lo que no podré desistir de su compra una vez encargado." },
+            { id: "whatsapp", opcional: true, html: AAL_WHATSAPP.texto }
           ],
           destino: function (e) {
             if (!e.papel) return prod.link ? { pagar: prod.link } : null;
@@ -368,6 +402,16 @@
     } catch (err) { return link; }
   }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  // 2026-12-02: «Acepto la totalidad de condiciones del Aviso Legal, Política de Privacidad, las Condiciones Generales
+  // de Contratación y las Condiciones Específicas», con los 4 enlaces en pestaña nueva (Datcon 07 r.2 / 08 r.2).
+  function casillaAceptacion(prod) {
+    function a(href, t) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + t + '</a>'; }
+    return esc(CONTRATAR.casilla)
+      .replace('{aviso}', a(CONTRATAR.aviso, 'Aviso Legal'))
+      .replace('{privacidad}', a(CONTRATAR.privacidad, 'Política de Privacidad'))
+      .replace('{cg}', a(CONTRATAR.cg, 'Condiciones Generales de Contratación'))
+      .replace('{condiciones}', a(prod.condiciones, 'Condiciones Específicas'));
+  }
   var clave = (new URLSearchParams(location.search).get('p') || '').trim();
   var prod = Object.prototype.hasOwnProperty.call(CONTRATAR.productos, clave) ? CONTRATAR.productos[clave] : null;
   if (!prod) {
@@ -398,10 +442,7 @@
     document.getElementById('ct-sin-condiciones').style.display = 'block';
     return;
   }
-  document.getElementById('ct-casilla').innerHTML = esc(CONTRATAR.casilla)
-    .replace('{servicio}', esc(prod.servicio))
-    .replace('{condiciones}', '<a href="' + esc(prod.condiciones) + '" target="_blank" rel="noopener">Condiciones de contratación</a>')
-    .replace('{privacidad}', '<a href="' + esc(CONTRATAR.privacidad) + '" target="_blank" rel="noopener">Política de privacidad</a>')
+  document.getElementById('ct-casilla').innerHTML = casillaAceptacion(prod)
     + '<span class="req-mark" aria-hidden="true">*</span>';
 
   if (prod.gate && GATES[prod.gate] && window.PaisGate) {
@@ -413,6 +454,19 @@
     var caja = document.getElementById('ct-gate');
     caja.hidden = false;
     var gate = PaisGate.montar(caja, conRefPap(g.cfg(prod, pagar)));
+    if (prod.gate === 'audiolibro') {
+      // a10: desglose con TOTAL, siempre a la vista y al día con lo elegido.
+      var res = document.createElement('p');
+      res.className = 'pg-total'; res.id = 'ct-total'; res.setAttribute('aria-live', 'polite');
+      caja.appendChild(res);
+      var pintar = function () {
+        res.innerHTML = desglose(prod, gate.estado);
+        // WhatsApp voluntario: se guarda para la página de activar (sessionStorage, solo esta pestaña).
+        try { sessionStorage.setItem(AAL_WHATSAPP.clave, gate.estado.casillas.whatsapp ? '1' : '0'); } catch (err) {}
+      };
+      caja.addEventListener('change', pintar);
+      pintar();
+    }
     if (prod.gate === 'audiolibro' && AAL.papel && AAL.recogida && prod.link_recogida && window.fetch) {
       // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, sigue «consultar».
       fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
@@ -466,20 +520,29 @@
     document.getElementById('ct-sin-enlace').style.display = 'block';
     return;
   }
+  var empresa = document.getElementById('ct-empresa');
+  var textoEmpresa = Object.prototype.hasOwnProperty.call(CONTRATAR.empresa, prod.servicio) ? CONTRATAR.empresa[prod.servicio] : '';
+  if (textoEmpresa) {
+    document.getElementById('ct-empresa-txt').innerHTML = esc(textoEmpresa) + '<span class="req-mark" aria-hidden="true">*</span>';
+    document.getElementById('ct-empresa-caja').hidden = false;
+    msg.textContent = '* Marca las 2 casillas para poder ir al pago.';
+  }
+  function listo() { return acepto.checked && (!textoEmpresa || empresa.checked); }
   function sync() {
-    if (acepto.checked) {
+    if (listo()) {
       pagar.href = prod.link; pagar.classList.remove('cta-disabled'); pagar.removeAttribute('aria-disabled');
       msg.style.color = ''; msg.textContent = '* Condiciones aceptadas.';
     } else {
       pagar.href = '#'; pagar.classList.add('cta-disabled'); pagar.setAttribute('aria-disabled', 'true');
     }
   }
-  acepto.addEventListener('change', sync); sync();
+  acepto.addEventListener('change', sync); empresa.addEventListener('change', sync); sync();
   pagar.addEventListener('click', function (e) {
-    if (!acepto.checked) {
+    if (!listo()) {
       e.preventDefault();
-      msg.style.color = '#c0392b'; msg.textContent = 'Debes aceptar las condiciones para continuar con el pago.';
-      acepto.focus();
+      msg.style.color = '#c0392b';
+      if (!acepto.checked) { msg.textContent = 'Debes aceptar las condiciones para continuar con el pago.'; acepto.focus(); }
+      else { msg.textContent = 'Este servicio es solo para empresas y profesionales: marca la casilla para continuar.'; empresa.focus(); }
     }
   });
 })();
