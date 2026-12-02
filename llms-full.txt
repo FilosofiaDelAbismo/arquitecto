@@ -141,6 +141,38 @@ La web es tuya. El código fuente es tuyo y el dominio queda a tu nombre desde e
 **¿Puedo ver un ejemplo real de vuestro trabajo?**
 Sí: arquitectodigital.io está hecha con páginas ligeras que cargan rápido desde cualquier sitio, en GitHub Pages, con esta misma propuesta, y puedes verla funcionando.
 
+## Reforma SEO
+
+URL: https://arquitectodigital.io/reforma-seo.html
+
+Arreglamos los fallos de tu web, su SEO y su visibilidad en las IA (ChatGPT, Gemini…), para webs informativas de hasta 20 páginas. Las tiendas online no entran: les hacemos la auditoría y les ofrecemos Autoblog o Chatbot. Se trabaja sobre una copia de tu web, sin pedirte acceso a tu servidor, y al terminar se compara con el original. El primer paso es una auditoría de la web. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
+
+### Planes y precios
+
+- Arreglar: 490 € en pago único. Los fallos técnicos, de SEO y de visibilidad en IA de tu informe, hasta 20 páginas. IVA e IRPF incluidos.
+- Crecer: 490 € en pago único + suscripción Autoblog Essential, 84 €/mes (4 artículos al mes). Dos pagos separados. IVA e IRPF incluidos.
+- Completa: 849 € en pago único (Reforma SEO + instalación del Chatbot; antes 1.019 €) + suscripción Autoblog Essential 84 €/mes + suscripción Chatbot Light 84 €/mes (168 €/mes en total). Tres pagos separados. IVA e IRPF incluidos.
+
+### Preguntas frecuentes
+
+**¿Qué es la Reforma SEO de Arquitecto Digital?**
+La Reforma SEO de Arquitecto Digital arregla los fallos de una web informativa, pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan y la recomienden. No se rehace la web: se corrige la que ya tienes.
+
+**¿Cuánto cuesta la Reforma SEO?**
+La Reforma SEO cuesta 490 € en pago único, IVA e IRPF incluidos, para webs de hasta 20 páginas. El plan Crecer suma la suscripción a Autoblog Essential, 84 €/mes. El plan Completa incluye además la instalación del Chatbot: 849 € en pago único (antes 1.019 €) más 168 €/mes de suscripción (Autoblog Essential + Chatbot Light). Son pagos separados: la reforma se paga una vez y la suscripción va aparte, cada mes. Todo con IVA e IRPF incluidos. Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.
+
+**¿Cómo sé qué hay que arreglar en mi web?**
+Con una auditoría de tu web: revisamos hasta 20 páginas y te enseñamos el informe con la nota global, los fallos más graves con su evidencia y el presupuesto cerrado. ¿Quieres una? Hablemos por WhatsApp (743 08 86 55) o desde la página de contacto.
+
+**¿Sirve para tiendas online?**
+No: la Reforma es para webs informativas; a una tienda le hacemos la auditoría y le ofrecemos Autoblog o Chatbot.
+
+**¿Tocáis los formularios, la zona privada, los pagos o la seguridad de mi web?**
+No. Se trabaja sobre una copia de tu web y los formularios, la zona privada, los pagos y la seguridad no se tocan.
+
+**¿Y si mi web tiene más de 20 páginas?**
+La Reforma SEO incluye hasta 20 páginas. Si tu web tiene más, te preparamos un presupuesto a medida tras la auditoría.
+
 ## Crea tu canción
 
 URL: https://arquitectodigital.io/crea-tu-cancion.html

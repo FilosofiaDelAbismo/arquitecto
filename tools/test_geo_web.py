@@ -225,7 +225,9 @@ for fn in ("llms.txt", "llms-full.txt"):
             falla(f"{fn}: falta «{k}»")
     if re.search(r"\bcursos?\b|Junior IA|Senior IA", t, re.I):   # 2026-11-18 (D13): sin cursos de IA
         falla(f"{fn}: ofrece cursos de IA")
-    if re.search(r"reforma\s*seo|auditor[ií]a[^.\n]{0,40}grat|grat[^.\n]{0,40}auditor", t, re.I):
+    # 2026-11-13: en la rama de la Reforma (con reforma-seo.html) los llms YA llevan su entrada; «gratis», nunca.
+    _reforma = r"" if (ROOT / "reforma-seo.html").exists() else r"reforma\s*seo|"
+    if re.search(_reforma + r"auditor[ií]a[^.\n]{0,40}grat|grat[^.\n]{0,40}auditor", t, re.I):
         falla(f"{fn}: menciona Reforma SEO o auditoría gratis")
 # 2026-11-10 (rama audiolibro-papel-20261106): con el papel, «sin versión impresa» deja de ser
 # verdad; se vigila la respuesta nueva (3,50/5/10 €, envío 15 €, recogida próximamente).
