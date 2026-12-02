@@ -12,6 +12,7 @@
 <link rel="alternate icon" href="favicon.ico">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/css/pais-gate.css">
 <script defer src="assets/cookies.js"></script>
 </head>
 <body>
@@ -70,15 +71,31 @@
     </div>
     <p id="ct-nota" style="color: var(--text-dim); line-height: 1.6; margin-top: 12px;"></p>
 
+    <!-- 2026-11-10: cortafuegos de país + casillas (assets/js/pais-gate.js) para los productos
+         con «gate». Es solo un filtro en el navegador: no guarda ni envía nada. -->
+    <div id="ct-gate" hidden></div>
     <div class="consent-group" style="margin-top: 28px;">
       <label class="consent-item">
         <input type="checkbox" id="ct-acepto">
         <span id="ct-casilla"></span>
       </label>
+      <!-- 2026-12-02 (N4): solo en los servicios para empresas (CONTRATAR.empresa). Sin marcarla no hay botón de pago. -->
+      <label class="consent-item" id="ct-empresa-caja" hidden>
+        <input type="checkbox" id="ct-empresa">
+        <span id="ct-empresa-txt"></span>
+      </label>
     </div>
+    <noscript>
+      <style>#ct-pagar, #ct-msg, .consent-group { display: none !important; }</style>
+      <div class="pg-sin-js">
+        Para contratar en línea hace falta tener JavaScript activado. Si no puedes activarlo, escríbenos y lo
+        cerramos contigo: <a href="tel:+34743088655">743 08 86 55</a> (teléfono / WhatsApp) ·
+        <a href="mailto:daniel@arquitectodigital.io">daniel@arquitectodigital.io</a>
+      </div>
+    </noscript>
     <a class="service-cta cta-disabled" href="#" id="ct-pagar" rel="nofollow" aria-disabled="true">Ir al pago →</a>
     <p class="consent-note" id="ct-msg" role="status" aria-live="polite">* Marca la casilla para poder ir al pago.</p>
-    <p style="color: var(--text-dim); font-size: .92em; margin-top: 18px;">
+    <p style="color: var(--text-dim); font-size: .92em; margin-top: 18px;" id="ct-pie">
       Pago seguro con Stripe. Precios con IVA incluido. Solo para clientes con domicilio fiscal en España.
     </p>
   </div>
@@ -100,6 +117,9 @@
   </div>
 </section>
 
+<script src="assets/js/pais-gate.js"></script>
+<script src="assets/js/pap-ref.js"></script>
+<script src="assets/js/recogida-punto.js"></script>
 <script>
 (function () {
   // ═══ CONTRATAR · ÚNICO BLOQUE DE CONFIGURACIÓN ═══════════════════════════
@@ -107,8 +127,15 @@
   // la página ofrece «Escríbenos» (email/WhatsApp) en vez del pago.
   var CONTRATAR = {
     // {condiciones} y {privacidad} se convierten en enlaces.
-    casilla: "He leído y acepto las {condiciones} de {servicio} y la {privacidad}.",
+    // 2026-12-02 (Datcon 07 r.2 / 08 r.2): casilla única de aceptación, sin marcar y bloqueante.
+    casilla: "Acepto la totalidad de condiciones del {aviso}, {privacidad}, las {cg} y las {condiciones}.",
+    aviso: "/aviso-legal.html",
     privacidad: "/privacidad.html",
+    cg: "/condiciones.html",
+    // 2026-12-02 (N4): servicios SOLO para empresas → casilla obligatoria antes del pago (texto literal de Datcon).
+    empresa: {
+      "Reforma SEO": "Declaro que contrato el servicio en calidad de empresario o profesional, en el marco de mi actividad empresarial o profesional y no como consumidor."
+    },
     email: "daniel@arquitectodigital.io",
     whatsapp: "34743088655",
     productos: {
@@ -140,6 +167,50 @@
         condiciones: "/webs-condiciones.html",
         link: "https://buy.stripe.com/cNi6oH1qN079acW836bEA0l"   // plink_1Teahw · price_1TeaPR
       },
+      // 2026-11-06: Audio a Libro digital (botones de audio-libro.html). Tras el pago,
+      // Stripe vuelve a audio-libro-activar.html (redirección: la pone Daniel en los links).
+      ebook: {
+        familia: "Audio a Libro", servicio: "Audio a Libro",
+        nombre: "Audio a Libro · Ebook", desc: "Para audios cortos y formatos digitales.",
+        incluye: ["Hasta 2 h de audio", "PDF + EPUB", "Portada temática generada con IA"],
+        precio: "79,99 €", tipo: "· pago único · IVA incl.",
+        nota: "Tras el pago activas tu acceso y subes tú el audio.",
+        condiciones: "/audio-libro-condiciones.html",
+        gate: "audiolibro",
+        link: "https://buy.stripe.com/5kQ4gzfhDcTV0Cm4QUbEA0F",   // plink_1UYSV8 · price_1UYSNa · 79,99 €
+        // Libro en papel (encuadernado en espiral): suplemento 3,50 € · envío 15 € (Península y Baleares).
+        papel_eur: "3,50", total_envio: "98,49",
+        link_envio: "https://buy.stripe.com/14A5kDc5r6vx4SCcjmbEA0N",      // AAL_LINK_EBOOK_ENVIO (plan + suplemento + envío)
+        link_recogida: "https://buy.stripe.com/00w3cv3yV6vxetcabebEA0K"    // AAL_LINK_EBOOK_RECOGIDA (plan + suplemento; APAGADA)
+      },
+      libro: {
+        familia: "Audio a Libro", servicio: "Audio a Libro",
+        nombre: "Audio a Libro · Libro", desc: "El formato más completo.",
+        incluye: ["Hasta 6 h de audio", "PDF + EPUB + DOCX + MD + TXT", "Prosa literaria", "Portada temática generada con IA"],
+        precio: "149,99 €", tipo: "· pago único · IVA incl.",
+        nota: "Tras el pago activas tu acceso y subes tú el audio.",
+        condiciones: "/audio-libro-condiciones.html",
+        gate: "audiolibro",
+        link: "https://buy.stripe.com/fZu8wP4CZ4np1Gq3MQbEA0G",   // plink_1UYSVi · price_1UYSQ6 · 149,99 €
+        // Libro en papel (encuadernado en espiral): suplemento 5,00 € · envío 15 € (Península y Baleares).
+        papel_eur: "5,00", total_envio: "169,99",
+        link_envio: "https://buy.stripe.com/aFa3cv9Xj2fhacW6Z2bEA0O",      // AAL_LINK_LIBRO_ENVIO (plan + suplemento + envío)
+        link_recogida: "https://buy.stripe.com/14AdR9fhD1bdbh05UYbEA0L"    // AAL_LINK_LIBRO_RECOGIDA (plan + suplemento; APAGADA)
+      },
+      premium: {
+        familia: "Audio a Libro", servicio: "Audio a Libro",
+        nombre: "Audio a Libro · Libro Premium", desc: "Para volúmenes altos de audio.",
+        incluye: ["Hasta 10 h de audio", "Todos los formatos (PDF/EPUB/DOCX/MD/TXT)", "Portada temática generada con IA"],
+        precio: "299,99 €", tipo: "· pago único · IVA incl.",
+        nota: "Tras el pago activas tu acceso y subes tú el audio.",
+        condiciones: "/audio-libro-condiciones.html",
+        gate: "audiolibro",
+        link: "https://buy.stripe.com/eVqeVd4CZdXZ84O97abEA0H",   // plink_1UYSWG · price_1UYST2 · 299,99 €
+        // Libro en papel (encuadernado en espiral): suplemento 10,00 € · envío 15 € (Península y Baleares).
+        papel_eur: "10,00", total_envio: "324,99",
+        link_envio: "https://buy.stripe.com/3cIeVd7Pb9HJgBk5UYbEA0P",      // AAL_LINK_PREMIUM_ENVIO (plan + suplemento + envío)
+        link_recogida: "https://buy.stripe.com/bJedR99Xj0793Oy5UYbEA0M"    // AAL_LINK_PREMIUM_RECOGIDA (plan + suplemento; APAGADA)
+      },
       // ═══ GENERADO desde reforma_seo.yaml (productos) · NO editar a mano: scripts/generar_contratar_reforma.py ═══
       reforma: {
         familia: "Reforma SEO",
@@ -150,8 +221,8 @@
         precio: "490 €",
         tipo: "· pago único · IVA e IRPF incluidos",
         nota: "Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio.",
-        condiciones: "",
-        link: ""   // sin condiciones: NO se puede pagar
+        condiciones: "/reforma-seo-condiciones.html",
+        link: "https://buy.stripe.com/fZubJ1glH8DFfxg3MQbEA0I"   // plink_1UYmrfEY067OZC59pEa95yhE
       },
       reforma_chatbot: {
         familia: "Reforma SEO",
@@ -162,8 +233,8 @@
         precio: "849 €",
         tipo: "· pago único · IVA e IRPF incluidos",
         nota: "Servicio para empresas y profesionales con domicilio fiscal en España. Necesitas NIF/CIF; la factura lleva retención de IRPF del 7 %, ya incluida en el precio. Plan Completa = 3 pagos: 1) este, 2) Autoblog Essential, 3) Chatbot Light.",
-        condiciones: "",
-        link: ""   // sin condiciones: NO se puede pagar
+        condiciones: "/reforma-seo-condiciones.html",
+        link: "https://buy.stripe.com/9B66oH9Xj5rt84O5UYbEA0J"   // plink_1UYmtBEY067OZC59s3ZrQnFd
       },
       autoblog_essential: {
         familia: "Autoblog SEO",
@@ -206,7 +277,141 @@
   };
   // ═════════════════════════════════════════════════════════════════════════
 
+  // ═══ PAIS-GATE · cortafuegos por producto (2026-11-10, assets/js/pais-gate.js) ══════════
+  // Textos de las casillas PROVISIONALES [PENDIENTE DATCON]: se sustituyen por los de Datcon.
+  function enlace(href, texto) { return '<a href="' + href + '" target="_blank" rel="noopener">' + texto + '</a>'; }
+  // Libro en papel (rama audiolibro-papel-20261106):
+  //   papel: true cuando existan los 3 link_envio (lo pone activar_audiolibro_fisico_stripe.py).
+  //   recogida: true SOLO cuando haya papelería con acuerdo y los 3 link_recogida; además el
+  //   servidor tiene que tener AUDIOLIBRO_RECOGIDA_ENABLED (sonda OPTIONS sin datos). Si no,
+  //   la recogida sale como «no disponible ahora · escríbenos», nunca como pago.
+  //   2026-11-12 (flecos finales): la recogida sale A LA VEZ que todo lo demás; ya no hay
+  //   «próximamente». Este texto es solo la red de seguridad (flag apagado o API caída).
+  var AAL = {
+    papel: true,               // AAL_PAPEL
+    recogida: true,            // AAL_RECOGIDA
+    sondaRecogida: "https://api.arquitectodigital.io/audioalibro/cliente/recogida",
+    consultar: 'Recogida en papelería: ahora mismo no se puede pagar desde aquí. Escríbenos: ' +
+               '<a href="tel:+34743088655">743 08 86 55</a> (teléfono / ' +
+               '<a href="https://wa.me/34743088655" target="_blank" rel="noopener">WhatsApp</a>).'
+  };
+  var recogidaAbierta = false;
+  // 2026-12-02 (Datcon 08 r.2, D3): autorización VOLUNTARIA de WhatsApp. Sin marcarla, todo por email.
+  // La elección viaja a audio-libro-activar.html en sessionStorage (misma pestaña; no es persistente) y allí
+  // se confirma y se registra en el servidor con fecha y versión (consent_log). La versión cambia si cambia el texto.
+  var AAL_WHATSAPP = {
+    version: "aal-wa-v1-20261202",
+    clave: "aal_wa",
+    texto: "Autorizo a utilizar WhatsApp como canal de comunicación para el envío del libro digital, del código de " +
+           "recogida cuando proceda y de las comunicaciones relacionadas con la ejecución y entrega de mi pedido al " +
+           "número de teléfono facilitado durante la contratación. Esta autorización es voluntaria. En caso de no marcar " +
+           "la casilla, las comunicaciones y entregas se realizarán mediante correo electrónico."
+  };
+  // 2026-12-02 (a10, 08 r.21): desglose con TOTAL antes de pagar (plan + papel + envío).
+  function cent(t) { return Math.round(parseFloat(String(t).replace(/[^0-9,]/g, "").replace(",", ".")) * 100); }
+  function eur(c) { return (c / 100).toFixed(2).replace(".", ",") + " €"; }
+  function desglose(prod, e) {
+    var plan = cent(prod.precio), partes = ["Plan " + prod.nombre.replace("Audio a Libro · ", "") + ": " + eur(plan)], total = plan;
+    if (e.papel && prod.papel_eur) { partes.push("libro en papel: " + eur(cent(prod.papel_eur))); total += cent(prod.papel_eur); }
+    if (e.papel && e.entrega === "envio") { partes.push("envío: 15,00 €"); total += 1500; }
+    if (e.papel && e.entrega === "recogida") { partes.push("recogida en papelería: 0,00 €"); }
+    return partes.join(" + ") + " · <strong>TOTAL: " + eur(total) + "</strong> (IVA incluido)";
+  }
+  // 2026-11-12 (E1): una papelería de recogida en cada ciudad (El Puerto, Jerez y Cádiz). El cliente elige
+  // dónde recoge; su id público (REC-XXXX, de la API) viaja al pago en el client_reference_id, junto al
+  // PAP del QR si lo hay («PAP-XXXX_REC-XXXX»): el QR sigue siendo el de la comisión, recoja donde recoja.
+  var punto = { lista: null, sel: "", caja: null };
+  var GATES = {
+    audiolibro: {
+      pie: "Pago seguro con Stripe. Precios con IVA incluido. Solo para particulares residentes en España (Península y Baleares).",
+      cfg: function (prod, boton) {
+        var papel = AAL.papel && !!prod.link_envio;
+        return {
+          producto: "Audio a Libro", boton: boton, paisesPermitidos: ["ES"],
+          territorios: [
+            { v: "peninsula", t: "Península", ok: true },
+            { v: "baleares", t: "Islas Baleares", ok: true },
+            { v: "canarias", t: "Islas Canarias", ok: false },
+            { v: "ceuta", t: "Ceuta", ok: false },
+            { v: "melilla", t: "Melilla", ok: false }
+          ],
+          msgPais: "Por ahora Audio a Libro solo atiende a residentes en España. Desde otros países no se puede contratar.",
+          msgTerritorio: "Por ahora Audio a Libro no está disponible en Canarias, Ceuta ni Melilla. Solo atendemos a residentes en la Península y Baleares.",
+          opciones: !papel ? [] : [
+            { id: "papel", tipo: "casilla",
+              texto: "Lo quiero también en papel (encuadernado en espiral) · +" + prod.papel_eur + " €, IVA incluido" },
+            { id: "entrega", tipo: "radio", texto: "Entrega del libro en papel", si: function (e) { return !!e.papel; },
+              valores: [
+                { v: "envio", t: "Envío a domicilio (15 €)",
+                  nota: "Península y Baleares. Total: " + prod.precio.replace(" €", "") + " + " + prod.papel_eur +
+                        " + 15,00 = " + prod.total_envio + " €, IVA incluido." },
+                { v: "recogida", t: "Recogida en papelería" }
+              ] }
+          ],
+          casillas: [
+            // 2026-12-02: aceptación (Datcon 08 r.2), papel (N6) y WhatsApp VOLUNTARIO (08 r.2, D3). «particular»,
+            // «mayor» e «inmediato» siguen con nuestro texto (Datcon no dio otro).
+            { id: "particular", html: "Soy particular (consumidor) y no contrato como empresa ni profesional." },
+            { id: "mayor", html: "Soy mayor de 18 años." },
+            { id: "condiciones", html: casillaAceptacion(prod) },
+            { id: "inmediato", html: "Solicito que el servicio empiece de inmediato y sé que, una vez entregado el libro digital, pierdo el derecho de desistimiento." },
+            { id: "personalizado", si: function (e) { return !!e.papel; },
+              html: "Acepto que el libro impreso se elabora a partir de mis audios y está personalizado, por lo que no podré desistir de su compra una vez encargado." },
+            { id: "whatsapp", opcional: true, html: AAL_WHATSAPP.texto }
+          ],
+          destino: function (e) {
+            if (!e.papel) return prod.link ? { pagar: prod.link } : null;
+            if (e.entrega === "envio") return prod.link_envio ? { pagar: prod.link_envio } : null;
+            if (e.entrega === "recogida") {
+              if (!(AAL.recogida && prod.link_recogida && recogidaAbierta)) return { consultar: { html: AAL.consultar } };
+              // Con la lista cargada hay que elegir el punto. Sin lista (API caída), se paga igual y el punto
+              // se pide al activar.
+              if (punto.lista && !punto.sel) return { consultar: { html: "Elige en qué papelería recoges tu libro." } };
+              return { pagar: prod.link_recogida };
+            }
+            return null;
+          }
+        };
+      }
+    }
+  };
+  // ═════════════════════════════════════════════════════════════════════════
+
+  // 2026-11-11: QR de la papelería (assets/js/pap-ref.js) → client_reference_id=PAP-XXXX en el pago.
+  function conRefPap(cfg) {
+    var d0 = cfg.destino;
+    cfg.destino = function (e) {
+      var d = d0 ? d0(e) : null;
+      if (!(d && d.pagar)) return d;
+      var u = window.AALPap ? AALPap.conRef(d.pagar) : d.pagar;
+      if (e.papel && e.entrega === "recogida" && punto.sel) u = conPunto(u, punto.sel);
+      return { pagar: u };
+    };
+    return cfg;
+  }
+  // 2026-11-12 (E1): añade el punto de recogida (REC-XXXX) al client_reference_id, sin pisar el PAP del QR.
+  function conPunto(link, rec) {
+    if (!/^REC-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/.test(rec || "")) return link;
+    try {
+      var u = new URL(link);
+      var previo = (u.searchParams.get("client_reference_id") || "").split("_").filter(function (t) {
+        return t && !/^REC-/.test(t);
+      });
+      u.searchParams.set("client_reference_id", previo.concat([rec]).join("_"));
+      return u.toString();
+    } catch (err) { return link; }
+  }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  // 2026-12-02: «Acepto la totalidad de condiciones del Aviso Legal, Política de Privacidad, las Condiciones Generales
+  // de Contratación y las Condiciones Específicas», con los 4 enlaces en pestaña nueva (Datcon 07 r.2 / 08 r.2).
+  function casillaAceptacion(prod) {
+    function a(href, t) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + t + '</a>'; }
+    return esc(CONTRATAR.casilla)
+      .replace('{aviso}', a(CONTRATAR.aviso, 'Aviso Legal'))
+      .replace('{privacidad}', a(CONTRATAR.privacidad, 'Política de Privacidad'))
+      .replace('{cg}', a(CONTRATAR.cg, 'Condiciones Generales de Contratación'))
+      .replace('{condiciones}', a(prod.condiciones, 'Condiciones Específicas'));
+  }
   var clave = (new URLSearchParams(location.search).get('p') || '').trim();
   var prod = Object.prototype.hasOwnProperty.call(CONTRATAR.productos, clave) ? CONTRATAR.productos[clave] : null;
   if (!prod) {
@@ -237,14 +442,76 @@
     document.getElementById('ct-sin-condiciones').style.display = 'block';
     return;
   }
-  document.getElementById('ct-casilla').innerHTML = esc(CONTRATAR.casilla)
-    .replace('{servicio}', esc(prod.servicio))
-    .replace('{condiciones}', '<a href="' + esc(prod.condiciones) + '" target="_blank" rel="noopener">Condiciones de contratación</a>')
-    .replace('{privacidad}', '<a href="' + esc(CONTRATAR.privacidad) + '" target="_blank" rel="noopener">Política de privacidad</a>')
+  document.getElementById('ct-casilla').innerHTML = casillaAceptacion(prod)
     + '<span class="req-mark" aria-hidden="true">*</span>';
 
-  if (!prod.link) {
-    // Sin enlace todavía: «Escríbenos» (email / WhatsApp) con el producto ya dicho.
+  if (prod.gate && GATES[prod.gate] && window.PaisGate) {
+    // 2026-11-10: país + territorio + casillas antes del pago (assets/js/pais-gate.js).
+    acepto.closest('.consent-group').style.display = 'none';
+    msg.style.display = 'none';
+    var g = GATES[prod.gate];
+    document.getElementById('ct-pie').textContent = g.pie;
+    var caja = document.getElementById('ct-gate');
+    caja.hidden = false;
+    var gate = PaisGate.montar(caja, conRefPap(g.cfg(prod, pagar)));
+    if (prod.gate === 'audiolibro') {
+      // a10: desglose con TOTAL, siempre a la vista y al día con lo elegido.
+      var res = document.createElement('p');
+      res.className = 'pg-total'; res.id = 'ct-total'; res.setAttribute('aria-live', 'polite');
+      caja.appendChild(res);
+      var pintar = function () {
+        res.innerHTML = desglose(prod, gate.estado);
+        // WhatsApp voluntario: se guarda para la página de activar (sessionStorage, solo esta pestaña).
+        try { sessionStorage.setItem(AAL_WHATSAPP.clave, gate.estado.casillas.whatsapp ? '1' : '0'); } catch (err) {}
+      };
+      caja.addEventListener('change', pintar);
+      pintar();
+    }
+    if (prod.gate === 'audiolibro' && AAL.papel && AAL.recogida && prod.link_recogida && window.fetch) {
+      // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, sigue «consultar».
+      fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
+        .then(function (r) {
+          recogidaAbierta = r.status === 200; gate.sync();
+          // 2026-11-12 (E1): con la recogida abierta, el SELECTOR del punto de recogida (lista de la API, por
+          // ciudad). Con el QR de una papelería que es punto, viene preseleccionada (se puede cambiar).
+          if (recogidaAbierta && window.AALRecogida) {
+            AALRecogida.cargar(function (d) {
+              if (!d) return;
+              var f = document.createElement('fieldset');
+              f.className = 'pg-radio'; f.id = 'ct-punto';
+              // 2026-11-13: con UN solo punto no se pide elegir: sale ese punto preseleccionado.
+              var unico = AALRecogida.validos(d.puntos).length === 1;
+              f.innerHTML = (unico ? '<legend>Lo recoges en</legend>'
+                                   : '<legend>¿Dónde lo recoges? <span class="req-mark" aria-hidden="true">*</span></legend>') +
+                '<select id="ct-punto-sel" aria-label="Papelería de recogida">' + AALRecogida.select(d.puntos, d.preseleccion) +
+                '</select><p class="pg-nota" id="ct-punto-ficha"></p>';
+              var ent = caja.querySelector('input[name="pg-op-entrega"]');
+              var ancla = ent && ent.closest('.pg-opcion');
+              if (ancla && ancla.parentNode) ancla.parentNode.insertBefore(f, ancla.nextSibling);
+              else caja.appendChild(f);
+              var sel = f.querySelector('select'), fichaP = f.querySelector('#ct-punto-ficha');
+              function elegir() {
+                punto.sel = sel.value;
+                var p = d.puntos.filter(function (x) { return x.id === sel.value; })[0];
+                fichaP.innerHTML = p ? AALRecogida.ficha(p) : '';
+                gate.sync();
+              }
+              sel.addEventListener('change', elegir);
+              punto.lista = d.puntos; punto.caja = f;
+              // Solo se ve con «papel» + «Recogida en papelería» (los manejadores del gate van antes).
+              function ver() { f.hidden = !(gate.estado.papel && gate.estado.entrega === 'recogida'); }
+              caja.addEventListener('change', ver);
+              ver();
+              elegir();
+            }, window.AALPap && AALPap.codigo());
+          }
+        })
+        .catch(function () {});
+    }
+    return;
+  }
+  if (!prod.link || prod.gate) {
+    // Sin enlace todavía (o sin el componente del país): «Escríbenos» (email / WhatsApp).
     var asunto = 'Quiero contratar: ' + prod.nombre;
     document.getElementById('ct-mail').href = 'mailto:' + CONTRATAR.email + '?subject=' + encodeURIComponent(asunto);
     document.getElementById('ct-wa').href = 'https://wa.me/' + CONTRATAR.whatsapp + '?text=' + encodeURIComponent(asunto);
@@ -253,20 +520,29 @@
     document.getElementById('ct-sin-enlace').style.display = 'block';
     return;
   }
+  var empresa = document.getElementById('ct-empresa');
+  var textoEmpresa = Object.prototype.hasOwnProperty.call(CONTRATAR.empresa, prod.servicio) ? CONTRATAR.empresa[prod.servicio] : '';
+  if (textoEmpresa) {
+    document.getElementById('ct-empresa-txt').innerHTML = esc(textoEmpresa) + '<span class="req-mark" aria-hidden="true">*</span>';
+    document.getElementById('ct-empresa-caja').hidden = false;
+    msg.textContent = '* Marca las 2 casillas para poder ir al pago.';
+  }
+  function listo() { return acepto.checked && (!textoEmpresa || empresa.checked); }
   function sync() {
-    if (acepto.checked) {
+    if (listo()) {
       pagar.href = prod.link; pagar.classList.remove('cta-disabled'); pagar.removeAttribute('aria-disabled');
       msg.style.color = ''; msg.textContent = '* Condiciones aceptadas.';
     } else {
       pagar.href = '#'; pagar.classList.add('cta-disabled'); pagar.setAttribute('aria-disabled', 'true');
     }
   }
-  acepto.addEventListener('change', sync); sync();
+  acepto.addEventListener('change', sync); empresa.addEventListener('change', sync); sync();
   pagar.addEventListener('click', function (e) {
-    if (!acepto.checked) {
+    if (!listo()) {
       e.preventDefault();
-      msg.style.color = '#c0392b'; msg.textContent = 'Debes aceptar las condiciones para continuar con el pago.';
-      acepto.focus();
+      msg.style.color = '#c0392b';
+      if (!acepto.checked) { msg.textContent = 'Debes aceptar las condiciones para continuar con el pago.'; acepto.focus(); }
+      else { msg.textContent = 'Este servicio es solo para empresas y profesionales: marca la casilla para continuar.'; empresa.focus(); }
     }
   });
 })();

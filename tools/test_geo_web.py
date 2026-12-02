@@ -66,6 +66,9 @@ LEGALES = ["aviso-legal", "privacidad", "cookies", "condiciones", "audio-libro-c
            "autoblog-condiciones", "chatbot-condiciones", "crea-tu-cancion-condiciones",
            "girobot-condiciones", "sistemas-condiciones", "webs-condiciones", "cenit-condiciones",
            "cenit-uso", "cenit-privacidad", "cenit-pioneros-bases", "privacidad-pinterest"]
+# 02/12/2026: reforma-seo-condiciones.html ya es el texto de Datcon (04, con NIF y domicilio): legal en la rama.
+if (ROOT / "reforma-seo-condiciones.html").exists():
+    LEGALES.append("reforma-seo-condiciones")
 # 19/11/2026: cenit/legal/privacidad y cenit/legal/terminos son redirecciones a
 # cenit-privacidad.html y cenit-condiciones.html (sin pie ni dirección postal).
 # Páginas no legales que llevan un aviso de privacidad con la dirección postal
@@ -225,10 +228,18 @@ for fn in ("llms.txt", "llms-full.txt"):
             falla(f"{fn}: falta «{k}»")
     if re.search(r"\bcursos?\b|Junior IA|Senior IA", t, re.I):   # 2026-11-18 (D13): sin cursos de IA
         falla(f"{fn}: ofrece cursos de IA")
-    if re.search(r"reforma\s*seo|auditor[ií]a[^.\n]{0,40}grat|grat[^.\n]{0,40}auditor", t, re.I):
+    # 2026-11-13: en la rama de la Reforma (con reforma-seo.html) los llms YA llevan su entrada; «gratis», nunca.
+    _reforma = r"" if (ROOT / "reforma-seo.html").exists() else r"reforma\s*seo|"
+    if re.search(_reforma + r"auditor[ií]a[^.\n]{0,40}grat|grat[^.\n]{0,40}auditor", t, re.I):
         falla(f"{fn}: menciona Reforma SEO o auditoría gratis")
-if "la entrega de Audio a Libro es 100% digital, sin versión impresa" not in leer("llms-full.txt"):
-    falla("llms-full.txt: ha cambiado la línea «sin versión impresa»")
+# 2026-11-10 (rama audiolibro-papel-20261106): con el papel, «sin versión impresa» deja de ser
+# verdad; se vigila la respuesta nueva (3,50/5/10 €, envío 15 €, recogida próximamente).
+# 2026-11-11 (D1/D3): encuadernado en espiral (no tapa blanda) y hasta 15 días.
+_llms = leer("llms-full.txt")
+if "también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium" not in _llms \
+        or "hasta 15 días" not in _llms or "tapa blanda" in _llms \
+        or "100% digital, sin versión impresa" in _llms:
+    falla("llms-full.txt: la FAQ del papel no es la de las decisiones del 10 y 11/11 (espiral, 3,50/5/10 €, envío 15 €, 15 días)")
 
 # 6. og:site_name ───────────────────────────────────────────────────────
 for f in paginas:

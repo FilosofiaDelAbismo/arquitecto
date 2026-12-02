@@ -1,0 +1,23 @@
+/* pais-gate.css — estilos del componente assets/js/pais-gate.js (2026-11-10).
+   Reutiliza .consent-group / .consent-item / .req-mark / .cta-disabled de styles.css. */
+.pg { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.pg [hidden] { display: none !important; }
+.pg-campo { display: flex; flex-direction: column; gap: 6px; }
+.pg-campo label { font-weight: 600; }
+.pg select {
+  padding: 12px; font-size: 1em; border-radius: 8px; max-width: 100%;
+  border: 1px solid #333; background: #111; color: #fff;
+}
+.pg-bloqueo, .pg-consultar {
+  margin: 0; border: 1px solid var(--orange); border-radius: 10px; padding: 16px; line-height: 1.6;
+}
+.pg-consultar a { color: var(--orange); }
+.pg-cuerpo { display: flex; flex-direction: column; gap: 14px; }
+.pg-radio { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.pg-radio legend { font-weight: 600; margin-bottom: 8px; }
+.pg-radio input[type="radio"] { margin-top: 3px; flex: 0 0 auto; }
+.pg-nota { color: var(--text-dim); display: block; }
+.pg-sin-js { border: 1px solid var(--orange); border-radius: 10px; padding: 16px; margin-top: 24px; }
+
+/* 2026-12-02 (a10): desglose con TOTAL antes del pago */
+.pg-total { margin: 14px 0 0; line-height: 1.6; }
