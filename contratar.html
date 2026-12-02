@@ -32,6 +32,7 @@
         <ul class="nav-dropdown-menu" role="menu">
           <li><a href="/sistemas.html">Automatización a medida</a></li>
           <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/reforma-seo.html">Reforma SEO</a></li>
           <li><a href="/webs.html">Webs Personalizadas</a></li>
         </ul>
       </li>
@@ -401,6 +402,23 @@
       return u.toString();
     } catch (err) { return link; }
   }
+  // 2026-12-02 (Reforma SEO, opción 1): la REF del presupuesto (?ref=RS-AAAAMMDD-dominio[-n], el botón del informe)
+  // viaja al pago como client_reference_id para que el webhook marque el presupuesto como aceptado. Stripe solo
+  // admite letras, números, «-» y «_»: los «.» del dominio van como «_» (el webhook lo deshace). Sin REF válida,
+  // el enlace no cambia (el pago llega sin REF y te avisa por Telegram para marcarlo a mano).
+  function refPresupuesto() {
+    var r = (new URLSearchParams(location.search).get('ref') || '').trim();
+    return /^RS-\d{8}-[a-z0-9.-]{1,180}$/.test(r) ? r.replace(/\./g, '_') : '';
+  }
+  function conRefPresupuesto(link, servicio) {
+    var r = servicio === 'Reforma SEO' ? refPresupuesto() : '';
+    if (!r) return link;
+    try {
+      var u = new URL(link);
+      u.searchParams.set('client_reference_id', r);
+      return u.toString();
+    } catch (err) { return link; }
+  }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   // 2026-12-02: «Acepto la totalidad de condiciones del Aviso Legal, Política de Privacidad, las Condiciones Generales
   // de Contratación y las Condiciones Específicas», con los 4 enlaces en pestaña nueva (Datcon 07 r.2 / 08 r.2).
@@ -530,7 +548,7 @@
   function listo() { return acepto.checked && (!textoEmpresa || empresa.checked); }
   function sync() {
     if (listo()) {
-      pagar.href = prod.link; pagar.classList.remove('cta-disabled'); pagar.removeAttribute('aria-disabled');
+      pagar.href = conRefPresupuesto(prod.link, prod.servicio); pagar.classList.remove('cta-disabled'); pagar.removeAttribute('aria-disabled');
       msg.style.color = ''; msg.textContent = '* Condiciones aceptadas.';
     } else {
       pagar.href = '#'; pagar.classList.add('cta-disabled'); pagar.setAttribute('aria-disabled', 'true');
@@ -579,6 +597,7 @@
           <li><a href="/sistemas.html">Automatización con IA</a></li>
           <li><a href="/webs.html">Webs</a></li>
           <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/reforma-seo.html">Reforma SEO</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -614,6 +633,7 @@
           <li><a href="/girobot-condiciones.html">Condiciones · GiroBot</a></li>
           <li><a href="/sistemas-condiciones.html">Condiciones · Sistemas IA</a></li>
           <li><a href="/webs-condiciones.html">Condiciones · Webs</a></li>
+          <li><a href="/reforma-seo-condiciones.html">Condiciones · Reforma SEO</a></li>
           <li><a href="/cenit-condiciones.html">Condiciones · Cénit</a></li>
           <li><a href="/cenit-uso.html">Condiciones de uso · App Cénit</a></li>
           <li><a href="/cenit-privacidad.html">Privacidad · App Cénit</a></li>
