@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <script defer src="assets/cookies.js"></script>
+<script defer src="assets/js/pap-ref.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,9 +39,9 @@
     "name": "ES"
   },
   "name": "Audio → Libro",
-  "serviceType": "Transcripción y maquetación de audio a libro digital",
+  "serviceType": "Transcripción y reescritura de audio a libro",
   "url": "https://arquitectodigital.io/audio-libro.html",
-  "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción profesional y entrega en 48h. Desde 79,99€ en pago único, IVA incluido. Entrega 100% digital, sin versión impresa. Solo para particulares.",
+  "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +3,50 €; envío 15 € o recogida gratis en papelería; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).",
   "inLanguage": "es",
   "provider": {
     "@id": "https://arquitectodigital.io/#organization"
@@ -100,6 +101,30 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "¿Cómo se crea el libro a partir de mis audios?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pasamos tu voz a texto en nuestro propio servidor (tus audios no salen de él), dividimos el texto en capítulos (cada audio es un capítulo y, si al grabar dices «capítulo 2», ahí empieza otro), lo reescribimos en prosa con el estilo de tu plan sin inventar contenido y le ponemos índice, títulos y una portada temática generada con IA. Una revisión automática comprueba el contenido y, antes de entregarlo, lo revisamos nosotros y te lo enviamos por WhatsApp (o por email si lo prefieres). Si pediste papel, se imprime en A5 a doble cara, encuadernado en espiral."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántos audios puedo subir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tantos como quieras, mientras no pases de las horas de tu plan (2 h, 6 h o 10 h en total). Cada audio se mide al subirlo; hasta que pulsas «Terminar y crear mi libro» puedes cambiar el orden o quitar alguno. Vale cualquier grabación en mp3, wav o m4a, también del móvil."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa con mis audios?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se pasan a texto en nuestro propio servidor y no salen de él. Se borran 5 días después de que tu libro esté hecho, y el libro y sus archivos, a los 90 días. Si no llegas a pulsar «Terminar y crear mi libro», tus audios se borran a los 60 días del pago o de tu última subida."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "¿Cuánto cuesta convertir mis audios en un libro?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -111,7 +136,7 @@
       "name": "¿Cuánto tarda Audio a Libro en entregar el libro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Si tu audio supera la duración del plan que elegiste, se te avisa antes de cobrar y se te propone o subir de plan o recortar."
+        "text": "Audio a Libro entrega el libro digital en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro». Puedes subir tantos archivos de audio como quieras, mientras no pases de las horas de tu plan: al subir cada uno se mide su duración y, si no cabe en lo que te queda, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior. Cuando estén todos, pulsas «Terminar y crear mi libro»: cada pago es un libro. Si lo pides también en papel, lo recibes en un plazo de hasta 15 días, impresión y envío incluidos."
       }
     },
     {
@@ -119,7 +144,7 @@
       "name": "¿Vale cualquier grabación? La mía es de móvil.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Si la calidad es muy baja (mucho ruido o el micro muy lejos) se te avisa antes de empezar para que decidas si recortar o volver a grabar."
+        "text": "Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Cuanto mejor se entienda la voz (cerca del micro y con poco ruido de fondo), mejor sale el libro. El libro tiene que durar al menos 1 minuto en total (puedes juntar varios audios)."
       }
     },
     {
@@ -135,7 +160,7 @@
       "name": "¿Y si no me gusta cómo ha quedado?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tras la primera entrega tienes 7 días para pedir ajustes de capítulos, títulos o portada. Las revisiones de contenido fuerte (una reescritura amplia) cuentan como sprint nuevo."
+        "text": "No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien."
       }
     },
     {
@@ -143,7 +168,7 @@
       "name": "¿Audio a Libro entrega también el libro en papel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No: la entrega de Audio a Libro es 100% digital, sin versión impresa. Recibes el libro en PDF y EPUB, y en más formatos según el plan."
+        "text": "Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz, en el mismo plazo: te mandamos por WhatsApp un código de recogida; lo enseñas en la papelería y te dan tu libro. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre."
       }
     }
   ]
@@ -218,11 +243,12 @@
     <span class="section-label">[Servicio] Audio → Libro</span>
     <h1>Pasa tus audios a libro:<br><span class="accent">tus audios, tu libro</span>.</h1>
     <p style="color: var(--text-dim); font-size: 1.1em; max-width: 640px; line-height: 1.7; margin-top: 20px;">
-      Convierte tus audios, podcasts o conferencias en un libro digital.
-      Transcripción profesional y entrega en PDF y EPUB.
-      Entrega 100% digital en 48h.
+      Convierte tus audios, podcasts o conferencias en un libro digital:
+      hacemos una transcripción automática y reescribimos lo que cuentas en prosa. Entrega en PDF y EPUB
+      (y más formatos según el plan) en un plazo de hasta 7 días y, si lo pides, también en papel
+      encuadernado en espiral (+3,50 €, +5 € o +10 € según el plan; envío a domicilio 15 €).
       <strong>Desde 79,99€</strong>, pago único. IVA incluido.
-      Solo para particulares.
+      Solo para particulares residentes en España (Península y Baleares).
     </p>
   </div>
 </section>
@@ -231,15 +257,16 @@
   <span class="section-label">[01] Qué es</span>
   <h2 class="section-title">Convertir audios en libro: tu material hablado, en <span class="accent">libro digital</span>.</h2>
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.75; margin-top: 20px;">
-    Subes el audio (mp3, wav, m4a). El sistema lo transcribe con motor
-    profesional, reescribe lo que cuentas en prosa, sin inventar contenido,
-    y genera el libro digital. Los tres planes lo reescriben; cambia el estilo:
-    neutro en Ebook, prosa literaria en Libro y prosa literaria cuidada en Libro Premium.
+    Subes el audio (mp3, wav, m4a). El sistema hace una transcripción
+    automática, reescribe lo que cuentas en prosa, sin inventar contenido,
+    y genera el libro digital. <strong>No es una transcripción literal.</strong> Los tres planes lo reescriben; cambia el estilo:
+    neutro en Ebook, prosa literaria en Libro
+    y prosa literaria cuidada en Libro Premium.
     Entrega en PDF + formatos adicionales según el plan.
   </p>
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.75; margin-top: 16px;">
     Portada temática generada con IA. La extensión final del libro depende
-    del ritmo y densidad de tu audio. Solo digital — sin versión impresa.
+    del ritmo y densidad de tu audio. Digital y, si lo quieres, también en papel (encuadernado en espiral).
   </p>
 </section>
 
@@ -260,10 +287,14 @@
         <li>Hasta 2h de audio</li>
         <li>PDF + EPUB</li>
         <li>Estilo neutro</li>
+        <li>Opcional: también en papel, encuadernado en espiral (+3,50 €)</li>
         <li>Portada temática generada con IA</li>
       </ul>
       <div class="service-price">
         79,99€ <small>· pago único · IVA incl.</small>
+      </div>
+      <div class="aal-comprar" data-plan="ebook" style="margin-top:16px;">
+        <a href="/contratar.html?p=ebook" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
 
@@ -274,10 +305,14 @@
         <li>Hasta 6h de audio</li>
         <li>PDF + EPUB + DOCX + MD + TXT</li>
         <li>Prosa literaria</li>
+        <li>Opcional: también en papel, encuadernado en espiral (+5 €)</li>
         <li>Portada temática generada con IA</li>
       </ul>
       <div class="service-price">
         149,99€ <small>· pago único · IVA incl.</small>
+      </div>
+      <div class="aal-comprar" data-plan="libro" style="margin-top:16px;">
+        <a href="/contratar.html?p=libro" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
 
@@ -288,14 +323,95 @@
         <li>Hasta 10h de audio</li>
         <li>Todos los formatos (PDF/EPUB/DOCX/MD/TXT)</li>
         <li>Prosa literaria cuidada</li>
+        <li>Opcional: también en papel, encuadernado en espiral (+10 €)</li>
         <li>Portada temática generada con IA</li>
       </ul>
       <div class="service-price">
         299,99€ <small>· pago único · IVA incl.</small>
       </div>
+      <div class="aal-comprar" data-plan="premium" style="margin-top:16px;">
+        <a href="/contratar.html?p=premium" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
+      </div>
     </div>
 
   </div>
+</section>
+
+<!-- 2026-11-10: información completa del servicio. Solo lo que respalda el código
+     (ramas/audio_book/config.py, ramas/audioalibro/clientes). Los huecos marcados «DANIEL» son
+     datos que aún no constan: publicar_audiolibro_papel.sh NO publica mientras queden. -->
+<section class="section-content" id="como-funciona" style="max-width: 900px; margin: 0 auto;">
+  <span class="section-label">[02b] Cómo funciona</span>
+  <h2 class="section-title">Qué pasa después de pagar, <span class="accent">paso a paso</span>.</h2>
+  <ol style="color: var(--text-dim); line-height: 1.75; margin-top: 24px; padding-left: 22px; display: grid; gap: 10px;">
+    <li><strong>Pagas</strong> el plan (y el papel, si lo quieres) con Stripe, en un solo pago.</li>
+    <li><strong>Recibes tu código de acceso</strong> al volver del pago: escribes el email con el que pagaste y te damos tu código personal.</li>
+    <li><strong>Subes tus audios</strong> con ese código, hasta las horas de tu plan (2 h, 6 h o 10 h en total). Al subir cada audio se mide su duración. El libro los recoge en el orden en que los subes; antes de terminar puedes cambiar el orden o quitar alguno. En total, el libro tiene que durar al menos 1 minuto.</li>
+    <li><strong>Terminas:</strong> cuando estén todos, pulsas «Terminar y crear mi libro». Un pago es un libro (y, si lo pediste, un libro en papel): desde ese momento cuentan los plazos y ya no se pueden añadir más audios.</li>
+    <li><strong>Transcripción:</strong> el sistema pasa tu audio a texto.</li>
+    <li><strong>Reescritura:</strong> lo que cuentas se reescribe en prosa con el estilo de tu plan, sin inventar contenido, y se genera el libro con su portada.</li>
+    <li><strong>Entrega digital:</strong> en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro», te lo enviamos por WhatsApp (o por email si lo prefieres).</li>
+    <li><strong>Si pediste papel:</strong> se imprime encuadernado en espiral y te lo enviamos a casa o lo recoges gratis en una papelería colaboradora de la provincia de Cádiz con el código de recogida que te mandamos por WhatsApp: hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos.</li>
+  </ol>
+
+  <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">Si tus audios superan las horas de tu plan</h3>
+  <p style="color: var(--text-dim); line-height: 1.7;">
+    El subidor suma todo lo que has subido. Si un audio no cabe en lo que te queda, no lo acepta y te dice
+    cuánto te queda: puedes recortarlo o contratar el plan superior. Si ya tienes Libro Premium (10 h),
+    escríbenos y lo vemos. Los audios de un trabajo que falla no cuentan para el límite.
+  </p>
+
+  <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">El libro digital</h3>
+  <ul style="color: var(--text-dim); line-height: 1.75; padding-left: 22px;">
+    <li>Ebook: PDF y EPUB, estilo neutro.</li>
+    <li>Libro: PDF, EPUB, DOCX, MD y TXT, prosa literaria.</li>
+    <li>Libro Premium: PDF, EPUB, DOCX, MD y TXT, prosa literaria cuidada.</li>
+    <li>Los tres: portada temática generada con IA. La extensión depende del ritmo y la densidad de tu audio (no se compromete un número de páginas).</li>
+  </ul>
+
+  <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">El libro en papel (opcional)</h3>
+  <ul style="color: var(--text-dim); line-height: 1.75; padding-left: 22px;">
+    <li>Es el mismo libro que recibes en digital, impreso.</li>
+    <li>Encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. El número de páginas depende de tus audios.</li>
+    <li>Es un libro personalizado: está hecho a partir de tus audios.</li>
+    <li>Envío a domicilio: solo Península y Baleares.</li>
+    <li><span data-aal-recogida>Recogida en <span data-aal-recogida-donde>papelerías colaboradoras de la provincia de Cádiz</span> (gratis); eliges dónde al contratar.</span></li>
+    <li><span data-aal-recogida>Para recogerlo, te mandamos por WhatsApp un código de recogida; lo enseñas en la papelería y te dan tu libro, en un sobre cerrado. La papelería no recibe tus datos. Tiempo que la papelería guarda tu libro: [PENDIENTE DATCON: plazo de recogida].</span></li>
+  </ul>
+
+  <!-- 2026-11-12 (E1): la lista sale de la API (papelerías con recogida); sin ninguna dada de alta no se pinta. -->
+  <div id="puntos-recogida" data-aal-puntos hidden>
+    <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">Puntos de recogida</h3>
+    <p style="color: var(--text-dim); line-height: 1.7;">Si eliges la recogida, recoges tu libro en papel gratis en una de estas papelerías colaboradoras. Eliges cuál al contratar.</p>
+    <div data-aal-puntos-lista style="color: var(--text-dim); line-height: 1.75;"></div>
+  </div>
+
+  <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">Precios (IVA incluido)</h3>
+  <div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; color: var(--text-dim); line-height: 1.6; min-width: 420px;">
+    <thead>
+      <tr style="text-align: left; border-bottom: 1px solid #333;">
+        <th style="padding: 8px;">Plan</th><th style="padding: 8px;">Audio</th><th style="padding: 8px;">Plan</th><th style="padding: 8px;">Papel (espiral)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #222;"><td style="padding: 8px;">Ebook</td><td style="padding: 8px;">hasta 2 h</td><td style="padding: 8px;">79,99 €</td><td style="padding: 8px;">+3,50 €</td></tr>
+      <tr style="border-bottom: 1px solid #222;"><td style="padding: 8px;">Libro</td><td style="padding: 8px;">hasta 6 h</td><td style="padding: 8px;">149,99 €</td><td style="padding: 8px;">+5 €</td></tr>
+      <tr style="border-bottom: 1px solid #222;"><td style="padding: 8px;">Libro Premium</td><td style="padding: 8px;">hasta 10 h</td><td style="padding: 8px;">299,99 €</td><td style="padding: 8px;">+10 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="color: var(--text-dim); line-height: 1.7; margin-top: 14px;">
+    Envío a domicilio del libro en papel: 15 € (Península y Baleares). <span data-aal-recogida>Recogida en papelería: gratis.</span>
+    Ejemplo: Libro + papel + envío = 149,99 + 5 + 15 = <strong>169,99 €</strong>, IVA incluido.
+    Pago único: sin suscripción ni renovación.
+  </p>
+
+  <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">Para quién se puede contratar</h3>
+  <p style="color: var(--text-dim); line-height: 1.7;">
+    Solo particulares (consumidores) residentes en España: Península y Baleares.
+    Por ahora no está disponible en Canarias, Ceuta ni Melilla, tampoco en digital.
+  </p>
 </section>
 
 <section class="section-content" style="max-width: 1000px; margin: 0 auto;">
@@ -311,8 +427,9 @@
       </h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
         Tienes 10, 20, 50 episodios. Sabes que ahí hay un libro pero la
-        idea de transcribirlo y ordenarlo te paraliza. Subes los mp3 y
-        recibes el libro en 48h.
+        idea de transcribirlo y ordenarlo te paraliza. Subes los mp3, hasta
+        las horas de tu plan, pulsas «Terminar y crear mi libro» y recibes un solo
+        libro con todos, en un plazo de hasta 7 días.
       </p>
     </div>
 
@@ -419,11 +536,31 @@
 
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.75; margin-top: 40px; max-width: 720px;">
     Tú nos envías los audios. Nosotros los transcribimos, reescribimos lo que cuentas
-    en prosa y te lo entregamos en un libro digital (PDF y EPUB). Desde 79,99€, en 48h. Todo digital, sin versión
-    impresa.
+    en prosa y te lo entregamos en un libro digital (PDF y EPUB) y, si lo pides, también en papel. Desde 79,99€, en un plazo de hasta 7 días.
   </p>
 </section>
 
+<section class="section-content" id="como-se-crea" style="max-width: 900px; margin: 0 auto;">
+  <span class="section-label">Cómo se crea tu libro</span>
+  <h2 class="section-title">De tus audios a tu libro: <span class="accent">qué hacemos y qué recibes</span>.</h2>
+  <ol style="color: var(--text-dim); line-height: 1.75; margin-top: 24px; padding-left: 22px; display: grid; gap: 10px;">
+    <li><strong>Subes tus audios</strong> desde tu portal, tantos como quieras hasta las horas de tu plan (2 h, 6 h o 10 h). Vale cualquier grabación en mp3, wav o m4a, también del móvil. Antes de terminar puedes cambiar el orden o quitar alguno.</li>
+    <li><strong>Comprobamos cada audio</strong>: que se puede usar y que la voz se entiende. Si uno no sirve, te avisamos para que lo vuelvas a grabar o lo quites.</li>
+    <li><strong>Transcripción</strong>: pasamos tu voz a texto en nuestro propio servidor. Tus audios no salen de él.</li>
+    <li><strong>Capítulos</strong>: cada audio es un capítulo y, si al grabar dices «capítulo 2», ahí empieza otro. No se pierde nada de lo que cuentas; si salen más capítulos de los que admite tu plan, se juntan los que van seguidos.</li>
+    <li><strong>Reescritura en prosa</strong> con el estilo de tu plan (neutro en Ebook, prosa literaria en Libro y prosa literaria cuidada en Libro Premium), sin inventar contenido. En Libro y Libro Premium, además, se igualan el tono y el estilo de todos los capítulos.</li>
+    <li><strong>Índice, títulos y portada</strong>: cada capítulo lleva su título, el libro su índice y una portada temática generada con IA, con el título y tu nombre de autor.</li>
+    <li><strong>Formatos</strong>: PDF y EPUB en Ebook; PDF, EPUB, DOCX, MD y TXT en Libro y Libro Premium.</li>
+    <li><strong>Control de calidad</strong>: una revisión automática comprueba el contenido del libro; si no la pasa, no se entrega sin revisarlo.</li>
+    <li><strong>Revisión y entrega</strong>: lo revisamos antes de entregarlo y te lo enviamos por WhatsApp (o por email si lo prefieres), en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro».</li>
+  </ol>
+  <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 24px 0 10px;">Si pediste el libro en papel</h3>
+  <p style="color: var(--text-dim); line-height: 1.7;">Se imprime el mismo libro en A5 a doble cara, como un libro: páginas numeradas y cada capítulo empieza en página impar. Encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Te lo enviamos a casa (15 €, Península y Baleares) o lo recoges gratis en una papelería colaboradora de la provincia de Cádiz con el código de recogida que te mandamos por WhatsApp, en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión incluida.</p>
+  <p style="color: var(--text-dim); line-height: 1.7; margin-top: 14px;">
+    El número de páginas depende de lo que cuentes y de cómo lo cuentes: no se compromete una extensión.
+    Tus audios se borran 5 días después de que tu libro esté hecho, y el libro y sus archivos, a los 90 días.
+  </p>
+</section>
 <section class="section-content" style="max-width: 900px; margin: 0 auto;">
   <span class="section-label">[05] Condiciones</span>
   <h2 class="section-title">Lo que necesitas saber.</h2>
@@ -433,27 +570,31 @@
     <div>
       <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Tiempo de entrega</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
-        48 horas desde la confirmación del audio. Si tu audio supera la
-        duración del plan elegido, te lo aviso antes de cobrar y te
-        propongo upgrade o recortar.
+        Hasta 7 días desde que pulsas «Terminar y crear mi libro». Al subir cada
+        audio se mide su duración: si no cabe en lo que te queda de tu plan, el
+        subidor te lo dice antes de aceptarlo y te propone pasar al plan superior.
       </p>
     </div>
 
     <div>
-      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Calidad del audio</h3>
+      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Un pago, un libro</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
-        Cualquier mp3, wav o m4a vale, también de móvil. Si la calidad es
-        muy baja (mucho ruido, muy lejos del micro) te aviso antes de
-        empezar para que decidas si recortar o re-grabar.
+        Subes tantos archivos de audio como quieras, mientras no pases de las
+        horas de tu plan, y el libro los recoge en el orden en que los subes; antes de terminar puedes cambiar
+        el orden o quitar alguno. Cuando estén todos, pulsas
+        «Terminar y crear mi libro»: desde ese momento cuenta el plazo y ya no
+        se pueden añadir más audios a ese libro. No hay ronda de cambios
+        después de la entrega.
       </p>
     </div>
 
     <div>
-      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Revisiones</h3>
+      <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">En una papelería colaboradora</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
-        Tras la primera entrega tienes 7 días para pedir ajustes de
-        capítulos, títulos o portada. Las revisiones de contenido fuerte
-        (reescritura amplia) cuentan como sprint nuevo.
+        Pagas tú siempre, con el enlace de pago de esta web (escaneando el QR de la
+        papelería o escribiendo su código), en la tienda o en casa. Tus audios los
+        subes tú, desde tu portal. Si lo pides en papel, lo imprime y encuaderna una
+        papelería colaboradora y te lo enviamos nosotros (Arquitecto Digital).
       </p>
     </div>
 
@@ -461,8 +602,7 @@
       <h3 style="font-size: 1em; font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px;">Datos y propiedad</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">
         El libro es 100% tuyo. Puedes auto-publicarlo (Amazon KDP,
-        Lulu), regalarlo o venderlo sin restricciones. Tus audios se
-        borran tras la entrega salvo que pidas conservarlos.
+        Lulu), regalarlo o venderlo sin restricciones. Tus audios se borran 5 días después de que tu libro esté hecho, y el libro y sus archivos, a los 90 días. Si no llegas a pulsar «Terminar y crear mi libro», o el libro no se puede hacer, tus audios se borran a los 60 días del pago o de tu última subida (lo que sea más tarde).
       </p>
     </div>
 
@@ -506,18 +646,33 @@
   <div style="margin-top: 40px; display: grid; gap: 28px;">
 
     <div>
+      <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Cómo se crea el libro a partir de mis audios?</h3>
+      <p style="color: var(--text-dim); line-height: 1.6;">Pasamos tu voz a texto en nuestro propio servidor (tus audios no salen de él), dividimos el texto en capítulos (cada audio es un capítulo y, si al grabar dices «capítulo 2», ahí empieza otro), lo reescribimos en prosa con el estilo de tu plan sin inventar contenido y le ponemos índice, títulos y una portada temática generada con IA. Una revisión automática comprueba el contenido y, antes de entregarlo, lo revisamos nosotros y te lo enviamos por WhatsApp (o por email si lo prefieres). Si pediste papel, se imprime en A5 a doble cara, encuadernado en espiral.</p>
+    </div>
+
+    <div>
+      <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Cuántos audios puedo subir?</h3>
+      <p style="color: var(--text-dim); line-height: 1.6;">Tantos como quieras, mientras no pases de las horas de tu plan (2 h, 6 h o 10 h en total). Cada audio se mide al subirlo; hasta que pulsas «Terminar y crear mi libro» puedes cambiar el orden o quitar alguno. Vale cualquier grabación en mp3, wav o m4a, también del móvil.</p>
+    </div>
+
+    <div>
+      <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Qué pasa con mis audios?</h3>
+      <p style="color: var(--text-dim); line-height: 1.6;">Se pasan a texto en nuestro propio servidor y no salen de él. Se borran 5 días después de que tu libro esté hecho, y el libro y sus archivos, a los 90 días. Si no llegas a pulsar «Terminar y crear mi libro», tus audios se borran a los 60 días del pago o de tu última subida.</p>
+    </div>
+
+    <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Cuánto cuesta convertir mis audios en un libro?</h3>
       <p style="color: var(--text-dim); line-height: 1.6;">Desde 79,99€ en pago único (hasta 2h de audio, entrega en PDF + EPUB). El plan de 149,99€ cubre hasta 6h y añade DOCX, MD y TXT. El de 299,99€ cubre hasta 10h con todos los formatos. Los tres incluyen portada temática generada con IA e IVA.</p>
     </div>
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Cuánto tarda Audio a Libro en entregar el libro?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Audio a Libro entrega el libro en 48 horas desde la confirmación del audio. Si tu audio supera la duración del plan que elegiste, se te avisa antes de cobrar y se te propone o subir de plan o recortar.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">Audio a Libro entrega el libro digital en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro». Puedes subir tantos archivos de audio como quieras, mientras no pases de las horas de tu plan: al subir cada uno se mide su duración y, si no cabe en lo que te queda, el subidor te lo dice antes de aceptarlo y te propone pasar al plan superior. Cuando estén todos, pulsas «Terminar y crear mi libro»: cada pago es un libro. Si lo pides también en papel, lo recibes en un plazo de hasta 15 días, impresión y envío incluidos.</p>
     </div>
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Vale cualquier grabación? La mía es de móvil.</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Si la calidad es muy baja (mucho ruido o el micro muy lejos) se te avisa antes de empezar para que decidas si recortar o volver a grabar.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">Sí: Audio a Libro acepta cualquier grabación en mp3, wav o m4a, también de móvil. Cuanto mejor se entienda la voz (cerca del micro y con poco ruido de fondo), mejor sale el libro. El libro tiene que durar al menos 1 minuto en total (puedes juntar varios audios).</p>
     </div>
 
     <div>
@@ -527,12 +682,12 @@
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Y si no me gusta cómo ha quedado?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Tras la primera entrega tienes 7 días para pedir ajustes de capítulos, títulos o portada. Las revisiones de contenido fuerte (una reescritura amplia) cuentan como sprint nuevo.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">No hay ronda de cambios: el libro se genera a partir de lo que cuentas en tus audios y se entrega tal cual. Por eso conviene que la voz se entienda bien.</p>
     </div>
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Audio a Libro entrega también el libro en papel?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">No: la entrega de Audio a Libro es 100% digital, sin versión impresa. Recibes el libro en PDF y EPUB, y en más formatos según el plan.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. <span data-aal-recogida>También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz, en el mismo plazo: te mandamos por WhatsApp un código de recogida; lo enseñas en la papelería y te dan tu libro.</span> El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.</p>
     </div>
 
   </div>
@@ -661,5 +816,6 @@
   })();
 </script>
 
+<script defer src="assets/js/recogida-punto.js"></script>
 </body>
 </html>

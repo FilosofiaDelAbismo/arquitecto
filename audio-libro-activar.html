@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script defer data-domain="arquitectodigital.io" src="https://analytics.arquitectodigital.io/js/script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activa tu subida · Audio a Libro · Arquitecto Digital</title>
+<meta name="description" content="Activa tu acceso para subir el audio de tu libro tras el pago.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/cookies.js"></script>
+<script defer src="assets/js/pap-ref.js"></script>
+</head>
+<body>
+
+<!-- PARTIAL:header -->
+<header>
+  <nav>
+    <a href="/" class="logo" style="text-decoration:none">arquitecto<span>digital</span><span style="color:var(--orange);">.io</span></a>
+    <ul class="nav-links">
+      <li><a href="/chatbot.html">Chatbot a medida</a></li>
+      <li><a href="/crea-tu-cancion.html">Canción</a></li>
+      <li><a href="/audio-libro.html">Audio → Libro</a></li>
+      <li><a href="/cenit/">Cénit</a></li>
+      <li><a href="/girobot.html">GiroBot</a></li>
+      <li class="nav-dropdown">
+        <a href="/#servicios" aria-haspopup="true" aria-expanded="false">Más servicios</a>
+        <ul class="nav-dropdown-menu" role="menu">
+          <li><a href="/sistemas.html">Automatización a medida</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/webs.html">Webs Personalizadas</a></li>
+        </ul>
+      </li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <a href="/#contacto" class="nav-cta">Hablemos →</a>
+  </nav>
+</header>
+<!-- /PARTIAL:header -->
+
+<section class="section-content" style="max-width: 640px; margin: 0 auto; padding-top: 60px; padding-bottom: 80px;">
+  <span class="section-label">Audio a Libro</span>
+  <h1 class="section-title" style="font-size:2em;">Pago recibido: <span class="accent">activa tu subida</span>.</h1>
+  <p style="color: var(--text-dim); line-height: 1.7; margin-top: 16px;">
+    Escribe el email con el que has pagado. Comprobamos el pago y te damos acceso para subir tu audio.
+  </p>
+  <form id="aal-form" style="margin-top: 24px; display: grid; gap: 14px;">
+    <input id="aal-email" type="email" required autocomplete="email" placeholder="tu@email.com"
+      style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff;">
+    <div id="aal-pap" style="display:none;">
+      <label for="aal-pap-cod" style="display:block; margin-bottom: 6px;">¿Te lo recomendó una papelería? Escribe su código (opcional)</label>
+      <input id="aal-pap-cod" type="text" maxlength="12" placeholder="PAP-XXXX" autocomplete="off" autocapitalize="characters"
+        style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; width: 100%; box-sizing: border-box;">
+      <p style="color: var(--text-dim); font-size: 0.9em; margin: 6px 0 0;">Si no, déjalo en blanco y pulsa «Activar mi subida».</p>
+    </div>
+    <div id="aal-punto" style="display:none;">
+      <label for="aal-punto-sel" style="display:block; margin-bottom: 6px;">¿En qué papelería recoges tu libro en papel?</label>
+      <select id="aal-punto-sel"
+        style="padding: 14px; font-size: 1.05em; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; width: 100%; box-sizing: border-box;"></select>
+      <p id="aal-punto-ficha" style="color: var(--text-dim); font-size: 0.9em; margin: 6px 0 0;"></p>
+    </div>
+    <button type="submit" class="btn-primary" id="aal-enviar">Activar mi subida →</button>
+  </form>
+  <div id="aal-msg" role="status" style="margin-top: 20px; line-height: 1.6;"></div>
+  <div id="aal-ok" style="display:none; margin-top: 24px; border: 1px solid var(--orange); border-radius: 10px; padding: 20px;">
+    <p style="margin:0 0 8px;">Tu plan: <strong id="aal-plan"></strong> · hasta <strong id="aal-tope"></strong> de audio.</p>
+    <p style="margin:0 0 8px;">Guarda tu código de acceso (lo necesitarás para volver a entrar con tu email):</p>
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 1.4em; margin: 0 0 16px;"><strong id="aal-codigo"></strong></p>
+    <a id="aal-ir" class="btn-primary" href="#">Subir mi audio →</a>
+    <p style="margin:16px 0 0; color: var(--text-dim);">Cuando tu libro esté listo, te lo enviamos por WhatsApp (o por email si lo prefieres).</p>
+  </div>
+  <p id="aal-sin" style="display:none; color: var(--text-dim); margin-top: 20px;">
+    Falta el código del pago en el enlace. Si ya pagaste, escríbenos desde <a href="/#contacto" style="color: var(--orange);">contacto</a>.
+  </p>
+</section>
+<script>
+(function () {
+  var API = "https://api.arquitectodigital.io";
+  var qs = new URLSearchParams(location.search);
+  var sid = qs.get("session_id") || "";
+  var form = document.getElementById("aal-form"), msg = document.getElementById("aal-msg");
+  if (!sid) { form.style.display = "none"; document.getElementById("aal-sin").style.display = "block"; return; }
+  // 2026-11-12: código de la papelería al activar (solo si el pago no traía ninguno; lo decide el servidor).
+  var papCaja = document.getElementById("aal-pap"), papCod = document.getElementById("aal-pap-cod");
+  var preguntado = false;
+  // 2026-11-12 (E1): punto de recogida al activar (solo si el pago de recogida no trae ninguno; lo decide el
+  // servidor y manda la lista de puntos). «Aún no lo sé» → «por elegir» y te preguntamos nosotros.
+  var puntoCaja = document.getElementById("aal-punto"), puntoSel = document.getElementById("aal-punto-sel");
+  var puntoFicha = document.getElementById("aal-punto-ficha"), puntosLista = [], preguntadoPunto = false;
+  var CIUDADES = ["El Puerto de Santa María", "Jerez de la Frontera", "Cádiz"];
+  function escH(t) { var e = document.createElement("div"); e.textContent = t == null ? "" : String(t); return e.innerHTML; }
+  function pintarPuntos(lista) {
+    puntosLista = lista || [];
+    var grupos = {};
+    puntosLista.forEach(function (p) { (grupos[p.ciudad || "Otras"] = grupos[p.ciudad || "Otras"] || []).push(p); });
+    var orden = Object.keys(grupos).sort(function (a, b) {
+      var ia = CIUDADES.indexOf(a), ib = CIUDADES.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    // 2026-11-13: con UN solo punto no se pide elegir: sale ese punto preseleccionado.
+    var lbl = document.querySelector('label[for="aal-punto-sel"]');
+    if (puntosLista.length === 1) {
+      var u = puntosLista[0];
+      puntoSel.innerHTML = '<option value="' + escH(u.id) + '" selected>' + escH(u.nombre) +
+        (u.direccion ? " · " + escH(u.direccion) : "") + "</option>";
+      if (lbl) lbl.textContent = "Recoges tu libro en papel en:";
+      puntoSel.dispatchEvent(new Event("change"));
+      return;
+    }
+    if (lbl) lbl.textContent = "¿En qué papelería recoges tu libro en papel?";
+    puntoSel.innerHTML = '<option value="">Elige la papelería…</option>' + orden.map(function (c) {
+      return '<optgroup label="' + escH(c) + '">' + grupos[c].map(function (p) {
+        return '<option value="' + escH(p.id) + '">' + escH(p.nombre) + (p.direccion ? " · " + escH(p.direccion) : "") + "</option>";
+      }).join("") + "</optgroup>";
+    }).join("") + '<option value="">Aún no lo sé (os lo digo después)</option>';
+  }
+  puntoSel.addEventListener("change", function () {
+    var p = puntosLista.filter(function (x) { return x.id === puntoSel.value; })[0];
+    puntoFicha.innerHTML = p ? escH([p.direccion, p.ciudad].filter(Boolean).join(", ")) +
+      (/^https:\/\//.test(p.maps_url || "") ? ' · <a href="' + escH(p.maps_url) + '" target="_blank" rel="noopener" style="color: var(--orange);">Ver en Google Maps</a>' : "") : "";
+  });
+  function fmt(min) { if (!min) return "—"; var h = Math.floor(min / 60), m = min % 60; return h ? (h + " h" + (m ? " " + m + " min" : "")) : (m + " min"); }
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("aal-enviar");
+    btn.disabled = true; msg.textContent = "Comprobando el pago…";
+    try {
+      var r = await fetch(API + "/audioalibro/cliente/activar", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(Object.assign({session_id: sid, email: document.getElementById("aal-email").value,
+                                            preguntar: true},
+                                           preguntado ? {codigo_papeleria: papCod.value.trim()} : {},
+                                           preguntadoPunto ? {punto_recogida: puntoSel.value} : {}))
+      });
+      var d = r.status === 404 ? {ok: false, reason: "La subida todavía no está abierta. Escríbenos desde contacto."} : await r.json();
+      if (d.ok) {
+        msg.textContent = "";
+        form.style.display = "none";
+        document.getElementById("aal-plan").textContent = d.plan_nombre;
+        document.getElementById("aal-tope").textContent = fmt(d.max_min);
+        document.getElementById("aal-codigo").textContent = d.access_code;
+        document.getElementById("aal-ir").href = API + "/audioalibro/app#" + encodeURIComponent(d.token);
+        document.getElementById("aal-ok").style.display = "block";
+        history.replaceState(null, "", location.pathname);
+      } else if (d.pregunta_codigo || d.pregunta_punto) {
+        if (d.pregunta_punto) {
+          if (!preguntadoPunto || d.punto_invalido) pintarPuntos(d.puntos);
+          preguntadoPunto = true;
+          puntoCaja.style.display = "block";
+        }
+        if (!d.pregunta_codigo) {
+          msg.textContent = d.reason || ""; msg.style.color = d.punto_invalido ? "#ff6b6b" : "";
+          btn.disabled = false; puntoSel.focus();
+          return;
+        }
+        // El pago no trae código de papelería: se pregunta (opcional), relleno con el del QR si lo hay.
+        if (!preguntado && !papCod.value && window.AALPap) papCod.value = AALPap.codigo() || "";
+        preguntado = true;
+        papCaja.style.display = "block";
+        msg.textContent = d.reason || "";
+        msg.style.color = d.codigo_invalido ? "#ff6b6b" : "";
+        btn.disabled = false;
+        (d.codigo_invalido ? papCod : btn).focus();
+      } else {
+        msg.style.color = "";
+        msg.textContent = d.reason || "No se pudo activar.";
+        if (d.en_revision) {
+          // 2026-11-10: pago en revisión (país/territorio o pedido que no cuadra). Sin código.
+          form.style.display = "none";
+          msg.style.border = "1px solid var(--orange)"; msg.style.borderRadius = "10px"; msg.style.padding = "16px";
+          msg.innerHTML = "<strong>Tu pago está en revisión.</strong> " + msg.innerHTML +
+            ' Si quieres, escríbenos: <a href="tel:+34743088655" style="color: var(--orange);">743 08 86 55</a>' +
+            ' (teléfono / <a href="https://wa.me/34743088655" style="color: var(--orange);">WhatsApp</a>) o' +
+            ' <a href="mailto:daniel@arquitectodigital.io" style="color: var(--orange);">daniel@arquitectodigital.io</a>.';
+          history.replaceState(null, "", location.pathname);
+          return;
+        }
+        if (d.ya_activado) {
+          msg.innerHTML = msg.textContent + ' <a href="' + API + '/audioalibro" style="color: var(--orange);">Entrar →</a>';
+        }
+        btn.disabled = false;
+      }
+    } catch (err) {
+      msg.textContent = "No hay conexión con el servidor. Inténtalo en un momento.";
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+
+<!-- PARTIAL:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid footer-grid--full">
+      <div class="footer-brand">
+        <p class="footer-logo">arquitectodigital<span style="color:var(--text);">.io</span></p>
+        <p>
+          Daniel · Arquitecto Digital. Automatización IA profesional para PYMEs. Cada sistema se construye sobre tu propio contenido. Sin lock-in vendor.
+        </p>
+        <p>
+          <a href="tel:+34743088655" style="color:inherit;">+34 743 08 86 55</a> · <a href="mailto:daniel@arquitectodigital.io" style="color:inherit;">daniel@arquitectodigital.io</a>
+        </p>
+        <p>
+          El Puerto de Santa María (Cádiz) · <a href="https://share.google/gVo3k0dbCbwYj7Q3Q" target="_blank" rel="noopener" style="color:inherit;">Ver Arquitecto Digital en Google</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="/chatbot.html">Chatbot a medida</a></li>
+          <li><a href="/crea-tu-cancion.html">Crea tu canción</a></li>
+          <li><a href="/audio-libro.html">Audio→Libro</a></li>
+          <li><a href="/girobot.html">GiroBot Twitch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>A medida</h5>
+        <ul>
+          <li><a href="/sistemas.html">Automatización con IA</a></li>
+          <li><a href="/webs.html">Webs</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Mis proyectos</h5>
+        <ul>
+          <li><a href="/cenit/">Cénit · Diario Personal con IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Recursos</h5>
+        <ul>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/utilidades/">Utilidades gratis</a></li>
+          <li><a href="/portfolio.html">Portfolio</a></li>
+          <li><a href="/redes.html">Redes</a></li>
+          <li><a href="/#proceso">Proceso</a></li>
+          <li><a href="/#stack">Filosofía</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/privacidad.html">Privacidad</a></li>
+          <li><a href="/cookies.html">Cookies</a></li>
+          <li><a href="#" onclick="if(window.ADCookies){ADCookies.reset();}return false;">Ver el aviso de cookies</a></li>
+          <li><a href="/condiciones.html">Condiciones</a></li>
+          <li><a href="/chatbot-condiciones.html">Condiciones · Chatbot</a></li>
+          <li><a href="/autoblog-condiciones.html">Condiciones · Autoblog</a></li>
+          <li><a href="/audio-libro-condiciones.html">Condiciones · Audio→Libro</a></li>
+          <li><a href="/crea-tu-cancion-condiciones.html">Condiciones · Crea tu canción</a></li>
+          <li><a href="/girobot-condiciones.html">Condiciones · GiroBot</a></li>
+          <li><a href="/sistemas-condiciones.html">Condiciones · Sistemas IA</a></li>
+          <li><a href="/webs-condiciones.html">Condiciones · Webs</a></li>
+          <li><a href="/cenit-condiciones.html">Condiciones · Cénit</a></li>
+          <li><a href="/cenit-uso.html">Condiciones de uso · App Cénit</a></li>
+          <li><a href="/cenit-privacidad.html">Privacidad · App Cénit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Daniel · Arquitecto Digital · Automatización IA profesional · España
+    </div>
+  </div>
+</footer>
+<!-- /PARTIAL:footer -->
+
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = document.body.classList.toggle('nav-mobile-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  dropdowns.forEach(function (dd) {
+    var link = dd.querySelector(':scope > a');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        dd.classList.toggle('is-open');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) {
+      document.body.classList.remove('nav-mobile-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      dropdowns.forEach(function (dd) { dd.classList.remove('is-open'); });
+    }
+  });
+})();
+</script>
+
+  <!-- chatbot_ai widget -->
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'https://api.arquitectodigital.io/widget.js';
+    s.async = true;
+    s.dataset.clientId = 'ccli_88b8e39ea9f04658b2278f8f83266ee4';
+    s.dataset.persona = 'Paz';
+    s.dataset.lang = 'es';
+    document.head.appendChild(s);
+  })();
+</script>
+
+
+
+</body>
+</html>
