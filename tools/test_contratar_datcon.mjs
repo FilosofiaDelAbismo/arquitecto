@@ -40,7 +40,7 @@ test("N4: Reforma SEO lleva la casilla de empresa (texto literal) y sin ella no 
   assert.ok(ct.includes(`"Reforma SEO": "${EMPRESA}"`));
   assert.match(ct, /<input type="checkbox" id="ct-empresa">/);
   assert.match(ct, /function listo\(\) \{ return acepto\.checked && \(!textoEmpresa \|\| empresa\.checked\); \}/);
-  assert.match(ct, /if \(listo\(\)\) \{\s*pagar\.href = prod\.link;/);
+  assert.match(ct, /if \(listo\(\)\) \{\s*pagar\.href = conRefPresupuesto\(prod\.link, prod\.servicio\);/);
   assert.match(ct, /if \(!listo\(\)\) \{\s*e\.preventDefault\(\);/);
 });
 
