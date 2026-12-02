@@ -117,7 +117,7 @@
       "name": "¿Qué es la Reforma SEO de Arquitecto Digital?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La Reforma SEO de Arquitecto Digital arregla los fallos de una web informativa, pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan y la recomienden. No se rehace la web: se corrige la que ya tienes."
+        "text": "La Reforma SEO de Arquitecto Digital arregla los fallos de una web informativa, pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan mejor. No se rehace la web: se corrige la que ya tienes."
       }
     },
     {
@@ -212,6 +212,15 @@
     <a href="/#contacto" class="nav-cta">Hablemos →</a>
   </nav>
 </header>
+<!-- Aviso de cookies (14-11-2026): franja en el flujo, bajo la cabecera.
+     Sale oculta; el script de abajo pone --ad-cab (alto de la cabecera fija) y
+     la enseña antes de pintar si no se pulsó «Entendido» (misma clave y versión que assets/cookies.js, que lleva el botón
+     y «Ver el aviso de cookies» del pie). -->
+<div class="cookie-banner" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. <a href="/cookies.html">Más info</a></p>
+  <button type="button" data-close="1">Entendido</button>
+</div>
+<script>(function(){var b=document.getElementById('aviso-cookies');var h=b.previousElementSibling;document.documentElement.style.setProperty('--ad-cab',(h&&h.tagName==='HEADER'&&getComputedStyle(h).position==='fixed'?h.getBoundingClientRect().height:0)+'px');try{var r=JSON.parse(localStorage.getItem('ad_cookie_consent'));if(r&&typeof r==='object'&&r.v===2)return;}catch(e){}b.hidden=false;})();</script>
 <!-- /PARTIAL:header -->
 
 <section class="page-hero">
@@ -275,9 +284,9 @@
   </p>
   <ul style="color: var(--text-dim); line-height: 1.8; margin-top: 16px; padding-left: 20px;">
     <li><strong style="color: var(--text);">SEO:</strong> que cada página tenga su propio título, descripción y titular en Google. <em>Por qué:</em> más clics desde Google.</li>
-    <li><strong style="color: var(--text);">Técnico:</strong> cero enlaces rotos, conexión segura y una web que se ve bien en el móvil. <em>Por qué:</em> que Google recorra la web entera y nadie se vaya por un error.</li>
+    <li><strong style="color: var(--text);">Técnico:</strong> cero enlaces rotos y una web que se ve bien en el móvil. <em>Por qué:</em> que Google recorra la web entera y nadie se vaya por un error.</li>
     <li><strong style="color: var(--text);">Velocidad:</strong> que la web cargue y responda antes en el móvil. <em>Por qué:</em> menos visitas perdidas esperando.</li>
-    <li><strong style="color: var(--text);">Visibilidad en IA:</strong> una ficha de empresa clara que Google, ChatGPT y Gemini puedan leer y citar. <em>Por qué:</em> que la IA te pueda recomendar.</li>
+    <li><strong style="color: var(--text);">Visibilidad en IA:</strong> una ficha de empresa clara que Google, ChatGPT y Gemini puedan leer. <em>Por qué:</em> que la IA entienda bien quién eres y qué ofreces.</li>
     <li><strong style="color: var(--text);">Redes sociales:</strong> una vista previa cuidada al compartir la web. <em>Por qué:</em> que el enlace invite a pulsar.</li>
   </ul>
 </section>
@@ -320,7 +329,8 @@
         <li>Hasta 20 páginas</li>
       </ul>
       <p style="color: var(--text-dim); font-size: .92em; margin-top: 16px;">1 pago:</p>
-      <a href="/contratar.html?p=reforma_seo" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">Reforma SEO · 490 € →</a>
+      <a href="/contratar.html?p=reforma" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">Reforma SEO · 490 € →</a>
+      <p style="color: var(--text-dim); font-size: .88em; margin-top: 12px;">Condiciones: <a href="reforma-seo-condiciones.html" style="color: var(--orange);" target="_blank" rel="noopener">Reforma SEO</a></p>
     </div>
 
     <div class="service-card featured" id="crecer">
@@ -334,8 +344,9 @@
         <li>4 artículos al mes en tu blog para que la web siga ganando visitas</li>
       </ul>
       <p style="color: var(--text-dim); font-size: .92em; margin-top: 16px;"><strong>2 pagos distintos</strong>, en este orden:</p>
-      <a href="/contratar.html?p=reforma_seo" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">1. Reforma SEO · 490 € →</a>
+      <a href="/contratar.html?p=reforma" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">1. Reforma SEO · 490 € →</a>
       <a href="/contratar.html?p=autoblog_essential" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">2. Autoblog Essential · 84 €/mes →</a>
+      <p style="color: var(--text-dim); font-size: .88em; margin-top: 12px;">Condiciones: <a href="reforma-seo-condiciones.html" style="color: var(--orange);" target="_blank" rel="noopener">Reforma SEO</a> · <a href="/autoblog-condiciones.html" style="color: var(--orange);" target="_blank" rel="noopener">Autoblog</a></p>
     </div>
 
     <div class="service-card" id="completa">
@@ -348,9 +359,10 @@
         <li>Un chatbot en tu web que responde las dudas de tus clientes a cualquier hora</li>
       </ul>
       <p style="color: var(--text-dim); font-size: .92em; margin-top: 16px;"><strong>3 pagos distintos</strong>, en este orden:</p>
-      <a href="/contratar.html?p=reforma_completa" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">1. Reforma SEO + instalación del Chatbot · 849 € →</a>
+      <a href="/contratar.html?p=reforma_chatbot" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">1. Reforma SEO + instalación del Chatbot · 849 € →</a>
       <a href="/contratar.html?p=autoblog_essential" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">2. Autoblog Essential · 84 €/mes →</a>
       <a href="/contratar.html?p=chatbot_light" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">3. Chatbot Light · 84 €/mes →</a>
+      <p style="color: var(--text-dim); font-size: .88em; margin-top: 12px;">Condiciones: <a href="reforma-seo-condiciones.html" style="color: var(--orange);" target="_blank" rel="noopener">Reforma SEO</a> · <a href="/autoblog-condiciones.html" style="color: var(--orange);" target="_blank" rel="noopener">Autoblog</a> · <a href="/chatbot-condiciones.html" style="color: var(--orange);" target="_blank" rel="noopener">Chatbot</a></p>
     </div>
 
   </div>
@@ -363,7 +375,7 @@
     <li>Rediseño o cambios de imagen.</li>
     <li>Contenido nuevo fuera del Autoblog.</li>
     <li>Tiendas online.</li>
-    <li>Asesoría legal (la hace nuestro partner, Datcon).</li>
+    <li>Asesoría legal.</li>
   </ul>
 </section>
 
@@ -378,11 +390,15 @@
     Aceptas el presupuesto de tu auditoría <strong style="color: var(--text);">firmándolo</strong>
     o <strong style="color: var(--text);">pagándolo</strong> (al pagar aceptas las condiciones).
   </p>
-  <p style="color: var(--text-dim); font-size: 1.05em; line-height: 1.75; margin-top: 12px;">
-    <strong style="color: var(--text);">Cancelación:</strong> si cancelas, solo se para la suscripción
-    mensual (Autoblog y, en Completa, Chatbot); los pagos únicos no se devuelven. Excepción: si en 60 días
-    no nos has pasado la copia de tu web, se cancela y te devolvemos el importe. [PENDIENTE DATCON]
-  </p>
+  <ul style="color: var(--text-dim); font-size: 1.05em; line-height: 1.75; margin-top: 12px; padding-left: 20px;">
+    <li><strong style="color: var(--text);">Plazo:</strong> 10 días hábiles en Arreglar y Crecer, 13 en Completa, desde que recibimos la copia de tu web y el Anexo I firmado.</li>
+    <li><strong style="color: var(--text);">Entrega:</strong> te mandamos la web arreglada con instrucciones escritas para sustituir la tuya y, si lo pides, una videollamada de hasta 30 minutos para ayudarte.</li>
+    <li><strong style="color: var(--text);">Cambios:</strong> una ronda de cambios incluida, dentro de lo que dice el informe. Corregir un fallo nuestro no cuenta como ronda.</li>
+    <li><strong style="color: var(--text);">Garantía:</strong> corregimos gratis los defectos de nuestro trabajo que nos digas en los 15 días naturales siguientes a la entrega.</li>
+    <li><strong style="color: var(--text);">Sin permanencia:</strong> las suscripciones (Autoblog y, en Completa, Chatbot) se cancelan cuando quieras y dejan de cobrarse al acabar el mes pagado. El pago único de la reforma no se devuelve por cancelarlas.</li>
+    <li><strong style="color: var(--text);">Si no nos llega tu copia:</strong> si en 60 días desde el pago no nos has pasado la copia de tu web, te avisamos antes, se cancela la reforma y te devolvemos el pago único.</li>
+    <li><strong style="color: var(--text);">Lo que no prometemos:</strong> posiciones en Google, que la IA te recomiende ni más visitas o ventas; dependen de cosas que no controlamos.</li>
+  </ul>
   <ol style="color: var(--text-dim); line-height: 1.8; margin-top: 16px; padding-left: 20px;">
     <li>Aceptación (firma o pago)</li>
     <li>Firma del Anexo I (protección de datos)</li>
@@ -415,7 +431,7 @@
   <div style="margin-top: 40px; display: grid; gap: 28px;">
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Qué es la Reforma SEO de Arquitecto Digital?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">La Reforma SEO de Arquitecto Digital arregla los fallos de una web informativa, pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan y la recomienden. No se rehace la web: se corrige la que ya tienes.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">La Reforma SEO de Arquitecto Digital arregla los fallos de una web informativa, pone al día su SEO y la prepara para que Google y las IA (ChatGPT, Gemini…) la entiendan mejor. No se rehace la web: se corrige la que ya tienes.</p>
     </div>
 
     <div>
@@ -453,7 +469,7 @@
       <div class="footer-brand">
         <p class="footer-logo">arquitectodigital<span style="color:var(--text);">.io</span></p>
         <p>
-          Daniel · Arquitecto Digital. Automatización IA profesional para PYMEs. Cada sistema se construye sobre tu propio contenido. Sin lock-in vendor.
+          Daniel · Arquitecto Digital. Automatización IA profesional para PYMEs. Cada sistema se construye sobre tu propio contenido. Sin permanencia: te das de baja cuando quieras.
         </p>
         <p>
           <a href="tel:+34743088655" style="color:inherit;">+34 743 08 86 55</a> · <a href="mailto:daniel@arquitectodigital.io" style="color:inherit;">daniel@arquitectodigital.io</a>

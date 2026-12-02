@@ -66,6 +66,9 @@ LEGALES = ["aviso-legal", "privacidad", "cookies", "condiciones", "audio-libro-c
            "autoblog-condiciones", "chatbot-condiciones", "crea-tu-cancion-condiciones",
            "girobot-condiciones", "sistemas-condiciones", "webs-condiciones", "cenit-condiciones",
            "cenit-uso", "cenit-privacidad", "cenit-pioneros-bases", "privacidad-pinterest"]
+# 02/12/2026: reforma-seo-condiciones.html ya es el texto de Datcon (04, con NIF y domicilio): legal en la rama.
+if (ROOT / "reforma-seo-condiciones.html").exists():
+    LEGALES.append("reforma-seo-condiciones")
 # 19/11/2026: cenit/legal/privacidad y cenit/legal/terminos son redirecciones a
 # cenit-privacidad.html y cenit-condiciones.html (sin pie ni dirección postal).
 # Páginas no legales que llevan un aviso de privacidad con la dirección postal
