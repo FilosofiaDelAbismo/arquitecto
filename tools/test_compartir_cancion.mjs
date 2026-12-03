@@ -14,6 +14,10 @@ const html = readFileSync(join(RAIZ, "crea-tu-cancion.html"), "utf8");
 const LIMPIA = "https://arquitectodigital.io/crea-tu-cancion.html";
 const bloque = html.match(/<section[^>]*id="comparte"[\s\S]*?<\/section>/)[0];
 const href = (id) => bloque.match(new RegExp(`id="${id}" href="([^"]+)"`))[1].replace(/&amp;/g, "&");
+// 03/12 (3.er cambio): texto que se comparte por WhatsApp, Telegram y el botón del móvil, con 🎶 (U+1F3B6).
+const TEXTO = "Mira esto: puedes regalar una canción con su nombre y su historia \u{1F3B6}";
+// WhatsApp, con ♫ (U+266B): wa.me convierte 🎶 y los demás emoji a color en «�» (probado 03/12).
+const TEXTO_WA = TEXTO.replace("\u{1F3B6}", "\u266B");
 
 test("el bloque está, con su título y la nota de qué se comparte", () => {
   assert.match(bloque, /Comparte con tus <span class="accent">amigos<\/span>/);
@@ -31,6 +35,9 @@ test("WhatsApp: wa.me sin número, con el texto y la URL limpia", () => {
   assert.equal(u.origin + u.pathname, "https://wa.me/");
   const t = u.searchParams.get("text");
   assert.ok(t.endsWith(LIMPIA), t);
+  assert.equal(t, `${TEXTO_WA} ${LIMPIA}`);                       // ♫ y acentos bien codificados
+  assert.ok(href("comparte-wa").includes("canci%C3%B3n") && href("comparte-wa").includes("%E2%99%AB"));
+  assert.ok(!/%F0|%EF%BF%BD/i.test(href("comparte-wa")), "nada de 4 bytes en wa.me");
   assert.ok(!/codigo|email/i.test(t));
 });
 
@@ -38,7 +45,15 @@ test("Telegram: t.me/share/url con la URL limpia y el texto", () => {
   const u = new URL(href("comparte-tg"));
   assert.equal(u.origin + u.pathname, "https://t.me/share/url");
   assert.equal(u.searchParams.get("url"), LIMPIA);
-  assert.ok(u.searchParams.get("text"));
+  assert.equal(u.searchParams.get("text"), TEXTO);
+  assert.ok(href("comparte-tg").includes("canci%C3%B3n") && href("comparte-tg").includes("%F0%9F%8E%B6"));
+});
+
+test("el botón del móvil (Web Share) comparte el mismo texto; el anterior ya no está en lo compartido", () => {
+  const js = html.match(/\/\/ ── 2026-12-03 · «Comparte con tus amigos»[\s\S]*?<\/script>/)[0];
+  assert.ok(js.includes(`var TEXTO = "${TEXTO}";`), "TEXTO del JS");
+  assert.match(js, /navigator\.share\(\{title: "Crea tu canción", text: TEXTO, url: URL_COMPARTIR\}\)/);
+  assert.ok(!js.includes("para regalar") && !bloque.includes("para%20regalar"));
 });
 
 test("el script comparte la URL fija, nunca location.href; Web Share solo si existe", () => {
