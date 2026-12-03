@@ -9,13 +9,19 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://arquitectodigital.io/crea-tu-cancion.html">
 
-<meta property="og:title" content="Canción personalizada para regalar · Arquitecto Digital">
+<!-- 2026-12-03: vista previa al compartir (WhatsApp, Telegram…) con imagen propia de la canción (antes la genérica). -->
+<meta property="og:title" content="Crea tu canción: una canción con su nombre y su historia">
 <meta property="og:description" content="Crea tu propia canción personalizada con nuestra herramienta de IA: eliges estilo y ocasión y recibes 2 versiones en MP3 por email. 15€ (IVA incl.).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arquitectodigital.io/crea-tu-cancion.html">
-<meta property="og:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<meta property="og:site_name" content="Arquitecto Digital">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://arquitectodigital.io/assets/og-crea-tu-cancion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crea tu canción: una canción con su nombre y su historia, para regalar. 2 versiones en MP3 por email, 15 €.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<meta name="twitter:image" content="https://arquitectodigital.io/assets/og-crea-tu-cancion.jpg">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" href="favicon.ico">
@@ -373,6 +379,29 @@
   <p id="music-estado"></p>
 </section>
 
+<!-- 2026-12-03 · «Comparte con tus amigos». Se comparte SOLO la invitación: el enlace limpio a esta página
+     (sin ?codigo= ni ?email=, que llevan el código de un solo uso de la tarjeta y el email). Nunca la canción:
+     lleva nombre y dedicatoria y solo existe en el email de quien la crea. Los enlaces funcionan sin JavaScript;
+     el botón del móvil (Web Share API) solo aparece donde el navegador lo tiene. -->
+<section class="section-content" id="comparte" style="max-width: 900px; margin: 0 auto;">
+  <span class="section-label">Comparte</span>
+  <h2 class="section-title">Comparte con tus <span class="accent">amigos</span>.</h2>
+  <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.7; margin-top: 16px;">
+    Gracias por pasarte por aquí. Si conoces a alguien a quien le haría ilusión una canción con su nombre
+    y su historia, pásale esta página: es un toque.
+  </p>
+  <div class="comparte-btns" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+    <a class="btn-primary" id="comparte-wa" href="https://wa.me/?text=Una%20canci%C3%B3n%20con%20su%20nombre%20y%20su%20historia%2C%20para%20regalar%3A%20https%3A%2F%2Farquitectodigital.io%2Fcrea-tu-cancion.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn-secondary" id="comparte-tg" href="https://t.me/share/url?url=https%3A%2F%2Farquitectodigital.io%2Fcrea-tu-cancion.html&amp;text=Una%20canci%C3%B3n%20con%20su%20nombre%20y%20su%20historia%2C%20para%20regalar" target="_blank" rel="noopener">Telegram</a>
+    <button class="btn-secondary" id="comparte-mas" type="button" hidden style="font-family: inherit; cursor: pointer;">Otras apps del móvil</button>
+    <button class="btn-secondary" id="comparte-copiar" type="button" style="font-family: inherit; cursor: pointer;">Copiar enlace</button>
+  </div>
+  <p style="color: var(--text-dim); font-size: 0.92em; line-height: 1.6; margin-top: 14px;">
+    Solo se comparte el enlace a esta página: ni tu código ni tu canción.
+  </p>
+  <p id="comparte-estado" aria-live="polite" style="color: var(--text-dim); font-size: 0.92em;"></p>
+</section>
+
 <!-- FAQ · texto visible. El JSON-LD FAQPage del <head> usa EXACTAMENTE
      este mismo texto, como exige Google. -->
 <section class="section-content" id="faq" style="max-width: 900px; margin: 0 auto;">
@@ -584,6 +613,32 @@
     } catch (err) {
       estado.textContent = "Error de conexión. Inténtalo de nuevo en un momento.";
     }
+  });
+})();
+</script>
+
+<script>
+// ── 2026-12-03 · «Comparte con tus amigos» ─────────────────────────────────────────────────────────────────
+// Siempre la URL LIMPIA de la página (nunca location.href: llevaría el ?codigo= de la tarjeta y el ?email=).
+(function () {
+  var URL_COMPARTIR = "https://arquitectodigital.io/crea-tu-cancion.html";
+  var TEXTO = "Una canción con su nombre y su historia, para regalar";
+  var estado = document.getElementById("comparte-estado");
+  var mas = document.getElementById("comparte-mas");
+  // Web Share API: solo donde existe (móviles y algunos navegadores). Abre la hoja del sistema con las apps
+  // instaladas; cada app decide si acepta un enlace.
+  if (navigator.share) {
+    mas.hidden = false;
+    mas.addEventListener("click", function () {
+      navigator.share({title: "Crea tu canción", text: TEXTO, url: URL_COMPARTIR}).catch(function () {});
+    });
+  }
+  document.getElementById("comparte-copiar").addEventListener("click", function () {
+    var ok = function () { estado.textContent = "Enlace copiado: pégalo donde quieras."; };
+    var manual = function () { window.prompt("Copia el enlace:", URL_COMPARTIR); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(URL_COMPARTIR).then(ok, manual);
+    } else { manual(); }
   });
 })();
 </script>
