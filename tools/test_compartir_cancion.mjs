@@ -18,6 +18,11 @@ const href = (id) => bloque.match(new RegExp(`id="${id}" href="([^"]+)"`))[1].re
 test("el bloque está, con su título y la nota de qué se comparte", () => {
   assert.match(bloque, /Comparte con tus <span class="accent">amigos<\/span>/);
   assert.match(bloque, /Solo se comparte el enlace a esta página: ni tu código ni tu canción\./);
+  // 03/12 (2.º cambio): texto de invitación nuevo; el «Gracias por pasarte…» ya no está.
+  const texto = bloque.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.ok(texto.includes("¿Te ha gustado tu canción? Regálale una a alguien especial: con su nombre y su historia. "
+    + "Pásale esta página, es un toque."), texto);
+  assert.ok(!/Gracias por pasarte|Si conoces a alguien/.test(bloque));
   assert.ok(html.indexOf('id="ya-he-pagado"') < html.indexOf('id="comparte"'), "va después del formulario");
 });
 
