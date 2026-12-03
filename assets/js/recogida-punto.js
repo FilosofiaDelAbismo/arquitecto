@@ -4,6 +4,8 @@
  * 2026-11-13: los textos fijos llevan <span data-aal-recogida-donde> con el texto genérico («papelerías
  * colaboradoras de la provincia de Cádiz») y se cambia por las ciudades de los puntos DADOS DE ALTA.
  * Si la API no responde (404 o caída) NO se pinta nada: se queda el texto normal del HTML.
+ * 2026-12-03: los textos que OFRECEN la recogida llevan <… data-aal-recogida hidden>: ocultos por defecto
+ * (también sin JS) y se enseñan solo si la API da puntos (recogida abierta en el servidor).
  *
  * Uso:
  *   <section data-aal-puntos hidden>…</section>   sección «Puntos de recogida»: se rellena y se enseña
@@ -107,9 +109,13 @@
   function montar() {
     var els = document.querySelectorAll("[data-aal-puntos]");
     var dondes = document.querySelectorAll("[data-aal-recogida-donde]");
-    if (!els.length && !dondes.length) return;
+    var textos = document.querySelectorAll("[data-aal-recogida]");
+    if (!els.length && !dondes.length && !textos.length) return;
     cargar(function (d) {
-      if (!d) return;                       // sin API o sin puntos: se queda el texto genérico del HTML
+      if (!d) return;                       // sin API, recogida apagada o sin puntos: textos de recogida OCULTOS
+      // 2026-12-03: los textos de la recogida (<… data-aal-recogida hidden>) solo se enseñan si el servidor
+      // tiene la recogida abierta (AUDIOLIBRO_FISICO_ENABLED + AUDIOLIBRO_RECOGIDA_ENABLED) y algún punto.
+      for (var k = 0; k < textos.length; k++) textos[k].hidden = false;
       var txt = donde(d.puntos);
       for (var j = 0; j < dondes.length; j++) if (txt) dondes[j].textContent = txt;
       for (var i = 0; i < els.length; i++) {
