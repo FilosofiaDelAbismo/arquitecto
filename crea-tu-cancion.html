@@ -387,12 +387,13 @@
   <span class="section-label">Comparte</span>
   <h2 class="section-title">Comparte con tus <span class="accent">amigos</span>.</h2>
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.7; margin-top: 16px;">
-    Gracias por pasarte por aquí. Si conoces a alguien a quien le haría ilusión una canción con su nombre
-    y su historia, pásale esta página: es un toque.
+    ¿Te ha gustado tu canción? Regálale una a alguien especial: con su nombre y su historia.
+    Pásale esta página, es un toque.
   </p>
   <div class="comparte-btns" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
-    <a class="btn-primary" id="comparte-wa" href="https://wa.me/?text=Una%20canci%C3%B3n%20con%20su%20nombre%20y%20su%20historia%2C%20para%20regalar%3A%20https%3A%2F%2Farquitectodigital.io%2Fcrea-tu-cancion.html" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn-secondary" id="comparte-tg" href="https://t.me/share/url?url=https%3A%2F%2Farquitectodigital.io%2Fcrea-tu-cancion.html&amp;text=Una%20canci%C3%B3n%20con%20su%20nombre%20y%20su%20historia%2C%20para%20regalar" target="_blank" rel="noopener">Telegram</a>
+    <!-- WhatsApp lleva ♫ (U+266B) y no 🎶: wa.me cambia los emoji a color por «�» (probado 03/12). -->
+    <a class="btn-primary" id="comparte-wa" href="https://wa.me/?text=Mira%20esto%3A%20puedes%20regalar%20una%20canci%C3%B3n%20con%20su%20nombre%20y%20su%20historia%20%E2%99%AB%20https%3A%2F%2Farquitectodigital.io%2Fcrea-tu-cancion.html" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn-secondary" id="comparte-tg" href="https://t.me/share/url?url=https%3A%2F%2Farquitectodigital.io%2Fcrea-tu-cancion.html&amp;text=Mira%20esto%3A%20puedes%20regalar%20una%20canci%C3%B3n%20con%20su%20nombre%20y%20su%20historia%20%F0%9F%8E%B6" target="_blank" rel="noopener">Telegram</a>
     <button class="btn-secondary" id="comparte-mas" type="button" hidden style="font-family: inherit; cursor: pointer;">Otras apps del móvil</button>
     <button class="btn-secondary" id="comparte-copiar" type="button" style="font-family: inherit; cursor: pointer;">Copiar enlace</button>
   </div>
@@ -622,7 +623,7 @@
 // Siempre la URL LIMPIA de la página (nunca location.href: llevaría el ?codigo= de la tarjeta y el ?email=).
 (function () {
   var URL_COMPARTIR = "https://arquitectodigital.io/crea-tu-cancion.html";
-  var TEXTO = "Una canción con su nombre y su historia, para regalar";
+  var TEXTO = "Mira esto: puedes regalar una canción con su nombre y su historia 🎶";
   var estado = document.getElementById("comparte-estado");
   var mas = document.getElementById("comparte-mas");
   // Web Share API: solo donde existe (móviles y algunos navegadores). Abre la hoja del sistema con las apps
