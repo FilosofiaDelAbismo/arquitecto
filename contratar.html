@@ -485,11 +485,18 @@
       caja.addEventListener('change', pintar);
       pintar();
     }
+    // 2026-12-03: la opción «Recogida en papelería» NO se ofrece hasta que el servidor la abra (sonda 200:
+    // AUDIOLIBRO_FISICO_ENABLED + AUDIOLIBRO_RECOGIDA_ENABLED). Antes salía siempre y llevaba a «escríbenos».
+    var radioRecogida = prod.gate === 'audiolibro' && caja.querySelector('input[name="pg-op-entrega"][value="recogida"]');
+    var opcionRecogida = radioRecogida && radioRecogida.closest('label');
+    if (opcionRecogida) opcionRecogida.hidden = true;
     if (prod.gate === 'audiolibro' && AAL.papel && AAL.recogida && prod.link_recogida && window.fetch) {
-      // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, sigue «consultar».
+      // Sonda sin datos: 200 = recogida abierta en el servidor. Si falla, la opción sigue oculta.
       fetch(AAL.sondaRecogida, { method: 'OPTIONS', credentials: 'omit' })
         .then(function (r) {
-          recogidaAbierta = r.status === 200; gate.sync();
+          recogidaAbierta = r.status === 200;
+          if (recogidaAbierta && opcionRecogida) opcionRecogida.hidden = false;
+          gate.sync();
           // 2026-11-12 (E1): con la recogida abierta, el SELECTOR del punto de recogida (lista de la API, por
           // ciudad). Con el QR de una papelería que es punto, viene preseleccionada (se puede cambiar).
           if (recogidaAbierta && window.AALRecogida) {

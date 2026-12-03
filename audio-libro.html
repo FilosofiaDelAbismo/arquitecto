@@ -41,7 +41,7 @@
   "name": "Audio → Libro",
   "serviceType": "Transcripción y reescritura de audio a libro",
   "url": "https://arquitectodigital.io/audio-libro.html",
-  "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +3,50 €; envío 15 € o recogida gratis en papelería; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).",
+  "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +3,50 €; envío a domicilio 15 €; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).",
   "inLanguage": "es",
   "provider": {
     "@id": "https://arquitectodigital.io/#organization"
@@ -168,7 +168,7 @@
       "name": "¿Audio a Libro entrega también el libro en papel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz, en el mismo plazo: te mandamos un código de recogida por email (o por WhatsApp, si lo autorizas); lo enseñas en la papelería y te dan tu libro. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre."
+        "text": "Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre."
       }
     }
   ]
@@ -352,7 +352,7 @@
     <li><strong>Transcripción:</strong> el sistema pasa tu audio a texto.</li>
     <li><strong>Reescritura:</strong> lo que cuentas se reescribe en prosa con el estilo de tu plan, sin inventar contenido, y se genera el libro con su portada.</li>
     <li><strong>Entrega digital:</strong> en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro», te lo enviamos por email (y por WhatsApp, solo si lo autorizas al contratar).</li>
-    <li><strong>Si pediste papel:</strong> se imprime encuadernado en espiral y te lo enviamos a casa o lo recoges gratis en una papelería colaboradora de la provincia de Cádiz con el código de recogida que te mandamos por email (o por WhatsApp, si lo autorizas): hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos.</li>
+    <li><strong>Si pediste papel:</strong> se imprime encuadernado en espiral y te lo enviamos a casa<span data-aal-recogida hidden> o lo recoges gratis en una papelería colaboradora de la provincia de Cádiz con el código de recogida que te mandamos por email (o por WhatsApp, si lo autorizas)</span>: hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos.</li>
   </ol>
 
   <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 36px 0 10px;">Si tus audios superan las horas de tu plan</h3>
@@ -376,8 +376,8 @@
     <li>Encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. El número de páginas depende de tus audios.</li>
     <li>Es un libro personalizado: está hecho a partir de tus audios.</li>
     <li>Envío a domicilio: solo Península y Baleares.</li>
-    <li><span data-aal-recogida>Recogida en <span data-aal-recogida-donde>papelerías colaboradoras de la provincia de Cádiz</span> (gratis); eliges dónde al contratar.</span></li>
-    <li><span data-aal-recogida>Para recogerlo, te mandamos un código de recogida por email (o por WhatsApp, si lo autorizas); lo enseñas en la papelería y te dan tu libro, en un sobre cerrado. La papelería no recibe tus datos. Tienes 30 días para recogerlo desde que te avisamos de que está listo.</span></li>
+    <li data-aal-recogida hidden>Recogida en <span data-aal-recogida-donde>papelerías colaboradoras de la provincia de Cádiz</span> (gratis); eliges dónde al contratar.</li>
+    <li data-aal-recogida hidden>Para recogerlo, te mandamos un código de recogida por email (o por WhatsApp, si lo autorizas); lo enseñas en la papelería y te dan tu libro, en un sobre cerrado. La papelería no recibe tus datos. Tienes 30 días para recogerlo desde que te avisamos de que está listo.</li>
   </ul>
 
   <!-- 2026-11-12 (E1): la lista sale de la API (papelerías con recogida); sin ninguna dada de alta no se pinta. -->
@@ -403,7 +403,7 @@
   </table>
   </div>
   <p style="color: var(--text-dim); line-height: 1.7; margin-top: 14px;">
-    Envío a domicilio del libro en papel: 15 € (Península y Baleares). <span data-aal-recogida>Recogida en papelería: gratis.</span>
+    Envío a domicilio del libro en papel: 15 € (Península y Baleares). <span data-aal-recogida hidden>Recogida en papelería: gratis.</span>
     Ejemplo: Libro + papel + envío = 149,99 + 5 + 15 = <strong>169,99 €</strong>, IVA incluido.
     Pago único: sin suscripción ni renovación.
   </p>
@@ -556,7 +556,7 @@
     <li><strong>Revisión y entrega</strong>: lo revisamos antes de entregarlo y te lo enviamos por email (y por WhatsApp, solo si lo autorizas al contratar), en un plazo de hasta 7 días desde que pulsas «Terminar y crear mi libro».</li>
   </ol>
   <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin: 24px 0 10px;">Si pediste el libro en papel</h3>
-  <p style="color: var(--text-dim); line-height: 1.7;">Se imprime el mismo libro en A5 a doble cara, como un libro: páginas numeradas y cada capítulo empieza en página impar. Encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Te lo enviamos a casa (15 €, Península y Baleares) o lo recoges gratis en una papelería colaboradora de la provincia de Cádiz con el código de recogida que te mandamos por email (o por WhatsApp, si lo autorizas), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión incluida.</p>
+  <p style="color: var(--text-dim); line-height: 1.7;">Se imprime el mismo libro en A5 a doble cara, como un libro: páginas numeradas y cada capítulo empieza en página impar. Encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Te lo enviamos a casa (15 €, Península y Baleares)<span data-aal-recogida hidden> o lo recoges gratis en una papelería colaboradora de la provincia de Cádiz con el código de recogida que te mandamos por email (o por WhatsApp, si lo autorizas)</span>, en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión incluida.</p>
   <p style="color: var(--text-dim); line-height: 1.7; margin-top: 14px;">
     El número de páginas depende de lo que cuentes y de cómo lo cuentes: no se compromete una extensión.
     Tus audios se borran 5 días después de que tu libro esté hecho, y el libro y sus archivos, a los 90 días.
@@ -688,7 +688,7 @@
 
     <div>
       <h3 style="font-family: 'Fraunces', serif; color: var(--orange); margin-bottom: 8px; font-size: 1.15em;">¿Audio a Libro entrega también el libro en papel?</h3>
-      <p style="color: var(--text-dim); line-height: 1.6;">Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. <span data-aal-recogida>También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz, en el mismo plazo: te mandamos un código de recogida por email (o por WhatsApp, si lo autorizas); lo enseñas en la papelería y te dan tu libro.</span> El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.</p>
+      <p style="color: var(--text-dim); line-height: 1.6;">Sí, si lo pides: al contratar marca «Lo quiero también en papel (encuadernado en espiral)»: +3,50 € con Ebook, +5 € con Libro y +10 € con Libro Premium, IVA incluido. Es encuadernado en espiral, con tapa transparente, portada a color e interior en blanco y negro. Lo imprime y encuaderna una papelería colaboradora y te lo enviamos nosotros a casa por 15 € (solo Península y Baleares), en un plazo de hasta 15 días desde que pulsas «Terminar y crear mi libro», impresión y envío incluidos. <span data-aal-recogida hidden>También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz, en el mismo plazo: te mandamos un código de recogida por email (o por WhatsApp, si lo autorizas); lo enseñas en la papelería y te dan tu libro.</span> El libro digital (PDF y EPUB, y más formatos según el plan) lo recibes siempre.</p>
     </div>
 
   </div>

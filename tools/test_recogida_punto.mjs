@@ -127,3 +127,57 @@ test("contratar.html: selector del punto y REC en el client_reference_id sin pis
                L + "?client_reference_id=PAP-ABCD_REC-JJJJ");
   assert.equal(conPunto(L, "PAP-ABCD"), L);
 });
+
+// ── 2026-12-03 · recogida OCULTA mientras el servidor no la abra (AUDIOLIBRO_RECOGIDA_ENABLED apagado) ──
+// Quitar los bloques ocultos (<x data-aal-recogida hidden>…</x>) de un HTML: lo que queda es lo que se ve sin API.
+function visibleSinApi(html) {
+  let t = html.replace(/<!--[\s\S]*?-->/g, "").replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, "")
+    .replace(/<div id="puntos-recogida" data-aal-puntos hidden>[\s\S]*?data-aal-puntos-lista[^>]*><\/div>\s*<\/div>/, "");
+  let antes;
+  do {
+    antes = t;
+    t = t.replace(/<(span|li)\b[^>]*data-aal-recogida hidden[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/g, "");
+    t = t.replace(/<span[^>]*data-aal-recogida hidden[^>]*>[\s\S]*?<\/span><\/span>|<li[^>]*data-aal-recogida hidden[^>]*>[\s\S]*?<\/li>/g, "");
+  } while (t !== antes);
+  return t;
+}
+
+test("03/12 audio-libro.html: todo lo que ofrece la recogida va oculto (hidden) y fuera del JSON-LD y la descripción", () => {
+  const al = readFileSync(join(RAIZ, "audio-libro.html"), "utf8");
+  const marcados = al.match(/<[a-z]+\b[^>]*data-aal-recogida(?!-)[^>]*>/g) || [];
+  assert.ok(marcados.length >= 6, "faltan bloques marcados");
+  for (const m of marcados) assert.match(m, /\bhidden\b/, m);
+  const vis = visibleSinApi(al);
+  assert.doesNotMatch(vis, /recogida|recoges|recogerlo|Recogida/);     // sin API no se ofrece en ningún sitio
+  assert.match(vis, /te lo enviamos a casa: hasta 15 días/);
+  assert.match(vis, /Te lo enviamos a casa \(15 €, Península y Baleares\), en un plazo/);
+  assert.match(vis, /Envío a domicilio del libro en papel: 15 € \(Península y Baleares\)\./);
+  const ld = al.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g).join("\n");
+  assert.doesNotMatch(ld, /recog/i);
+  for (const s of al.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, ""));       // sigue siendo JSON válido
+  }
+});
+
+test("03/12 recogida-punto.js: los textos de recogida se enseñan SOLO si la API da puntos", async () => {
+  // El .js es un script clásico (CommonJS para node: import() lo cachea); se ejecuta de nuevo en cada caso.
+  const src = readFileSync(join(RAIZ, "assets/js/recogida-punto.js"), "utf8");
+  const mk = () => ({ hidden: true, textContent: "", innerHTML: "", querySelector: () => null });
+  for (const [status, puntos, esperado] of [[404, null, true], [200, [], true], [200, PUNTOS, false]]) {
+    const textos = [mk(), mk()];
+    const fetchF = async () => ({ status, json: async () => ({ ok: true, puntos }) });
+    const doc = { readyState: "complete", querySelectorAll: (sel) => (sel === "[data-aal-recogida]" ? textos : []) };
+    new Function("window", "document", "fetch", src)({}, doc, fetchF);
+    await new Promise((ok) => setTimeout(ok, 10));
+    assert.deepEqual(textos.map((x) => x.hidden), [esperado, esperado], `status ${status} · ${puntos ? puntos.length : "-"} puntos`);
+  }
+});
+
+test("03/12 contratar.html: la opción «Recogida en papelería» sale oculta y solo se enseña con la sonda en 200", () => {
+  const ct = readFileSync(join(RAIZ, "contratar.html"), "utf8");
+  assert.match(ct, /input\[name="pg-op-entrega"\]\[value="recogida"\]'\);\n\s*var opcionRecogida = radioRecogida && radioRecogida\.closest\('label'\);\n\s*if \(opcionRecogida\) opcionRecogida\.hidden = true;/);
+  assert.match(ct, /recogidaAbierta = r\.status === 200;\n\s*if \(recogidaAbierta && opcionRecogida\) opcionRecogida\.hidden = false;/);
+  assert.equal((ct.match(/opcionRecogida\.hidden = false/g) || []).length, 1);
+  // la ocultación va ANTES de la sonda (y fuera de su if): con la API caída también queda oculta
+  assert.ok(ct.indexOf("opcionRecogida.hidden = true") < ct.indexOf("fetch(AAL.sondaRecogida"));
+});
