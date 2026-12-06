@@ -89,7 +89,10 @@
     <p style="margin:0 0 8px;">Tu plan: <strong id="aal-plan"></strong> · hasta <strong id="aal-tope"></strong> de audio.</p>
     <p style="margin:0 0 8px;">Guarda tu código de acceso (lo necesitarás para volver a entrar con tu email):</p>
     <p style="font-family: 'JetBrains Mono', monospace; font-size: 1.4em; margin: 0 0 16px;"><strong id="aal-codigo"></strong></p>
-    <a id="aal-ir" class="btn-primary" href="#">Subir mi audio →</a>
+    <!-- 2026-12-06 (hueco del portal): botón principal al portal. El script le pone la sesión (#token) para entrar
+         ya dentro; sin ella, lleva a la entrada del portal (código + email). -->
+    <a id="aal-ir" class="btn-primary" href="https://api.arquitectodigital.io/audioalibro">Entrar en mi portal →</a>
+    <p style="margin:12px 0 0; color: var(--text-dim); font-size: .92em;">Para volver otro día: <a href="https://api.arquitectodigital.io/audioalibro" style="color: var(--orange);">api.arquitectodigital.io/audioalibro</a>, con tu código y tu email.</p>
     <p style="margin:16px 0 0; color: var(--text-dim);">Cuando tu libro esté listo, te lo enviamos por email (y por WhatsApp, solo si lo autorizas al contratar).</p>
   </div>
   <p id="aal-sin" style="display:none; color: var(--text-dim); margin-top: 20px;">
