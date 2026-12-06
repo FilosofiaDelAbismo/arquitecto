@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script defer src="assets/cookies.js"></script>
 <script defer src="assets/js/pap-ref.js"></script>
+<script defer src="assets/js/guardar-luego.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -241,6 +242,31 @@
 
 <section class="page-hero">
   <div class="page-hero-inner">
+    <!-- 06/12/2026 · Solo si se llega con ?pap= (QR de una papelería): mandarse el enlace CON el código para
+         contratar otro día sin perder la comisión. No guarda nada en el aparato (assets/js/guardar-luego.js). -->
+    <style>
+      .aal-guardar { border: 2px solid var(--orange); background: var(--bg-card); border-radius: 10px;
+                     padding: 18px 20px; margin: 0 0 32px; }
+      .aal-guardar p { margin: 0 0 14px; font-size: 1.08em; line-height: 1.5; color: var(--text); }
+      .aal-guardar strong { color: var(--orange); }
+      .aal-guardar-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+      .aal-guardar-botones a, .aal-guardar-botones button { padding: 12px 18px; font-size: 0.98em; cursor: pointer;
+                     font-family: inherit; text-align: center; flex: 1 1 200px;
+                     display: flex; align-items: center; justify-content: center; }
+      .aal-guardar input { width: 100%; margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 0.95em;
+                     background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+      .aal-guardar-ok { margin: 10px 0 0 !important; font-size: 0.95em !important; color: var(--green) !important; }
+    </style>
+    <div class="aal-guardar" id="aal-guardar" role="region" aria-label="Guardar el enlace para luego" hidden>
+      <p><strong>¿Lo dejas para luego?</strong> Guárdatelo y contrata cuando quieras</p>
+      <div class="aal-guardar-botones">
+        <a id="aal-guardar-wa" class="btn-primary" href="#" target="_blank" rel="noopener">Enviármelo por WhatsApp</a>
+        <a id="aal-guardar-mail" class="btn-secondary" href="#">Enviármelo por email</a>
+        <button type="button" id="aal-guardar-copiar" class="btn-secondary">Copiar enlace</button>
+      </div>
+      <input type="text" id="aal-guardar-url" readonly aria-label="Enlace para contratar más tarde" hidden>
+      <p class="aal-guardar-ok" id="aal-guardar-ok" role="status" hidden></p>
+    </div>
     <span class="section-label">[Servicio] Audio → Libro</span>
     <h1>Pasa tus audios a libro:<br><span class="accent">tus audios, tu libro</span>.</h1>
     <p style="color: var(--text-dim); font-size: 1.1em; max-width: 640px; line-height: 1.7; margin-top: 20px;">
