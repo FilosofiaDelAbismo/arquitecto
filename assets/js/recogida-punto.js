@@ -42,14 +42,25 @@
     return orden.map(function (c) { return [c, grupos[c]]; });
   }
 
+  // 2026-12-07: «Calle Aitana (en la esquina), 11500 El Puerto de Santa María»: si la dirección acaba en el código
+  // postal, la ciudad va detrás sin coma (igual que los emails: clientes/recogida.direccion_completa).
+  function direccionCompleta(p) {
+    var d = String(p.direccion || "").trim(), c = String(p.ciudad || "").trim();
+    if (!d) return c;
+    if (!c) return d;
+    return d + (/\b\d{5}$/.test(d) ? " " : ", ") + c;
+  }
+
   // Ficha de un punto. Los enlaces a la web de la papelería son normales (sin nofollow): enlaces recíprocos.
+  // 2026-12-07: el mapa va SIEMPRE junto a la dirección; detrás, el horario (si la API lo trae).
   function ficha(p) {
-    var donde = [p.direccion, p.ciudad].filter(Boolean).join(", ");
+    var donde = direccionCompleta(p);
     var enlaces = [];
     if (url(p.maps_url)) enlaces.push('<a href="' + url(p.maps_url) + '" target="_blank" rel="noopener">Ver en Google Maps</a>');
     if (url(p.web_url)) enlaces.push('<a href="' + url(p.web_url) + '">Web de ' + esc(p.nombre) + '</a>');
     return "<strong>" + esc(p.nombre) + "</strong>" + (donde ? " · " + esc(donde) : "") +
-           (enlaces.length ? " · " + enlaces.join(" · ") : "");
+           (enlaces.length ? " · " + enlaces.join(" · ") : "") +
+           (p.horario ? " · Horario: " + esc(p.horario) : "");
   }
 
   // Sección «Puntos de recogida»: por ciudad.
@@ -105,6 +116,7 @@
   }
 
   window.AALRecogida = { cargar: cargar, ficha: ficha, seccion: seccion, select: select, porCiudad: porCiudad,
+                         direccionCompleta: direccionCompleta,
                          donde: donde, validos: validos, CIUDADES: CIUDADES, RE_REC: RE_REC };
   function montar() {
     var els = document.querySelectorAll("[data-aal-puntos]");
