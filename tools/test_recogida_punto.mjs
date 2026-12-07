@@ -142,18 +142,20 @@ function visibleSinApi(html) {
   return t;
 }
 
-test("03/12 audio-libro.html: todo lo que ofrece la recogida va oculto (hidden) y fuera del JSON-LD y la descripción", () => {
+test("03/12 audio-libro.html: todo lo que ofrece la recogida en la PÁGINA va oculto (hidden) sin API", () => {
+  // 2026-12-07 (Hiperoffice El Puerto): el JSON-LD vuelve a decir la recogida (se deshace esa parte del merge
+  // ocultar-recogida-20261203); los textos VISIBLES siguen ocultos hasta que la API dé puntos.
   const al = readFileSync(join(RAIZ, "audio-libro.html"), "utf8");
   const marcados = al.match(/<[a-z]+\b[^>]*data-aal-recogida(?!-)[^>]*>/g) || [];
   assert.ok(marcados.length >= 6, "faltan bloques marcados");
   for (const m of marcados) assert.match(m, /\bhidden\b/, m);
-  const vis = visibleSinApi(al);
-  assert.doesNotMatch(vis, /recogida|recoges|recogerlo|Recogida/);     // sin API no se ofrece en ningún sitio
+  const vis = visibleSinApi(al).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  assert.doesNotMatch(vis, /recogida|recoges|recogerlo|Recogida/);     // sin API no se ofrece en la página
   assert.match(vis, /te lo enviamos a casa: hasta 15 días/);
   assert.match(vis, /Te lo enviamos a casa \(15 €, Península y Baleares\), en un plazo/);
   assert.match(vis, /Envío a domicilio del libro en papel: 15 € \(Península y Baleares\)\./);
   const ld = al.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g).join("\n");
-  assert.doesNotMatch(ld, /recog/i);
+  assert.match(ld, /recogida gratis en papelería/);
   for (const s of al.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, ""));       // sigue siendo JSON válido
   }
@@ -180,4 +182,31 @@ test("03/12 contratar.html: la opción «Recogida en papelería» sale oculta y 
   assert.equal((ct.match(/opcionRecogida\.hidden = false/g) || []).length, 1);
   // la ocultación va ANTES de la sonda (y fuera de su if): con la API caída también queda oculta
   assert.ok(ct.indexOf("opcionRecogida.hidden = true") < ct.indexOf("fetch(AAL.sondaRecogida"));
+});
+
+// 2026-12-07 (Hiperoffice El Puerto, PAP-26E8): dirección con código postal y horario en la ficha.
+const HIPER = { id: "REC-H1PE", nombre: "Hiperoffice El Puerto", ciudad: "El Puerto de Santa María",
+  direccion: "Calle Aitana (en la esquina), 11500", provincia: "Cádiz",
+  maps_url: "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd0dd100feef0947:0xe3c2b9b83e34cc89",
+  web_url: null, horario: "lunes a viernes 8:00–14:00 y 16:00–19:00 · sábado 10:00–14:00 · domingo cerrado (festivos: consultar)" };
+
+test("ficha de Hiperoffice: dirección con CP sin coma antes de la ciudad, mapa junto a la dirección y horario", () => {
+  const h = R.ficha(HIPER);
+  assert.match(h, /^<strong>Hiperoffice El Puerto<\/strong> · Calle Aitana \(en la esquina\), 11500 El Puerto de Santa María · <a href="https:\/\/www\.google\.com\/maps\/place\/\/data=!4m2!3m1!1s0xd0dd100feef0947:0xe3c2b9b83e34cc89" target="_blank" rel="noopener">Ver en Google Maps<\/a> · Horario: lunes a viernes 8:00–14:00 y 16:00–19:00 · sábado 10:00–14:00 · domingo cerrado \(festivos: consultar\)$/);
+  assert.doesNotMatch(h, /Web de|PAP-|680/);                  // sin web, sin PAP y sin teléfono en la web
+});
+
+test("sin horario (API antigua) la ficha sale como antes", () => {
+  assert.doesNotMatch(R.ficha(P("REC-PPPP", "Papelería P", "El Puerto de Santa María")), /Horario/);
+  assert.equal(R.direccionCompleta({ direccion: "C/ Larga 1", ciudad: "Cádiz" }), "C/ Larga 1, Cádiz");
+});
+
+test("JSON-LD de audio-libro.html: vuelve la recogida gratis (deshecho el merge que la quitó)", () => {
+  const html = readFileSync(join(RAIZ, "audio-libro.html"), "utf8");
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const txt = JSON.stringify(ld);
+  assert.match(txt, /envío 15 € o recogida gratis en papelería; hasta 15 días/);
+  assert.match(txt, /También puedes recogerlo gratis en una papelería colaboradora de la provincia de Cádiz/);
+  // los textos VISIBLES siguen ocultos hasta que la API dé puntos (sin JS no se ofrece)
+  assert.match(html, /<li data-aal-recogida hidden>Recogida en <span data-aal-recogida-donde>/);
 });
