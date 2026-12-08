@@ -1586,6 +1586,7 @@ footer {
 .consent-group { margin: 18px 0 4px; display: flex; flex-direction: column; gap: 12px; }
 .consent-item { display: flex; gap: 10px; align-items: flex-start;
   font-size: 0.9rem; line-height: 1.5; color: var(--text-dim); text-align: left; }
+.consent-item[hidden] { display: none; }
 .consent-item input[type="checkbox"] { margin-top: 3px; flex: 0 0 auto;
   width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
 .consent-item a { color: var(--orange); }
