@@ -7,6 +7,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /contratar.html
 
 # --- Buscadores clasicos ---
 User-agent: Googlebot
@@ -71,9 +72,6 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-User-agent: Bytespider
-Allow: /
-
 User-agent: cohere-ai
 Allow: /
 
@@ -88,5 +86,24 @@ Allow: /
 
 User-agent: YouBot
 Allow: /
+
+# --- Bloqueados: buscadores y crawlers chinos (público objetivo: España) ---
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: 360Spider
+Disallow: /
+
+User-agent: Sogou web spider
+Disallow: /
+
+User-agent: YisouSpider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
 
 Sitemap: https://arquitectodigital.io/sitemap.xml

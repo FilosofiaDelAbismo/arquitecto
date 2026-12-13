@@ -33,17 +33,45 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://arquitectodigital.io/sistemas.html#service",
-  "areaServed": {
-    "@type": "Country",
-    "name": "ES"
-  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "El Puerto de Santa María"
+    },
+    {
+      "@type": "City",
+      "name": "Cádiz"
+    },
+    {
+      "@type": "City",
+      "name": "Jerez de la Frontera"
+    },
+    {
+      "@type": "City",
+      "name": "Chiclana de la Frontera"
+    },
+    {
+      "@type": "Country",
+      "name": "España"
+    }
+  ],
   "name": "Sistemas Personalizados",
   "serviceType": "Diseño e implementación de sistemas IA a medida",
   "url": "https://arquitectodigital.io/sistemas.html",
   "description": "Sistemas IA a medida para casos que no encajan en los servicios estándar. Sprint cerrado con presupuesto fijo previo desde 2.650€ en pago único, o consultoría por hora a 100€/h. Precios con IVA incluido. Si contratas como empresa o autónomo, la factura lleva la retención de IRPF del 7 %, ya incluida en el precio. Los sprints medio y complejo y el mantenimiento mensual son a presupuesto según alcance.",
   "inLanguage": "es",
   "provider": {
-    "@id": "https://arquitectodigital.io/#organization"
+    "@type": "ProfessionalService",
+    "@id": "https://arquitectodigital.io/#organization",
+    "name": "Arquitecto Digital",
+    "url": "https://arquitectodigital.io/",
+    "telephone": "+34 743 08 86 55",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "El Puerto de Santa María",
+      "addressRegion": "Cádiz",
+      "addressCountry": "ES"
+    }
   },
   "offers": [
     {
@@ -418,6 +446,7 @@
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.7; margin: 20px 0 30px;">
     Llamada de 15 minutos. Me cuentas el caso y te digo si encaja como
     sprint, como consultoría o si conviene un servicio estándar.
+    Trabajo con negocios de El Puerto de Santa María, Cádiz, Jerez de la Frontera y Chiclana de la Frontera, y en remoto con toda España.
   </p>
   <a href="/#contacto" class="btn-primary">Agendar llamada gratuita →</a>
 </section>

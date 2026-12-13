@@ -5,7 +5,7 @@
 ## Servicios
 
 - [Chatbot a medida para empresas](https://arquitectodigital.io/chatbot.html): chatbot que responde con la información de tu negocio (tus documentos), en tu web y en Telegram, sin permanencia ni ataduras. POC de 7 días por 158€ (no deducible del Setup); Setup a precio fijo de 529€ (web) u 849€ (web + Telegram); cuota desde 84€/mes. IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España.
-- [Automatización con IA a medida](https://arquitectodigital.io/sistemas.html): sistemas a medida cuando tu caso no encaja en un servicio estándar. Sprint cerrado desde 2.650€ o consultoría a 100€/h.
+- [Automatización con IA a medida](https://arquitectodigital.io/sistemas.html): sistemas a medida cuando tu caso no encaja en un servicio estándar. Sprint cerrado desde 2.650€ o consultoría a 100€/h, IVA incluido.
 - [Blog automático con IA](https://arquitectodigital.io/autoblog.html): artículos SEO con tu tono y publicación en tu web (WordPress, GitHub Pages u otros sistemas), de 2 a 16 al mes. De 41€ a 296€/mes, IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España.
 - [Diseño web para pymes y autónomos](https://arquitectodigital.io/webs.html): diseño, desarrollo, publicación y dominio, sin permanencia: te das de baja cuando quieras. Essential 954€ y Pro 2.650€ (con chatbot y autoblog 2 meses incluidos), en pago único, IVA e IRPF incluidos. Mantenimiento opcional aparte: 250€/año, incluye dominio, servidor, mantenimiento y RGPD. Solo para empresas y autónomos con domicilio fiscal en España.
 - [Reforma SEO](https://arquitectodigital.io/reforma-seo.html): arreglamos los fallos de tu web informativa (las tiendas online no entran), su SEO y su visibilidad en IA, sobre una copia y sin tocar formularios, zona privada, pagos ni seguridad. Hasta 20 páginas. Arreglar 490€; Crecer 490€ + 84€/mes; Completa 849€ + 168€/mes. IVA e IRPF incluidos. Solo para empresas y profesionales con domicilio fiscal en España.
@@ -46,4 +46,4 @@
 - Zonas: El Puerto de Santa María, Cádiz, Jerez de la Frontera y Chiclana de la Frontera (y en remoto, toda España)
 - Ficha de Google: https://share.google/gVo3k0dbCbwYj7Q3Q
 
-Última actualización: 2026-11-18
+Última actualización: 2026-12-13

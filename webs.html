@@ -33,17 +33,45 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://arquitectodigital.io/webs.html#service",
-  "areaServed": {
-    "@type": "Country",
-    "name": "ES"
-  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "El Puerto de Santa María"
+    },
+    {
+      "@type": "City",
+      "name": "Cádiz"
+    },
+    {
+      "@type": "City",
+      "name": "Jerez de la Frontera"
+    },
+    {
+      "@type": "City",
+      "name": "Chiclana de la Frontera"
+    },
+    {
+      "@type": "Country",
+      "name": "España"
+    }
+  ],
   "name": "Webs Personalizadas",
   "serviceType": "Diseño y desarrollo de sitios web a medida",
   "url": "https://arquitectodigital.io/webs.html",
   "description": "Webs profesionales para empresas y autónomos: diseño, desarrollo, publicación y dominio. Sin permanencia: te das de baja cuando quieras; el código es tuyo y se puede editar. Web Essential 954€ y Web Pro 2.650€ (con chatbot y autoblog 2 meses incluidos), en pago único, IVA e IRPF incluidos. Solo para empresas y autónomos con domicilio fiscal en España. El mantenimiento anual es opcional: 250 €/año, IVA e IRPF incluidos, el mismo para Essential y Pro, se contrata aparte y sin permanencia.",
   "inLanguage": "es",
   "provider": {
-    "@id": "https://arquitectodigital.io/#organization"
+    "@type": "ProfessionalService",
+    "@id": "https://arquitectodigital.io/#organization",
+    "name": "Arquitecto Digital",
+    "url": "https://arquitectodigital.io/",
+    "telephone": "+34 743 08 86 55",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "El Puerto de Santa María",
+      "addressRegion": "Cádiz",
+      "addressCountry": "ES"
+    }
   },
   "offers": [
     {
@@ -236,7 +264,7 @@
       <div class="service-price">
         954€ <small>· pago único · IVA e IRPF incl.</small>
       </div>
-      <a href="/contratar.html?p=web_essential" class="btn-primary" style="display:block;text-align:center;margin-top:16px;">Contratar Essential →</a>
+      <a href="/contratar.html?p=web_essential" rel="nofollow" class="btn-primary" style="display:block;text-align:center;margin-top:16px;">Contratar Essential →</a>
     </div>
 
     <div class="service-card featured">
@@ -252,7 +280,7 @@
       <div class="service-price">
         2.650€ <small>· pago único · IVA e IRPF incl.</small>
       </div>
-      <a href="/contratar.html?p=web_pro" class="btn-primary" style="display:block;text-align:center;margin-top:16px;">Contratar Pro →</a>
+      <a href="/contratar.html?p=web_pro" rel="nofollow" class="btn-primary" style="display:block;text-align:center;margin-top:16px;">Contratar Pro →</a>
     </div>
 
 
@@ -268,7 +296,7 @@
       <div class="service-price">
         250 €/año <small>· IVA e IRPF incl.</small>
       </div>
-      <a href="/contratar.html?p=mantenimiento" class="btn-primary" style="display:block;text-align:center;margin-top:16px;">Contratar mantenimiento →</a>
+      <a href="/contratar.html?p=mantenimiento" rel="nofollow" class="btn-primary" style="display:block;text-align:center;margin-top:16px;">Contratar mantenimiento →</a>
     </div>
 
   </div>
@@ -394,6 +422,7 @@
   <p style="color: var(--text-dim); font-size: 1.1em; line-height: 1.7; margin: 20px 0 30px;">
     Llamada de 15 minutos. Vemos qué necesitas, qué nivel encaja y
     cuándo puedes tenerla. Sin presión, sin compromiso.
+    Trabajo con negocios de El Puerto de Santa María, Cádiz, Jerez de la Frontera y Chiclana de la Frontera, y en remoto con toda España.
   </p>
   <a href="/#contacto" class="btn-primary">Agendar llamada gratuita →</a>
 </section>
