@@ -35,17 +35,45 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://arquitectodigital.io/audio-libro.html#service",
-  "areaServed": {
-    "@type": "Country",
-    "name": "ES"
-  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "El Puerto de Santa María"
+    },
+    {
+      "@type": "City",
+      "name": "Cádiz"
+    },
+    {
+      "@type": "City",
+      "name": "Jerez de la Frontera"
+    },
+    {
+      "@type": "City",
+      "name": "Chiclana de la Frontera"
+    },
+    {
+      "@type": "Country",
+      "name": "España"
+    }
+  ],
   "name": "Audio → Libro",
   "serviceType": "Transcripción y reescritura de audio a libro",
   "url": "https://arquitectodigital.io/audio-libro.html",
   "description": "Convierte tus audios, podcasts o conferencias en un libro digital con transcripción automática y entrega en un plazo de hasta 7 días. Desde 79,99€ en pago único, IVA incluido. Entrega digital y, si lo quieres, también en papel encuadernado en espiral (desde +3,50 €; envío 15 € o recogida gratis en papelería; hasta 15 días). Solo para particulares residentes en España (Península y Baleares).",
   "inLanguage": "es",
   "provider": {
-    "@id": "https://arquitectodigital.io/#organization"
+    "@type": "ProfessionalService",
+    "@id": "https://arquitectodigital.io/#organization",
+    "name": "Arquitecto Digital",
+    "url": "https://arquitectodigital.io/",
+    "telephone": "+34 743 08 86 55",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "El Puerto de Santa María",
+      "addressRegion": "Cádiz",
+      "addressCountry": "ES"
+    }
   },
   "offers": [
     {
@@ -321,7 +349,7 @@
         79,99€ <small>· pago único · IVA incl.</small>
       </div>
       <div class="aal-comprar" data-plan="ebook" style="margin-top:16px;">
-        <a href="/contratar.html?p=ebook" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
+        <a href="/contratar.html?p=ebook" rel="nofollow" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
 
@@ -339,7 +367,7 @@
         149,99€ <small>· pago único · IVA incl.</small>
       </div>
       <div class="aal-comprar" data-plan="libro" style="margin-top:16px;">
-        <a href="/contratar.html?p=libro" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
+        <a href="/contratar.html?p=libro" rel="nofollow" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
 
@@ -357,7 +385,7 @@
         299,99€ <small>· pago único · IVA incl.</small>
       </div>
       <div class="aal-comprar" data-plan="premium" style="margin-top:16px;">
-        <a href="/contratar.html?p=premium" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
+        <a href="/contratar.html?p=premium" rel="nofollow" class="btn-primary aal-btn" style="display:block;text-align:center;">Lo quiero →</a>
       </div>
     </div>
 

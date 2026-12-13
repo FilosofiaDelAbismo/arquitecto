@@ -104,17 +104,45 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://arquitectodigital.io/crea-tu-cancion.html#service",
-  "areaServed": {
-    "@type": "Country",
-    "name": "ES"
-  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "El Puerto de Santa María"
+    },
+    {
+      "@type": "City",
+      "name": "Cádiz"
+    },
+    {
+      "@type": "City",
+      "name": "Jerez de la Frontera"
+    },
+    {
+      "@type": "City",
+      "name": "Chiclana de la Frontera"
+    },
+    {
+      "@type": "Country",
+      "name": "España"
+    }
+  ],
   "name": "Crea tu canción",
   "serviceType": "Creación de canción personalizada con IA",
   "url": "https://arquitectodigital.io/crea-tu-cancion.html",
   "description": "Crea tu propia canción personalizada con nuestra herramienta de IA: eliges estilo y ocasión y recibes 2 versiones en MP3 por email. 15€ en pago único, IVA incluido, con pago seguro por Stripe. Tras pagar, tienes 48 horas para crear tu canción con tu código. Solo para clientes con domicilio fiscal en España.",
   "inLanguage": "es",
   "provider": {
-    "@id": "https://arquitectodigital.io/#organization"
+    "@type": "ProfessionalService",
+    "@id": "https://arquitectodigital.io/#organization",
+    "name": "Arquitecto Digital",
+    "url": "https://arquitectodigital.io/",
+    "telephone": "+34 743 08 86 55",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "El Puerto de Santa María",
+      "addressRegion": "Cádiz",
+      "addressCountry": "ES"
+    }
   },
   "offers": [
     {
