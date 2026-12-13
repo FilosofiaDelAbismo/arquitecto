@@ -6,8 +6,8 @@
 # futuro los bloquee por descuido.
 
 User-agent: *
-Allow: /
 Disallow: /contratar.html
+Allow: /
 
 # --- Buscadores clasicos ---
 User-agent: Googlebot
