@@ -146,6 +146,9 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const AVISO_TXT = 'Esta web no usa cookies. Más info';
 const pagesWithCookiesJs = () => execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').filter(Boolean).filter(f => !f.startsWith('partials/') && /assets\/cookies\.js/.test(read(f)));
+// Páginas con la cabecera común (el marcador lo mantiene tools/sync_partials.py).
+const pagesWithHeaderPartial = () => execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\n').filter(Boolean).filter(f => !f.startsWith('partials/') && read(f).includes('<!-- PARTIAL:header -->'));
 const avisoBlock = s => s.match(/<div class="cookie-banner" id="aviso-cookies"[\s\S]*?<\/div>\n<script>[\s\S]*?<\/script>/)[0];
 
 test('aviso de cookies: texto NUEVO «Esta web no usa cookies.» + «Más info» + «Entendido», sin Aceptar/Rechazar', () => {
@@ -160,9 +163,11 @@ test('aviso de cookies: texto NUEVO «Esta web no usa cookies.» + «Más info»
   assert.ok(!/innerHTML|Esta web no usa cookies/.test(read('assets/cookies.js')));
 });
 
-test('aviso de cookies: en las 93 páginas que cargan cookies.js, una sola vez y justo después de la cabecera', () => {
+test('aviso de cookies: en todas las páginas con la cabecera común (las que cargan cookies.js), una sola vez y justo después de la cabecera', () => {
   const pages = pagesWithCookiesJs();
-  assert.strictEqual(pages.length, 93);  // 92 + el post del blog del 15-11-2026
+  // Sin cifra fija: las páginas que cargan cookies.js son exactamente las que llevan la cabecera común.
+  assert.ok(pages.length > 0, 'ninguna página carga cookies.js');
+  assert.deepStrictEqual(pages, pagesWithHeaderPartial());
   const want = avisoBlock(read('partials/header.html'));
   const bad = pages.filter(f => {
     const s = read(f);
@@ -240,42 +245,34 @@ test('legales y contratar: el contenido empieza SIEMPRE bajo la cabecera fija (c
   const m = css.match(/\n\.cookie-banner \+ script \+ main\.legal,\n\.cookie-banner \+ script \+ section\.section-content \{[^}]*\}/);
   assert.ok(m, 'regla para main.legal y section.section-content justo tras el aviso, SIN :not([hidden])');
   assert.ok(/margin-top: var\(--ad-cab, 88px\) !important;/.test(m[0]));
-  // Son exactamente las 15 legales + contratar.html (lo primero tras la cabecera común).
+  // Son exactamente las de esta lista (lo primero tras la cabecera común). Si aparece otra página
+  // con este diseño, se añade aquí a propósito.
+  const LEGALES = ['audio-libro-activar.html', 'audio-libro-condiciones.html', 'autoblog-condiciones.html',
+    'aviso-legal.html', 'cenit-condiciones.html', 'cenit-pioneros-bases.html', 'cenit-privacidad.html', 'cenit-uso.html',
+    'chatbot-condiciones.html', 'condiciones.html', 'contratar.html', 'cookies.html', 'crea-tu-cancion-condiciones.html',
+    'girobot-condiciones.html', 'privacidad.html', 'reforma-seo-condiciones.html', 'sistemas-condiciones.html',
+    'webs-condiciones.html'];
   const hit = pagesWithCookiesJs().filter(f => {
     const s = read(f), i = s.indexOf('<!-- /PARTIAL:header -->');
     const first = s.slice(i + 24).replace(/<!--[\s\S]*?-->/g, '').match(/<([a-z]+)\b[^>]*>/);
     return first && /^<(main class="legal"|section class="section-content")/.test(first[0]); });
-  assert.strictEqual(hit.length, 16);
+  assert.deepStrictEqual([...hit].sort(), [...LEGALES].sort());
   assert.ok(hit.includes('contratar.html') && hit.includes('cookies.html') && hit.includes('privacidad.html'));
 });
 
-test('las 16 páginas (legales + contratar): ningún texto cambia, solo la cabecera común', () => {
-  const strip = s => s.replace(/<!-- PARTIAL:header -->[\s\S]*?<!-- \/PARTIAL:header -->/, '');
-  const pages = ['audio-libro-condiciones.html', 'autoblog-condiciones.html', 'aviso-legal.html', 'cenit-condiciones.html',
-    'cenit-pioneros-bases.html', 'cenit-privacidad.html', 'cenit-uso.html', 'chatbot-condiciones.html', 'condiciones.html',
-    'cookies.html', 'crea-tu-cancion-condiciones.html', 'girobot-condiciones.html', 'privacidad.html',
-    'sistemas-condiciones.html', 'webs-condiciones.html', 'contratar.html'];
-  for (const f of pages) {
-    const main = execFileSync('git', ['show', `main:${f}`], { cwd: ROOT, encoding: 'utf8' });
-    assert.strictEqual(strip(read(f)), strip(main), `${f} cambió fuera de la cabecera`);
-  }
-});
-
-test('cookies.html y privacidad.html: llevan el aviso y, fuera de la cabecera común, son idénticas a main', () => {
-  const want = avisoBlock(read('partials/header.html'));
-  for (const f of ['cookies.html', 'privacidad.html']) assert.ok(read(f).includes(want), `${f} sin el aviso`);
-  const strip = s => s.replace(/<!-- PARTIAL:header -->[\s\S]*?<!-- \/PARTIAL:header -->/, '');
-  for (const f of ['cookies.html', 'privacidad.html']) {
-    const main = execFileSync('git', ['show', `main:${f}`], { cwd: ROOT, encoding: 'utf8' });
-    assert.strictEqual(strip(read(f)), strip(main), `${f} cambió fuera de la cabecera`);
-  }
-});
+/* 13-12-2026: borrados los 2 tests que comparaban las legales, cookies.html y privacidad.html con
+ * `main` (git show main:…). Vigilaban la rama del aviso de cookies; ya está fusionada (bf49fd5) y
+ * comparaban cada página consigo misma. */
 
 test('pie: «Ver el aviso de cookies» en todas las páginas, ninguna con «Configurar cookies»', () => {
   const files = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
   const link = 'return false;">Ver el aviso de cookies</a></li>';
   const withLink = files.filter(f => fs.readFileSync(path.join(ROOT, f), 'utf8').includes(link));
-  assert.strictEqual(withLink.length, 94);  // 93 + el post del blog del 15-11-2026
+  // Sin cifra fija: todas las páginas con el pie común (más el propio parcial) llevan el enlace.
+  const withFooter = files.filter(f => f === 'partials/footer.html'
+    || (!f.startsWith('partials/') && /<!-- PARTIAL:footer[\s+]/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))));
+  assert.ok(withFooter.length > 1, 'ninguna página con el pie común');
+  assert.deepStrictEqual(withLink, withFooter);
   assert.deepStrictEqual(files.filter(f => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('Configurar cookies')), []);
 });
 
