@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script defer data-domain="arquitectodigital.io" src="https://analytics.arquitectodigital.io/js/script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recurrente vs. pago único: cómo no liar la contabilidad · Arquitecto Digital</title>
+<meta name="description" content="Mezclar suscripciones y pagos únicos sin un criterio claro es una fuente habitual de confusión contable. Este artículo explica cómo estructurar ambos modelos para que el registro sea limpio desde el primer euro.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arquitectodigital.io/blog/recurrente-vs-pago-unico-como-no-liar-la-20261222.html">
+
+<meta property="og:title" content="Recurrente vs. pago único: cómo no liar la contabilidad">
+<meta property="og:description" content="Mezclar suscripciones y pagos únicos sin un criterio claro es una fuente habitual de confusión contable. Este artículo explica cómo estructurar ambos modelos para que el registro sea limpio desde el primer euro.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://arquitectodigital.io/blog/recurrente-vs-pago-unico-como-no-liar-la-20261222.html">
+<meta property="og:site_name" content="Arquitecto Digital">
+<meta property="og:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<meta property="article:published_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/cookies.js"></script>
+<script defer src="/assets/blog.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Recurrente vs. pago único: cómo no liar la contabilidad",
+      "description": "Mezclar suscripciones y pagos únicos sin un criterio claro es una fuente habitual de confusión contable. Este artículo explica cómo estructurar ambos modelos para que el registro sea limpio desde el primer euro.",
+      "url": "https://arquitectodigital.io/blog/recurrente-vs-pago-unico-como-no-liar-la-20261222.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://arquitectodigital.io/blog/recurrente-vs-pago-unico-como-no-liar-la-20261222.html"
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Daniel",
+        "url": "https://arquitectodigital.io/"
+      },
+      "publisher": {
+        "@id": "https://arquitectodigital.io/#organization"
+      },
+      "articleSection": "Gestión y operaciones",
+      "image": "https://arquitectodigital.io/assets/og-image.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo incluir el setup y la cuota mensual en la misma factura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Técnicamente sí, pero deben aparecer como líneas separadas con conceptos distintos y fechas de devengo diferenciadas. Si van mezclados en un solo concepto, el registro contable pierde precisión y obliga a trabajo manual posterior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es el ingreso diferido y por qué importa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es el dinero cobrado por un servicio que aún no se ha prestado. Si cobras una cuota anual en enero, solo puedes reconocer como ingreso la parte correspondiente a cada mes conforme transcurre. Reconocerlo todo en enero es un error contable que distorsiona el resultado del ejercicio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Stripe gestiona automáticamente la distinción entre pagos únicos y recurrentes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stripe permite configurar productos separados para cada tipo de cobro y exportar datos etiquetados. Eso facilita la conciliación, pero no sustituye la decisión previa de cómo clasificar cada concepto en tu contabilidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué ocurre si un cliente cancela una suscripción pagada por adelantado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si el ingreso ya estaba reconocido en su totalidad, la devolución proporcional aparece como un gasto en el periodo en que se produce, distorsionando ese resultado. La forma de evitarlo es registrar el cobro como ingreso diferido desde el inicio y reconocerlo mes a mes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La automatización de facturación resuelve una lógica de cobro mal definida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La automatización ejecuta la lógica que tú defines. Si esa lógica es ambigua o inconsistente, la automatización solo propaga el problema con más velocidad y volumen."
+          }
+        }
+      ],
+      "@id": "https://arquitectodigital.io/blog/recurrente-vs-pago-unico-como-no-liar-la-20261222.html#faq"
+    }
+  ]
+}
+</script>
+<style>
+  .post-page { max-width: 860px; margin: 0 auto; padding: 150px 20px 80px; }
+  .post-back { font-family: 'JetBrains Mono', monospace; font-size: .85em; margin-bottom: 24px; }
+  .post-back a, .post-related a { color: var(--orange); }
+  .post-related { margin-top: 36px; padding: 18px 22px; border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text-dim); }
+  .post-cta { text-align: center; margin-top: 50px; }
+</style>
+</head>
+<body>
+
+<!-- PARTIAL:header -->
+<header>
+  <nav>
+    <a href="/" class="logo" style="text-decoration:none">arquitecto<span>digital</span><span style="color:var(--orange);">.io</span></a>
+    <ul class="nav-links">
+      <li><a href="/chatbot.html">Chatbot a medida</a></li>
+      <li><a href="/crea-tu-cancion.html">Canción</a></li>
+      <li><a href="/audio-libro.html">Audio → Libro</a></li>
+      <li><a href="/cenit/">Cénit</a></li>
+      <li><a href="/girobot.html">GiroBot</a></li>
+      <li class="nav-dropdown">
+        <a href="/#servicios" aria-haspopup="true" aria-expanded="false">Más servicios</a>
+        <ul class="nav-dropdown-menu" role="menu">
+          <li><a href="/sistemas.html">Automatización a medida</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/reforma-seo.html">Reforma SEO</a></li>
+          <li><a href="/webs.html">Webs Personalizadas</a></li>
+        </ul>
+      </li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <a href="/#contacto" class="nav-cta">Hablemos →</a>
+  </nav>
+</header>
+<!-- Aviso de cookies (14-11-2026): franja en el flujo, bajo la cabecera.
+     Sale oculta; el script de abajo pone --ad-cab (alto de la cabecera fija) y
+     la enseña antes de pintar si no se pulsó «Entendido» (misma clave y versión que assets/cookies.js, que lleva el botón
+     y «Ver el aviso de cookies» del pie). -->
+<div class="cookie-banner" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. <a href="/cookies.html">Más info</a></p>
+  <button type="button" data-close="1">Entendido</button>
+</div>
+<script>(function(){var b=document.getElementById('aviso-cookies');var h=b.previousElementSibling;document.documentElement.style.setProperty('--ad-cab',(h&&h.tagName==='HEADER'&&getComputedStyle(h).position==='fixed'?h.getBoundingClientRect().height:0)+'px');try{var r=JSON.parse(localStorage.getItem('ad_cookie_consent'));if(r&&typeof r==='object'&&r.v===2)return;}catch(e){}b.hidden=false;})();</script>
+<!-- /PARTIAL:header -->
+
+<main class="post-page">
+  <p class="post-back"><a href="/blog.html#art-recurrente-vs-pago-unico-como-no-liar-la-20261222">← Volver al blog</a></p>
+    <div class="featured-wrap" id="art-recurrente-vs-pago-unico-como-no-liar-la-20261222">
+    <article class="article-full" itemscope itemtype="https://schema.org/BlogPosting">
+      <meta itemprop="datePublished" content="2026-12-22">
+      <meta itemprop="dateModified" content="2026-12-22">
+      <meta itemprop="author" content="Arquitecto Digital">
+      <meta itemprop="publisher" content="Arquitecto Digital">
+      <div class="af-top-bar c-arq"></div>
+      <div class="af-header">
+        <div class="af-meta">
+          <span class="af-cat c-arq">Gestión y operaciones</span>
+          <time class="af-date" datetime="2026-12-22" itemprop="datePublished">22 Dic 2026</time>
+          <span class="af-read">· 6 min lectura</span>
+        </div>
+        <h1 class="af-title" itemprop="headline">Recurrente vs. pago único: cómo no liar la contabilidad</h1>
+      </div>
+      <div class="af-body" itemprop="articleBody">
+        <p class="af-excerpt">Mezclar suscripciones y pagos únicos sin un criterio claro es una fuente habitual de confusión contable. Este artículo explica cómo estructurar ambos modelos para que el registro sea limpio desde el primer euro.</p>
+        <div class="af-content af-content-open" id="art-recurrente-vs-pago-unico-como-no-liar-la-20261222-content">
+          <h3>El problema no es el modelo de cobro, es la mezcla sin criterio</h3>
+<p>Muchas PYMEs acaban con una facturación híbrida sin haberlo decidido: un cliente paga una cuota mensual, otro pagó un setup al inicio y ya no vuelve a aparecer, otro tiene ambas cosas. Cuando llega el cierre contable o una auditoría, ese histórico es un puzzle.</p>
+<p>El problema no es cobrar de formas distintas. Es hacerlo sin una lógica documentada que permita distinguir qué es ingreso diferido, qué es ingreso reconocido y qué es un cobro puntual sin continuidad.</p>
+
+<h3>Qué es realmente un pago único y qué es un recurrente</h3>
+<p>La distinción no es solo comercial, es contable:</p>
+<ul>
+  <li><strong>Pago único:</strong> se cobra una vez por un entregable concreto. El ingreso se reconoce en el momento en que se entrega el servicio o producto. No hay obligación futura.</li>
+  <li><strong>Cobro recurrente:</strong> se cobra periódicamente a cambio de un servicio que se presta de forma continua. El ingreso corresponde al periodo en que se presta, no al momento en que se cobra.</li>
+</ul>
+<p>Esta diferencia importa porque si cobras por adelantado una cuota anual, ese dinero no es ingreso del mes en que entra: es ingreso diferido que se va reconociendo mes a mes. Contabilizarlo mal infla artificialmente el resultado de un periodo y lo deprime en los siguientes.</p>
+
+<h3>Dónde se complica la cosa en la práctica</h3>
+<p>Supongamos una empresa que ofrece un servicio de automatización. Cobra un setup inicial (pago único) y luego una cuota mensual. Si ambos conceptos se facturan en el mismo documento, o si el sistema de facturación no los separa con claridad, el contable tiene que descomponer manualmente cada factura para asignarla al tipo de ingreso correcto.</p>
+<p>Eso no es un problema de contabilidad: es un problema de diseño del modelo de cobro. La contabilidad solo refleja lo que el negocio le da. Si le das ambigüedad, registra ambigüedad.</p>
+<p>Otro caso habitual: una cuota mensual que incluye horas de soporte "ilimitado". ¿Qué parte de esa cuota corresponde al servicio base y qué parte al soporte? Si no está desagregado en el contrato y en la factura, el día que el cliente consume mucho soporte ese mes no tienes forma de saber si estás ganando o perdiendo en ese cliente.</p>
+
+<h3>Cómo estructurar ambos modelos sin liar el registro</h3>
+<p>Hay tres principios que simplifican la convivencia de pagos únicos y recurrentes:</p>
+<ol>
+  <li><strong>Factura separada por naturaleza.</strong> El setup va en una factura. La cuota mensual va en otra. Aunque el cliente pague todo junto, el registro interno debe distinguirlos. Muchos sistemas de facturación permiten agrupar el cobro pero emitir líneas separadas con conceptos distintos.</li>
+  <li><strong>Concepto explícito en cada línea.</strong> No "servicios varios". Sí "Configuración inicial del sistema — pago único" y "Cuota de servicio mensual — periodo 01/08/2025 a 31/08/2025". El contable no debería tener que llamarte para saber qué es qué.</li>
+  <li><strong>Fecha de devengo, no solo fecha de cobro.</strong> En los recurrentes, el devengo es el periodo de servicio. En los únicos, el devengo es la entrega. Si tu software de facturación no permite registrar ambas fechas, ese es el primer problema a resolver.</li>
+</ol>
+
+<div class="highlight">💡 Si usas Stripe, puedes configurar productos separados para pagos únicos y suscripciones, y exportar los datos con etiquetas distintas. Eso facilita la conciliación mensual sin trabajo manual adicional.</div>
+
+<h3>El caso concreto del setup + cuota mensual</h3>
+<p>Es el modelo más habitual en servicios de automatización y software: un coste de puesta en marcha (setup) y una cuota recurrente por el servicio en producción. Estructurarlo bien implica:</p>
+<ul>
+  <li>Definir contractualmente que el setup es un pago único por un entregable específico (configuración, integración, entrega documentada).</li>
+  <li>Que la cuota mensual cubra exactamente lo que se presta mes a mes, sin mezclar horas del setup que quedaron pendientes.</li>
+  <li>Que si el cliente cancela la suscripción, el setup no sea reembolsable. Eso debe estar en el contrato y en la factura, no solo en la cabeza del proveedor.</li>
+</ul>
+<p>Cuando esto está bien definido, el contable puede cerrar el mes sin preguntas: el setup es un ingreso del mes de entrega, la cuota es un ingreso del mes de servicio.</p>
+
+<h3>Qué pasa cuando se mezclan mal</h3>
+<p>Imagina una PYME que factura un servicio anual por adelantado y lo registra íntegro como ingreso en enero. En febrero, el cliente cancela y pide devolución proporcional. Si el ingreso ya estaba reconocido en su totalidad, la devolución aparece como un gasto extraordinario, distorsionando el resultado del trimestre. Eso no es un problema contable: es un problema de reconocimiento de ingresos que se arrastra desde el momento del cobro.</p>
+<p>La solución no es técnicamente compleja. Es disciplina de proceso: decidir desde el principio cómo se clasifica cada tipo de cobro y mantener esa lógica consistente en el contrato, la factura y el registro contable.</p>
+
+<h3>Herramientas y automatización: qué ayuda y qué no</h3>
+<p>Hay plataformas que automatizan parte de este proceso: generan facturas recurrentes, calculan el ingreso diferido y exportan informes por tipo de producto. Pero ninguna herramienta resuelve una lógica de cobro mal definida. Si el catálogo de servicios mezcla conceptos sin criterio, la automatización solo propaga el desorden más rápido.</p>
+<p>El orden correcto es: primero definir la lógica (qué es único, qué es recurrente, qué incluye cada cosa), luego configurar las herramientas para que reflejen esa lógica.</p>
+
+<div class="prompt-box">
+<strong>Prompt para revisar tu estructura de cobro actual:</strong><br><br>
+"Tengo los siguientes tipos de cobro en mi negocio: [lista tus conceptos]. Para cada uno, indícame: (1) si es ingreso de reconocimiento inmediato o diferido, (2) qué fecha de devengo debería usar, (3) si debería ir en factura separada o puede ir como línea en la misma factura, y (4) qué información mínima debe aparecer en el concepto de factura para que sea autoexplicativo para un contable externo."
+</div>
+
+<h3>Lo que sí puedes automatizar sin riesgo</h3>
+<p>Una vez que la lógica está definida, sí tiene sentido automatizar:</p>
+<ul>
+  <li>La generación de facturas recurrentes en la fecha correcta.</li>
+  <li>El envío de recordatorios de pago antes del vencimiento.</li>
+  <li>La exportación mensual de datos segmentados por tipo de ingreso.</li>
+  <li>La conciliación entre lo cobrado por Stripe y lo registrado en contabilidad.</li>
+</ul>
+<p>Esas tareas son mecánicas y repetibles. Son exactamente donde la automatización aporta valor sin introducir criterio: ejecuta lo que tú has definido, sin interpretarlo.</p>
+
+<h3>Conclusión práctica</h3>
+<p>La contabilidad no se complica por tener modelos de cobro distintos. Se complica cuando esos modelos no están definidos con precisión antes de facturar el primer euro. Separar por naturaleza, documentar el devengo y mantener consistencia entre contrato, factura y registro contable es suficiente para que un negocio con pagos únicos y recurrentes sea perfectamente manejable sin fricción contable.</p>
+          <div class="faq-block">
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Puedo incluir el setup y la cuota mensual en la misma factura?</div>
+              <div class="faq-a"><span>Técnicamente sí, pero deben aparecer como líneas separadas con conceptos distintos y fechas de devengo diferenciadas. Si van mezclados en un solo concepto, el registro contable pierde precisión y obliga a trabajo manual posterior.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Qué es el ingreso diferido y por qué importa?</div>
+              <div class="faq-a"><span>Es el dinero cobrado por un servicio que aún no se ha prestado. Si cobras una cuota anual en enero, solo puedes reconocer como ingreso la parte correspondiente a cada mes conforme transcurre. Reconocerlo todo en enero es un error contable que distorsiona el resultado del ejercicio.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Stripe gestiona automáticamente la distinción entre pagos únicos y recurrentes?</div>
+              <div class="faq-a"><span>Stripe permite configurar productos separados para cada tipo de cobro y exportar datos etiquetados. Eso facilita la conciliación, pero no sustituye la decisión previa de cómo clasificar cada concepto en tu contabilidad.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Qué ocurre si un cliente cancela una suscripción pagada por adelantado?</div>
+              <div class="faq-a"><span>Si el ingreso ya estaba reconocido en su totalidad, la devolución proporcional aparece como un gasto en el periodo en que se produce, distorsionando ese resultado. La forma de evitarlo es registrar el cobro como ingreso diferido desde el inicio y reconocerlo mes a mes.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿La automatización de facturación resuelve una lógica de cobro mal definida?</div>
+              <div class="faq-a"><span>No. La automatización ejecuta la lógica que tú defines. Si esa lógica es ambigua o inconsistente, la automatización solo propaga el problema con más velocidad y volumen.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="af-tags"><span class="atag">facturación</span><span class="atag">contabilidad PYME</span><span class="atag">cobro recurrente</span><span class="atag">pago único</span><span class="atag">automatización financiera</span></div>
+      </div>
+      <div class="af-footer">
+        <span class="af-nl-cta">Automatiza sin sustituir tu criterio. <a href="https://arquitectodigital.io/#contacto" target="_blank">Hablemos →</a></span>
+        <div class="af-legal">Arquitecto Digital · Automatización IA para PYMEs</div>
+      </div>
+    </article>
+    </div>
+  <p class="post-related">Servicio relacionado: <a href="/#contacto">Cuéntame tu caso →</a></p>
+  <div class="post-cta">
+    <a href="/#contacto" class="btn-primary">Hablemos de tu proyecto →</a>
+  </div>
+</main>
+
+<!-- PARTIAL:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid footer-grid--full">
+      <div class="footer-brand">
+        <p class="footer-logo">arquitectodigital<span style="color:var(--text);">.io</span></p>
+        <p>
+          Daniel · Arquitecto Digital. Automatización IA profesional para PYMEs. Cada sistema se construye sobre tu propio contenido. Sin permanencia: te das de baja cuando quieras.
+        </p>
+        <p>
+          <a href="tel:+34743088655" style="color:inherit;">+34 743 08 86 55</a> · <a href="mailto:daniel@arquitectodigital.io" style="color:inherit;">daniel@arquitectodigital.io</a>
+        </p>
+        <p>
+          El Puerto de Santa María (Cádiz) · <a href="https://share.google/gVo3k0dbCbwYj7Q3Q" target="_blank" rel="noopener" style="color:inherit;">Ver Arquitecto Digital en Google</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="/chatbot.html">Chatbot a medida</a></li>
+          <li><a href="/crea-tu-cancion.html">Crea tu canción</a></li>
+          <li><a href="/audio-libro.html">Audio→Libro</a></li>
+          <li><a href="/girobot.html">GiroBot Twitch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>A medida</h5>
+        <ul>
+          <li><a href="/sistemas.html">Automatización con IA</a></li>
+          <li><a href="/webs.html">Webs</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/reforma-seo.html">Reforma SEO</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Mis proyectos</h5>
+        <ul>
+          <li><a href="/cenit/">Cénit · Diario Personal con IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Recursos</h5>
+        <ul>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/utilidades/">Utilidades gratis</a></li>
+          <li><a href="/portfolio.html">Portfolio</a></li>
+          <li><a href="/redes.html">Redes</a></li>
+          <li><a href="/#proceso">Proceso</a></li>
+          <li><a href="/#stack">Filosofía</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/privacidad.html">Privacidad</a></li>
+          <li><a href="/cookies.html">Cookies</a></li>
+          <li><a href="#" onclick="if(window.ADCookies){ADCookies.reset();}return false;">Ver el aviso de cookies</a></li>
+          <li><a href="/condiciones.html">Condiciones</a></li>
+          <li><a href="/chatbot-condiciones.html">Condiciones · Chatbot</a></li>
+          <li><a href="/autoblog-condiciones.html">Condiciones · Autoblog</a></li>
+          <li><a href="/audio-libro-condiciones.html">Condiciones · Audio→Libro</a></li>
+          <li><a href="/crea-tu-cancion-condiciones.html">Condiciones · Crea tu canción</a></li>
+          <li><a href="/girobot-condiciones.html">Condiciones · GiroBot</a></li>
+          <li><a href="/sistemas-condiciones.html">Condiciones · Sistemas IA</a></li>
+          <li><a href="/webs-condiciones.html">Condiciones · Webs</a></li>
+          <li><a href="/reforma-seo-condiciones.html">Condiciones · Reforma SEO</a></li>
+          <li><a href="/cenit-condiciones.html">Condiciones · Cénit</a></li>
+          <li><a href="/cenit-uso.html">Condiciones de uso · App Cénit</a></li>
+          <li><a href="/cenit-privacidad.html">Privacidad · App Cénit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Daniel · Arquitecto Digital · Automatización IA profesional · España
+    </div>
+  </div>
+</footer>
+<!-- /PARTIAL:footer -->
+
+<!-- chatbot_ai widget -->
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'https://api.arquitectodigital.io/widget.js';
+    s.async = true;
+    s.dataset.clientId = 'ccli_88b8e39ea9f04658b2278f8f83266ee4';
+    s.dataset.persona = 'Paz';
+    s.dataset.lang = 'es';
+    document.head.appendChild(s);
+  })();
+</script>
+
+<!-- D-TR-182: mobile hamburger + dropdown toggle -->
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = document.body.classList.toggle('nav-mobile-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  dropdowns.forEach(function (dd) {
+    var link = dd.querySelector(':scope > a');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        dd.classList.toggle('is-open');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) {
+      document.body.classList.remove('nav-mobile-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      dropdowns.forEach(function (dd) { dd.classList.remove('is-open'); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
