@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script defer data-domain="arquitectodigital.io" src="https://analytics.arquitectodigital.io/js/script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redirecciones, sitemap y URLs: el orden que salva tu tráfico · Arquitecto Digital</title>
+<meta name="description" content="Cambiar la estructura de URLs de una web sin el orden correcto de operaciones puede hundir el posicionamiento en semanas. Aquí está la secuencia técnica que evita ese error.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arquitectodigital.io/blog/redirecciones-sitemap-y-urls-el-orden-que-salva-20261226.html">
+
+<meta property="og:title" content="Redirecciones, sitemap y URLs: el orden que salva tu tráfico">
+<meta property="og:description" content="Cambiar la estructura de URLs de una web sin el orden correcto de operaciones puede hundir el posicionamiento en semanas. Aquí está la secuencia técnica que evita ese error.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://arquitectodigital.io/blog/redirecciones-sitemap-y-urls-el-orden-que-salva-20261226.html">
+<meta property="og:site_name" content="Arquitecto Digital">
+<meta property="og:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arquitectodigital.io/assets/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Fraunces:wght@400;500;600;700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+<script defer src="/assets/cookies.js"></script>
+<script defer src="/assets/blog.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Redirecciones, sitemap y URLs: el orden que salva tu tráfico",
+      "description": "Cambiar la estructura de URLs de una web sin el orden correcto de operaciones puede hundir el posicionamiento en semanas. Aquí está la secuencia técnica que evita ese error.",
+      "url": "https://arquitectodigital.io/blog/redirecciones-sitemap-y-urls-el-orden-que-salva-20261226.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://arquitectodigital.io/blog/redirecciones-sitemap-y-urls-el-orden-que-salva-20261226.html"
+      },
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Daniel",
+        "url": "https://arquitectodigital.io/"
+      },
+      "publisher": {
+        "@id": "https://arquitectodigital.io/#organization"
+      },
+      "articleSection": "SEO Técnico",
+      "image": "https://arquitectodigital.io/assets/og-image.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si activo las nuevas URLs antes de configurar las redirecciones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Googlebot puede rastrear las URLs antiguas y encontrar errores 404 antes de que las redirecciones estén activas. Esos errores quedan registrados en el índice y pueden tardar semanas en corregirse, incluso después de que las redirecciones funcionen correctamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El sitemap puede sustituir a las redirecciones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El sitemap indica qué URLs existen, pero no cancela las URLs antiguas del índice ni evita los errores 404. Las redirecciones 301 son el único mecanismo que transfiere la autoridad de una URL a otra y evita errores de rastreo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tiempo tarda Google en procesar una migración de URLs bien ejecutada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del crawl budget del dominio y del volumen de páginas. En sitios pequeños puede ser cuestión de semanas; en sitios con cientos de páginas, varios meses. No hay un plazo garantizado, pero ejecutar la secuencia correcta minimiza el tiempo de recuperación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las cadenas de redirecciones (A→B→C) son un problema real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Cada salto adicional en una cadena de redirecciones añade latencia y puede diluir el link equity transferido. Lo recomendable es que cada URL redirija directamente a su destino final, sin pasos intermedios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tiene sentido cambiar la estructura de URLs de una web que ya tiene tráfico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo si el beneficio esperado justifica el riesgo y el coste de la migración. Cambios cosméticos de URL en webs con tráfico consolidado rara vez compensan. Si el cambio responde a una reorganización real del contenido o a un rediseño completo, entonces tiene sentido ejecutarlo bien desde el principio."
+          }
+        }
+      ],
+      "@id": "https://arquitectodigital.io/blog/redirecciones-sitemap-y-urls-el-orden-que-salva-20261226.html#faq"
+    }
+  ]
+}
+</script>
+<style>
+  .post-page { max-width: 860px; margin: 0 auto; padding: 150px 20px 80px; }
+  .post-back { font-family: 'JetBrains Mono', monospace; font-size: .85em; margin-bottom: 24px; }
+  .post-back a, .post-related a { color: var(--orange); }
+  .post-related { margin-top: 36px; padding: 18px 22px; border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text-dim); }
+  .post-cta { text-align: center; margin-top: 50px; }
+</style>
+</head>
+<body>
+
+<!-- PARTIAL:header -->
+<header>
+  <nav>
+    <a href="/" class="logo" style="text-decoration:none">arquitecto<span>digital</span><span style="color:var(--orange);">.io</span></a>
+    <ul class="nav-links">
+      <li><a href="/chatbot.html">Chatbot a medida</a></li>
+      <li><a href="/crea-tu-cancion.html">Canción</a></li>
+      <li><a href="/audio-libro.html">Audio → Libro</a></li>
+      <li><a href="/cenit/">Cénit</a></li>
+      <li><a href="/girobot.html">GiroBot</a></li>
+      <li class="nav-dropdown">
+        <a href="/#servicios" aria-haspopup="true" aria-expanded="false">Más servicios</a>
+        <ul class="nav-dropdown-menu" role="menu">
+          <li><a href="/sistemas.html">Automatización a medida</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/reforma-seo.html">Reforma SEO</a></li>
+          <li><a href="/webs.html">Webs Personalizadas</a></li>
+        </ul>
+      </li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <a href="/#contacto" class="nav-cta">Hablemos →</a>
+  </nav>
+</header>
+<!-- Aviso de cookies (14-11-2026): franja en el flujo, bajo la cabecera.
+     Sale oculta; el script de abajo pone --ad-cab (alto de la cabecera fija) y
+     la enseña antes de pintar si no se pulsó «Entendido» (misma clave y versión que assets/cookies.js, que lleva el botón
+     y «Ver el aviso de cookies» del pie). -->
+<div class="cookie-banner" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. <a href="/cookies.html">Más info</a></p>
+  <button type="button" data-close="1">Entendido</button>
+</div>
+<script>(function(){var b=document.getElementById('aviso-cookies');var h=b.previousElementSibling;document.documentElement.style.setProperty('--ad-cab',(h&&h.tagName==='HEADER'&&getComputedStyle(h).position==='fixed'?h.getBoundingClientRect().height:0)+'px');try{var r=JSON.parse(localStorage.getItem('ad_cookie_consent'));if(r&&typeof r==='object'&&r.v===2)return;}catch(e){}b.hidden=false;})();</script>
+<!-- /PARTIAL:header -->
+
+<main class="post-page">
+  <p class="post-back"><a href="/blog.html#art-redirecciones-sitemap-y-urls-el-orden-que-salva-20261226">← Volver al blog</a></p>
+    <div class="featured-wrap" id="art-redirecciones-sitemap-y-urls-el-orden-que-salva-20261226">
+    <article class="article-full" itemscope itemtype="https://schema.org/BlogPosting">
+      <meta itemprop="datePublished" content="2026-12-26">
+      <meta itemprop="dateModified" content="2026-12-26">
+      <meta itemprop="author" content="Arquitecto Digital">
+      <meta itemprop="publisher" content="Arquitecto Digital">
+      <div class="af-top-bar c-arq"></div>
+      <div class="af-header">
+        <div class="af-meta">
+          <span class="af-cat c-arq">SEO Técnico</span>
+          <time class="af-date" datetime="2026-12-26" itemprop="datePublished">26 Dic 2026</time>
+          <span class="af-read">· 6 min lectura</span>
+        </div>
+        <h1 class="af-title" itemprop="headline">Redirecciones, sitemap y URLs: el orden que salva tu tráfico</h1>
+      </div>
+      <div class="af-body" itemprop="articleBody">
+        <p class="af-excerpt">Cambiar la estructura de URLs de una web sin el orden correcto de operaciones puede hundir el posicionamiento en semanas. Aquí está la secuencia técnica que evita ese error.</p>
+        <div class="af-content af-content-open" id="art-redirecciones-sitemap-y-urls-el-orden-que-salva-20261226-content">
+          <h3>El problema no es el cambio, es el orden</h3>
+<p>Muchas PYMEs pierden tráfico orgánico no porque hayan hecho algo malo, sino porque hicieron las cosas en el orden equivocado. Rediseñan la web, cambian las URLs, actualizan el sitemap y luego se preguntan por qué Google tardó meses en recuperar su posicionamiento. La respuesta casi siempre está en la secuencia de operaciones, no en la intención.</p>
+<p>Este artículo no es una introducción al SEO. Es un análisis del orden de operaciones concreto que determina si un cambio de estructura de URLs daña el tráfico o no.</p>
+
+<h3>Por qué el orden importa más que la herramienta</h3>
+<p>Google no indexa en tiempo real. Cuando Googlebot visita tu web, toma una foto del estado actual y la procesa en diferido. Si cambias la URL de una página antes de tener la redirección activa, Googlebot puede encontrar un 404 en la URL que tenía indexada. Ese 404 no se recupera automáticamente cuando añades la redirección después: el bot tiene que volver, y eso puede tardar días o semanas dependiendo del crawl budget asignado a tu dominio.</p>
+<p>El sitemap, por su parte, no es una orden sino una sugerencia. Enviar un sitemap actualizado con las URLs nuevas no cancela las URLs viejas en el índice. Solo acelera el descubrimiento de las nuevas. Si las redirecciones no están ya activas cuando Google procesa ese sitemap, el resultado puede ser peor que no haber enviado nada.</p>
+
+<h3>La secuencia técnica correcta</h3>
+<p>Antes de ejecutar cualquier cambio de estructura de URLs, el orden de operaciones que minimiza el riesgo de caída de tráfico es el siguiente:</p>
+<ol>
+  <li><strong>Auditoría de URLs actuales indexadas.</strong> No las que crees que tienes, sino las que Google tiene en su índice. Usa Search Console para exportar las URLs con impresiones en los últimos 90 días. Esas son las que necesitan redirección activa antes de cualquier cambio.</li>
+  <li><strong>Mapa de redirecciones completo antes de tocar nada.</strong> Cada URL origen con tráfico debe tener su destino 301 definido en un documento antes de que se active un solo cambio en producción. Sin excepciones. Una URL sin redirección es un agujero en el índice.</li>
+  <li><strong>Activar redirecciones en producción.</strong> Primero las redirecciones, después el resto. No al revés. Si la nueva estructura de URLs ya está activa pero las redirecciones aún no, cualquier crawl de Googlebot en ese intervalo puede registrar errores 404 que tardarán en corregirse.</li>
+  <li><strong>Verificar redirecciones antes de continuar.</strong> Herramientas como Screaming Frog o un script simple que compruebe los códigos de respuesta HTTP de cada URL del mapa. No avances al siguiente paso hasta que todas las redirecciones devuelvan 301 y apunten al destino correcto, no a otra redirección (las cadenas de redirección diluyen el link equity y añaden latencia).</li>
+  <li><strong>Actualizar el sitemap con las URLs nuevas.</strong> Solo cuando las redirecciones están verificadas. El sitemap debe contener únicamente URLs canónicas y accesibles, nunca URLs que redirijan ni URLs que devuelvan 404.</li>
+  <li><strong>Enviar el sitemap actualizado a Search Console.</strong> Esto acelera el descubrimiento de las nuevas URLs, pero no sustituye el tiempo de recrawl natural.</li>
+  <li><strong>Monitorizar errores de cobertura durante 30 días.</strong> Search Console tarda en reflejar el estado real del índice. Los errores 404 residuales y las redirecciones que no se siguen correctamente aparecen en el informe de cobertura. Revísalo cada semana durante el primer mes.</li>
+</ol>
+
+<div class="highlight">💡 Un error habitual: incluir en el sitemap las URLs antiguas "por si acaso". Si una URL está en el sitemap y devuelve 301, Google puede interpretarlo como una señal de inconsistencia. El sitemap debe reflejar el estado real y definitivo, no el estado de transición.</div>
+
+<h3>Estructura de URLs: decisiones que afectan al largo plazo</h3>
+<p>Más allá de la gestión del cambio, la estructura de URLs tiene implicaciones de largo plazo que conviene analizar antes de diseñar cualquier web nueva. Algunos patrones que suelen generar problemas:</p>
+<ul>
+  <li><strong>URLs con parámetros de sesión o filtros sin canonicalización.</strong> Generan duplicados que fragmentan la autoridad de la página y pueden saturar el crawl budget en sitios medianos.</li>
+  <li><strong>Profundidad excesiva de URL.</strong> Una URL como <code>/categoria/subcategoria/sub-subcategoria/producto/variante/</code> no es necesariamente un problema de indexación, pero sí una señal de arquitectura de información mal planificada que acaba afectando a la navegación y al enlazado interno.</li>
+  <li><strong>Cambios de dominio sin redirección a nivel de dominio.</strong> Distinto a cambios de estructura: si el dominio cambia, la redirección debe implementarse a nivel de servidor para todo el dominio, no página a página. Un cambio de dominio mal ejecutado puede tardar meses en recuperar la autoridad acumulada.</li>
+  <li><strong>Slugs genéricos o duplicados.</strong> URLs como <code>/pagina-1/</code> o <code>/articulo/</code> sin descripción del contenido no ayudan ni al usuario ni al crawler.</li>
+</ul>
+
+<div class="prompt-box">
+<strong>Prompt de auditoría rápida para tu equipo:</strong><br><br>
+"Tengo una web con [X] páginas. Voy a cambiar la estructura de URLs de [descripción actual] a [descripción nueva]. Dame una lista de verificación técnica ordenada por prioridad para ejecutar este cambio sin perder posicionamiento. Incluye: qué exportar de Search Console antes de empezar, cómo estructurar el mapa de redirecciones, qué verificar antes de actualizar el sitemap, y qué métricas monitorizar durante los 30 días posteriores al cambio."
+</div>
+
+<h3>Webs estáticas vs. CMS: dónde se implementan las redirecciones</h3>
+<p>El método técnico de implementación varía según la infraestructura. En un CMS como WordPress, las redirecciones se gestionan habitualmente mediante plugins o directamente en el archivo <code>.htaccess</code> (servidores Apache) o en la configuración de Nginx. En webs estáticas servidas por CDN, las redirecciones se configuran en el proveedor de hosting estático o en el CDN, y la sintaxis varía según la plataforma.</p>
+<p>Lo que no varía es el principio: la redirección tiene que estar activa en el servidor antes de que el cambio de URL sea visible para los crawlers. Si la web está en producción y las redirecciones están en una lista de tareas pendientes, el daño ya está ocurriendo.</p>
+<p>Imagina una pyme que rediseña su web y aprovecha para reorganizar el blog, pasando de URLs con fecha (<code>/2022/03/articulo/</code>) a URLs limpias (<code>/blog/articulo/</code>). Si activan la nueva estructura en producción un viernes y el equipo técnico configura las redirecciones el lunes siguiente, cualquier crawl de Googlebot durante ese fin de semana registrará cientos de 404. El impacto puede no ser visible en Search Console hasta dos o tres semanas después, cuando ya es más difícil diagnosticar la causa.</p>
+
+<h3>Lo que el sitemap puede y no puede hacer</h3>
+<p>El sitemap es una herramienta de descubrimiento, no de control. Indica a los crawlers qué URLs existen y cuándo se actualizaron, pero no puede forzar la desindexación de URLs antiguas ni garantizar que las nuevas se indexen en un plazo concreto. Para acelerar la desindexación de URLs que ya no existen, la herramienta correcta es la solicitud de eliminación en Search Console, no el sitemap.</p>
+<p>Un sitemap bien construido incluye solo URLs canónicas, accesibles (código 200), sin parámetros de sesión y con la fecha de modificación real. Un sitemap con URLs que redirigen o devuelven errores no solo no ayuda: puede confundir al crawler y ralentizar el proceso de transición.</p>
+
+<h3>Cuándo tiene sentido externalizar esto</h3>
+<p>La gestión técnica de una migración de URLs no es compleja conceptualmente, pero sí requiere atención al detalle y disponibilidad en el momento exacto del cambio. Un error de timing en producción no se puede deshacer retroactivamente: el crawl ya ocurrió. Para PYMEs sin equipo técnico interno, tiene sentido contar con alguien que pueda ejecutar la secuencia completa de forma coordinada, incluyendo la verificación antes de cada paso.</p>
+<p>Si además la web nueva se construye desde cero con una arquitectura de URLs planificada desde el principio, el coste de la migración se reduce significativamente: no hay deuda técnica de URLs mal estructuradas que gestionar.</p>
+          <div class="faq-block">
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Qué pasa si activo las nuevas URLs antes de configurar las redirecciones?</div>
+              <div class="faq-a"><span>Googlebot puede rastrear las URLs antiguas y encontrar errores 404 antes de que las redirecciones estén activas. Esos errores quedan registrados en el índice y pueden tardar semanas en corregirse, incluso después de que las redirecciones funcionen correctamente.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿El sitemap puede sustituir a las redirecciones?</div>
+              <div class="faq-a"><span>No. El sitemap indica qué URLs existen, pero no cancela las URLs antiguas del índice ni evita los errores 404. Las redirecciones 301 son el único mecanismo que transfiere la autoridad de una URL a otra y evita errores de rastreo.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Cuánto tiempo tarda Google en procesar una migración de URLs bien ejecutada?</div>
+              <div class="faq-a"><span>Depende del crawl budget del dominio y del volumen de páginas. En sitios pequeños puede ser cuestión de semanas; en sitios con cientos de páginas, varios meses. No hay un plazo garantizado, pero ejecutar la secuencia correcta minimiza el tiempo de recuperación.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Las cadenas de redirecciones (A→B→C) son un problema real?</div>
+              <div class="faq-a"><span>Sí. Cada salto adicional en una cadena de redirecciones añade latencia y puede diluir el link equity transferido. Lo recomendable es que cada URL redirija directamente a su destino final, sin pasos intermedios.</span></div>
+            </div>
+            <div>
+              <div class="faq-q" onclick="toggleFaq(this)">¿Tiene sentido cambiar la estructura de URLs de una web que ya tiene tráfico?</div>
+              <div class="faq-a"><span>Solo si el beneficio esperado justifica el riesgo y el coste de la migración. Cambios cosméticos de URL en webs con tráfico consolidado rara vez compensan. Si el cambio responde a una reorganización real del contenido o a un rediseño completo, entonces tiene sentido ejecutarlo bien desde el principio.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="af-tags"><span class="atag">SEO técnico</span><span class="atag">redirecciones 301</span><span class="atag">sitemap</span><span class="atag">migración web</span><span class="atag">arquitectura de URLs</span></div>
+      </div>
+      <div class="af-footer">
+        <span class="af-nl-cta">Automatiza sin sustituir tu criterio. <a href="https://arquitectodigital.io/#contacto" target="_blank">Hablemos →</a></span>
+        <div class="af-legal">Arquitecto Digital · Automatización IA para PYMEs</div>
+      </div>
+    </article>
+    </div>
+  <p class="post-related">Servicio relacionado: <a href="/autoblog.html">Blog automático con IA →</a></p>
+  <div class="post-cta">
+    <a href="/#contacto" class="btn-primary">Hablemos de tu proyecto →</a>
+  </div>
+</main>
+
+<!-- PARTIAL:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid footer-grid--full">
+      <div class="footer-brand">
+        <p class="footer-logo">arquitectodigital<span style="color:var(--text);">.io</span></p>
+        <p>
+          Daniel · Arquitecto Digital. Automatización IA profesional para PYMEs. Cada sistema se construye sobre tu propio contenido. Sin permanencia: te das de baja cuando quieras.
+        </p>
+        <p>
+          <a href="tel:+34743088655" style="color:inherit;">+34 743 08 86 55</a> · <a href="mailto:daniel@arquitectodigital.io" style="color:inherit;">daniel@arquitectodigital.io</a>
+        </p>
+        <p>
+          El Puerto de Santa María (Cádiz) · <a href="https://share.google/gVo3k0dbCbwYj7Q3Q" target="_blank" rel="noopener" style="color:inherit;">Ver Arquitecto Digital en Google</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="/chatbot.html">Chatbot a medida</a></li>
+          <li><a href="/crea-tu-cancion.html">Crea tu canción</a></li>
+          <li><a href="/audio-libro.html">Audio→Libro</a></li>
+          <li><a href="/girobot.html">GiroBot Twitch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>A medida</h5>
+        <ul>
+          <li><a href="/sistemas.html">Automatización con IA</a></li>
+          <li><a href="/webs.html">Webs</a></li>
+          <li><a href="/autoblog.html">Autoblog SEO</a></li>
+          <li><a href="/reforma-seo.html">Reforma SEO</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Mis proyectos</h5>
+        <ul>
+          <li><a href="/cenit/">Cénit · Diario Personal con IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Recursos</h5>
+        <ul>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/utilidades/">Utilidades gratis</a></li>
+          <li><a href="/portfolio.html">Portfolio</a></li>
+          <li><a href="/redes.html">Redes</a></li>
+          <li><a href="/#proceso">Proceso</a></li>
+          <li><a href="/#stack">Filosofía</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/aviso-legal.html">Aviso legal</a></li>
+          <li><a href="/privacidad.html">Privacidad</a></li>
+          <li><a href="/cookies.html">Cookies</a></li>
+          <li><a href="#" onclick="if(window.ADCookies){ADCookies.reset();}return false;">Ver el aviso de cookies</a></li>
+          <li><a href="/condiciones.html">Condiciones</a></li>
+          <li><a href="/chatbot-condiciones.html">Condiciones · Chatbot</a></li>
+          <li><a href="/autoblog-condiciones.html">Condiciones · Autoblog</a></li>
+          <li><a href="/audio-libro-condiciones.html">Condiciones · Audio→Libro</a></li>
+          <li><a href="/crea-tu-cancion-condiciones.html">Condiciones · Crea tu canción</a></li>
+          <li><a href="/girobot-condiciones.html">Condiciones · GiroBot</a></li>
+          <li><a href="/sistemas-condiciones.html">Condiciones · Sistemas IA</a></li>
+          <li><a href="/webs-condiciones.html">Condiciones · Webs</a></li>
+          <li><a href="/reforma-seo-condiciones.html">Condiciones · Reforma SEO</a></li>
+          <li><a href="/cenit-condiciones.html">Condiciones · Cénit</a></li>
+          <li><a href="/cenit-uso.html">Condiciones de uso · App Cénit</a></li>
+          <li><a href="/cenit-privacidad.html">Privacidad · App Cénit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Daniel · Arquitecto Digital · Automatización IA profesional · España
+    </div>
+  </div>
+</footer>
+<!-- /PARTIAL:footer -->
+
+<!-- chatbot_ai widget -->
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'https://api.arquitectodigital.io/widget.js';
+    s.async = true;
+    s.dataset.clientId = 'ccli_88b8e39ea9f04658b2278f8f83266ee4';
+    s.dataset.persona = 'Paz';
+    s.dataset.lang = 'es';
+    document.head.appendChild(s);
+  })();
+</script>
+
+<!-- D-TR-182: mobile hamburger + dropdown toggle -->
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = document.body.classList.toggle('nav-mobile-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  dropdowns.forEach(function (dd) {
+    var link = dd.querySelector(':scope > a');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        dd.classList.toggle('is-open');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('header')) {
+      document.body.classList.remove('nav-mobile-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      dropdowns.forEach(function (dd) { dd.classList.remove('is-open'); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
